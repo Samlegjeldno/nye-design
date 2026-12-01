@@ -1,0 +1,29 @@
+.elementor-168 .elementor-element.elementor-element-7a27fb9{--spacer-size:17px;}.elementor-168 .elementor-element.elementor-element-316ac51{text-align:left;}.elementor-168 .elementor-element.elementor-element-316ac51 .elementor-heading-title{color:var( --e-global-color-text );font-family:"Overused grotesk", Sans-serif;font-size:30px;font-weight:700;}.elementor-168 .elementor-element.elementor-element-316ac51 > .elementor-widget-container{margin:0px 0px 0px 0px;padding:0px 0px 0px 36px;}:root{--page-title-display:none;}@media(max-width:1024px){.elementor-168 .elementor-element.elementor-element-316ac51 .elementor-heading-title{font-size:30px;}}@media(max-width:767px){.elementor-168 .elementor-element.elementor-element-316ac51{text-align:left;}.elementor-168 .elementor-element.elementor-element-316ac51 .elementor-heading-title{font-size:30px;line-height:1.3em;}}/* Start Custom Fonts CSS */@font-face {
+	font-family: 'Overused grotesk';
+	font-style: normal;
+	font-weight: normal;
+	font-display: auto;
+	src: url('/nye-design/sjekkboligverdi/wp-content/uploads/2024/10/OverusedGrotesk-Roman.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Overused grotesk';
+	font-style: normal;
+	font-weight: 200;
+	font-display: auto;
+	src: url('/nye-design/sjekkboligverdi/wp-content/uploads/2024/10/OverusedGrotesk-Roman.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Overused grotesk';
+	font-style: normal;
+	font-weight: 500;
+	font-display: auto;
+	src: url('/nye-design/sjekkboligverdi/wp-content/uploads/2024/10/OverusedGrotesk-Medium.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'Overused grotesk';
+	font-style: normal;
+	font-weight: 700;
+	font-display: auto;
+	src: url('/nye-design/sjekkboligverdi/wp-content/uploads/2024/10/OverusedGrotesk-SemiBold.ttf') format('truetype');
+}
+/* End Custom Fonts CSS */
