@@ -35,13 +35,14 @@ figure{margin:0}
 .hero-kort,.sek-inn,.slutt-kort,.kalk-hode,.post-tekst,.skjemakort,.guide-tekst,.tillit-del > div,.dokument-tekst{container-type:inline-size}
 
 /* ── toppen ─────────────────────────────────────────────────────────────────────────────── */
-.topp{background:var(--himmel);position:relative;z-index:30}
+/* hvit topp (designrunde 3): logoordet «Kredittsjekk» (#3185FC, logoen endres ikke) står 3,6:1 mot hvitt og bare 2,9:1 mot himmelen */
+.topp{background:var(--papir);position:relative;z-index:30}
 .topp-inn{max-width:var(--bredde);margin:0 auto;padding:12px var(--gutter);min-height:76px;display:flex;align-items:center;gap:18px}
 .logo{display:flex;align-items:center;min-height:44px;margin-right:auto;flex:none}
 .logo img{width:auto;height:32px}
 .meny ul{display:flex;gap:4px}
 .meny a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:var(--blekk);text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}
-.meny a:hover{background:rgba(255,255,255,.7)}
+.meny a:hover{background:var(--himmel)}
 .meny a[aria-current]{color:var(--lenke)}
 .meny .meny-innlogging{display:none}
 .topp .topp-innlogging{display:flex;gap:8px;flex:none}
@@ -50,12 +51,30 @@ figure{margin:0}
 .topp-innlogging .knapp-vipps{box-shadow:none}
 .topp-innlogging .knapp-vipps img{height:22px;width:auto;margin-top:5px}
 .topp-innlogging .knapp-bankid img{height:18px;width:auto}
-.meny-knapp{display:none;width:48px;height:48px;border:0;border-radius:14px;background:#fff;color:var(--blekk);align-items:center;justify-content:center;cursor:pointer;flex:none}
+.meny-knapp{display:none;width:48px;height:48px;border:0;border-radius:14px;background:var(--himmel);color:var(--blekk);align-items:center;justify-content:center;cursor:pointer;flex:none}
 .meny-knapp .ik-lukke{display:none}
 .meny-knapp[aria-expanded=true] .ik-aapne{display:none}
 .meny-knapp[aria-expanded=true] .ik-lukke{display:block}
 @media (max-width:1099px){
   .topp .topp-innlogging{display:none}
+}
+/* PC: toppen følger med når man ruller, og knappeparet i den vises først når heroens knappepar er rullet ut av syne (app.js setter
+   .skjul-par mens det står i vinduet), så første skjerm ikke har fire innloggingsknapper. Uten skript står paret som før. Samme knapper,
+   samme skjema og data-plassering="header". */
+@media (min-width:1100px){
+  html{scroll-padding-top:100px}
+  .topp{position:sticky;top:0}
+  .topp.flyter{box-shadow:0 12px 26px -20px rgba(12,26,58,.5)}
+  /* mens paret er skjult, står menyen ytterst til høyre (forskjøvet like langt som paret og mellomrommet er brede: 302,5 + 18 px, målt i
+     alle tre motorene; paret er to bilder med fast høyde, så bredden følger ikke skriften), så toppen ikke har et hull der paret kommer.
+     Ikke satt fra skriptet: inline stil i markupen er et funn i riggen («fast»). Endres knappenes merker, mål paret på nytt. */
+  .topp.skjul-par .topp-innlogging{opacity:0;visibility:hidden}
+  .topp.skjul-par .meny{transform:translateX(320.5px)}
+}
+@media (min-width:1100px) and (prefers-reduced-motion:no-preference){
+  .topp{transition:box-shadow .2s}
+  .topp-innlogging{transition:opacity .2s,visibility .2s}
+  .meny{transition:transform .25s ease}
 }
 @media (max-width:860px){
   .meny-knapp{display:flex}
@@ -91,17 +110,38 @@ figure{margin:0}
 .klebrig .kun-merke{flex:none;min-height:56px;padding:0 18px}
 .klebrig .kun-merke img{height:18px}
 @media (min-width:861px){.klebrig{display:none!important}}
+/* FEIL rettet (designrunde 3): på 320–390 px gikk «Logg inn med» og Vipps-logoen i den klebrige knappen ut over knappens kanter
+   (390 px: teksten 6 px utenfor til venstre, logoen 6 px til høyre; riggen måler ved toppen av siden, der knappen er skjult). Skriften
+   står på 19 px (hvit på Vipps-oransje holder bare som stor tekst), så BankID-merket og polstringen krymper; under 380 px står
+   «Logg inn med» bare for skjermlesere (knappens navn er det samme), og Vipps-logoen alene bærer knappen, som BankID ved siden av. */
+@media (max-width:420px){
+  .klebrig .knapp-vipps{padding:0 8px;gap:7px}.klebrig .knapp-vipps img{height:21px}
+  .klebrig .kun-merke{padding:0 12px}.klebrig .kun-merke img{height:15px}
+}
+@media (max-width:379px){
+  .klebrig .knapp-vipps span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .klebrig .knapp-vipps img{height:24px}
+}
 
-.samtykke{font-size:var(--t-liten);line-height:1.7;color:var(--blekk-2);margin:14px 0 0}
+.samtykke{font-size:14px;line-height:1.55;color:var(--blekk-2);margin:14px 0 0}   /* finskrift ved knappene (designrunde 3; 15/1,7 før) */
 .samtykke a{color:var(--blekk);white-space:nowrap}
 .samtykke a:focus-visible{outline-width:2px;outline-offset:2px}
 .merker{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
 .merker img{width:auto}
 img.logo-bankid,img.logo-bankid-stor{height:20px;width:auto}img.logo-vipps{height:22px;width:auto}
 img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px;width:auto}
+/* logoene under et knappepar (maler.merkerad «merker-rolig»): én tone og like brede celler, så raden er rolig og ikke gjentar
+   knappene rett over i fire merkefarger. Fire i én rad, to og to på telefon (aldri tre og én). */
+/* Spaltene er så brede som logoene og raden er midtstilt (i et kort med knappene i to spalter: fra kant til kant), så luften til venstre
+   og høyre er lik (like brede celler ga 9 px skjevhet, fordi BankID-logoen er smalere enn Gjeldsregisteret-logoen; riggens symmetri). */
+.merker.merker-rolig{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:14px clamp(22px,4vw,44px);align-items:stretch;margin-top:24px}
+.cta .merker.merker-rolig{justify-content:space-between}
+.merker-rolig li{display:flex;align-items:center;justify-content:center;min-height:40px}
+.merker-rolig img{filter:brightness(0);opacity:.6}   /* samme tone for alle fire (gråtone ga fire ulike grå, og blekt på himmelen) */
+@media (max-width:520px){.merker.merker-rolig,.cta .merker.merker-rolig{grid-template-columns:repeat(2,auto);justify-content:space-evenly;gap:14px 20px}}
 
 /* ── heroen: kortet ─────────────────────────────────────────────────────────────────────────── */
-.hero{background:var(--himmel);padding:12px var(--gutter) clamp(40px,5vw,64px)}
+.hero{background:var(--himmel);padding:clamp(12px,2vw,28px) var(--gutter) clamp(40px,5vw,64px)}
 .hero-inn{max-width:var(--bredde);margin:0 auto}
 .hero-kort{--pk:clamp(24px,3vw,42px);background:#fff;border-radius:var(--r-kort);box-shadow:var(--skygge);padding:var(--pk) var(--pk) calc(var(--pk) - 6px)}
 .hero h1{--fs:clamp(34px,3vw + 14px,56px);font-size:var(--fs);line-height:1.06;letter-spacing:-.03em;font-weight:760;--inn:84px}
@@ -188,6 +228,8 @@ img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px
 .faq-sek .faq-tittel{margin:0;max-width:none;font-weight:720;line-height:1.14;color:var(--blekk);text-wrap:balance;--fs:var(--t-h2);font-size:var(--fs);letter-spacing:-.025em;--inn:40px}
 .sek h3,.sek h4,.sek h5,.sek h6{--fs:var(--t-h3);font-size:var(--fs);line-height:1.25;margin:34px 0 12px;--inn:40px}
 .sek-hode :is(h3,h4,h5,h6){margin-top:0;--fs:clamp(24px,1.2vw + 14px,30px);letter-spacing:-.02em}
+.kap-nr{display:block;margin:0 0 10px;line-height:1}
+.kap-nr::before{content:attr(data-nr);font-size:22px;font-weight:760;letter-spacing:.02em;color:var(--lenke);font-variant-numeric:tabular-nums}
 .svar{font-size:clamp(19px,.6vw + 15px,21px);line-height:1.55;margin:16px 0 0}
 .svar strong{font-weight:650}
 .sek p,.sek :is(.punkter,.steg) li{max-width:68ch}
@@ -219,6 +261,25 @@ img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px
   .sek.intro .sek-inn{max-width:var(--bred);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);column-gap:clamp(48px,5vw,80px);align-items:start}
   .sek.intro .sek-hode{margin:0}
 }
+
+/* korte introseksjoner uten knapp (maler.intro_forside, under 60 ord): et midtstilt utsagn i større skrift, så sju seksjoner etter
+   hverandre ikke har samme form (kritikken 03.12.2026: «tekstvegg»). Fra 760 px; på telefon er alle seksjonene én spalte uansett. */
+@media (min-width:760px){
+  .sek.intro.utsagn .sek-inn{display:block;max-width:780px;text-align:center}
+  .sek.intro.utsagn .sek-hode{margin-bottom:20px}
+  .sek.intro.utsagn .sek-hode :is(h3,h4,h5,h6){--fs:clamp(28px,1.6vw + 16px,40px);letter-spacing:-.025em}
+  .sek.intro.utsagn .intro-tekst p{font-size:clamp(19px,.5vw + 14px,22px);line-height:1.55;max-width:none;text-wrap:balance}
+}
+/* sitatet fra Creditsafe som eget bånd i merkeblått (etter «Hvem er vi …»): bryter rekken, og er nettstedets ene sitat */
+.sitat-baand{background:var(--merke-dyp);color:#fff;padding:var(--pad-sek) var(--gutter)}
+.sitat-baand-inn{max-width:880px;margin:0 auto}
+.sitat-baand .sitat{margin:0;padding:0;background:none;border-radius:0}
+.sitat-baand .sitat-merke{width:44px;height:33px;fill:var(--himmel);margin:0 0 20px}
+.sitat-baand .sitat blockquote{margin:0 0 28px}
+.sitat-baand .sitat blockquote,.sitat-baand .sitat .sitat-navn{font-size:clamp(19px,.9vw + 12px,25px);line-height:1.5;letter-spacing:-.005em;color:#fff}
+.sitat-baand .sitat blockquote strong,.sitat-baand .sitat .sitat-navn{font-weight:700}
+.sitat-baand .sitat-rolle{color:var(--himmel)}
+.sitat-baand :focus-visible{outline-color:#fff}
 
 /* forsidens bånd under heroen */
 .tillit{background:var(--papir);padding:44px var(--gutter)}
@@ -468,7 +529,7 @@ img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px
 @media (min-width:1000px){.tallkort-5{grid-template-columns:repeat(6,minmax(0,1fr))}.tallkort-5 > li,.tallkort-5 > li:last-child{grid-column:span 2}.tallkort-5 > li:nth-child(-n+2){grid-column:span 3}}
 .tallkort li strong:first-child{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--lenke);margin-bottom:4px}
 .graf-intro{color:var(--blekk-2);max-width:68ch}
-.tallkort + .graf-intro{margin-top:40px}
+.tall-del > .tallkort + *{margin-top:40px}   /* også når etiketten «Graf» står mellom kortene og grafteksten (8 px før) */
 .tall-del > :last-child{margin-bottom:0}
 .rapport-tall .graf{background:var(--himmel)}
 .kapitler{background:var(--himmel);--plate:#fff;padding:var(--pad-sek) var(--gutter)}
@@ -526,7 +587,8 @@ img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px
 .kontakt-inn{max-width:880px;margin:0 auto;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
 /* Én kolonne: kontaktinfoen på én rad, skjemaet i full bredde under (to spalter ga tom flate under adressekortet, 26.11.2026) */
 @media (min-width:700px){.kontaktliste{grid-template-columns:repeat(2,max-content);column-gap:clamp(24px,4vw,48px)}.kontaktskjema{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}.kontaktskjema>.kalk-felt:nth-of-type(4),.kontaktskjema>.kalk-knapp,.kontaktskjema>.skjema-svar{grid-column:1/-1}.kontaktskjema>.kalk-knapp{justify-self:start}}
-.kontaktkort,.skjemakort{background:#fff;border-radius:var(--r-kort);padding:clamp(20px,3vw,36px);box-shadow:var(--skygge-lav)}
+.skjemakort{background:#fff;border-radius:var(--r-kort);padding:clamp(20px,3vw,36px);box-shadow:var(--skygge-lav)}
+.hero-kontakt .kontaktliste{margin-top:26px}
 .kontaktliste{display:grid;gap:16px}
 .kontaktliste li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;font-weight:600;font-size:16px}
 .kontaktliste li > span{display:block;min-width:0}
@@ -571,14 +633,14 @@ body.har-klebrig .fot-kopi{padding-bottom:110px}
 
 /* ── telefon ────────────────────────────────────────────────────────────────────────────────── */
 @media (max-width:720px){
-  .hero{padding-top:6px}
+  .hero{padding-top:12px}   /* toppen er hvit; kortet skal ikke ligge klistret til sømmen (6 px før) */
   .hero-kort{padding:24px 20px 22px;border-radius:24px}
   .hero-forside .hero-kort{padding:24px 20px 22px}
   .hero-forside .innlogging .knapp,.slutt .innlogging .knapp{width:100%}
   .hero-haker{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;margin:18px auto 0;gap:8px}
   .bevis{font-size:15px;margin-bottom:12px}
-  .hero-forside .bevis{display:block;text-align:center;text-wrap:balance;margin-bottom:8px}
-  .hero-forside .bevis .hake{display:inline-block;vertical-align:-7px;margin-right:9px;width:24px;height:24px;padding:4.5px}
+  .hero-forside .bevis{display:flex;justify-content:center;align-items:center;gap:7px;text-align:left;margin-bottom:10px}
+  .hero-forside .bevis .hake{width:24px;height:24px;padding:4.5px}
   .hero-foto{margin-top:26px;border-radius:24px}
   .hero-foto img{aspect-ratio:4/3}
   .hero-bilde{border-radius:24px}
@@ -590,6 +652,11 @@ body.har-klebrig .fot-kopi{padding-bottom:110px}
   .slutt-kort{border-radius:24px}
   .dokument .sek{padding:24px 20px}
 }
+/* merket over H1 når det ikke får plass på én linje (under 401 px; på én linje trengs 326,6 px av kortets innerbredde): haken til venstre for to linjer, og tekstboksen like bred som
+   den lengste linja («kredittsjekker gjennomført», 188,5 px i Switzer 700 15 px i alle tre motorene), så haken og teksten står
+   midtstilt som én enhet. Før sto haken på linje én og linje to var bredere (kritikken 03.12.2026). 12,7 em = 190,5 px: plass til den
+   lengste linja med 2 px å gå på (13 em ga enheten 3 px skjevt), ikke til «Over en million kredittsjekker» (206 px). Haken over teksten ble prøvd og kostet 28 px foran knappene. */
+@media (max-width:400px){.hero-forside .bevis span{max-width:12.7em}}   /* fra 401 px står den på én linje (326,6 av 329 px, med 7 px mellom haken og teksten), også på iPhone 16 Pro (402) */
 /* stegene og tidslinjen på smal telefon: nummeret over teksten, så lange ord («kredittopplysningsforetakene») får hele bredden
    (i to spalter var tekstspalta 178 px på 320 px skjerm, og ordet gikk ut av kortet) */
 @media (max-width:400px){
@@ -607,10 +674,9 @@ body.har-klebrig .fot-kopi{padding-bottom:110px}
   .slutt-kort{padding:26px 16px 22px}
   .cta{padding:20px 14px}
   .klebrig{gap:8px;padding-left:8px;padding-right:8px}
-  .klebrig .knapp-vipps{padding:0 10px}.klebrig .kun-merke{padding:0 12px}.klebrig .kun-merke img{height:16px}.klebrig .knapp-vipps img{height:19px}
   .faq summary{padding:14px 16px;gap:10px;font-size:15px}.faq-ikon{width:30px;height:30px}.faq-ikon::before,.faq-ikon::after{top:14px;left:9px;right:9px}
   .faq-svar{padding:0 16px 14px}
-  .kontaktkort,.skjemakort{padding:20px 16px}
+  .skjemakort{padding:20px 16px}
   .kontaktliste li{grid-template-columns:36px minmax(0,1fr);gap:10px;font-size:14px}.kontaktliste .ikon{width:36px;height:36px;padding:8px}
   .tabell{padding:16px 14px}.tabell table,.tabell figcaption{font-size:15px}.tabell th,.tabell td{padding-right:10px}
   .kalk-svar{grid-template-columns:minmax(0,1fr)}.kalk-kort output{font-size:26px}.kalk-kort{padding:16px 16px}

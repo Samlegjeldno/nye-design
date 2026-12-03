@@ -22,6 +22,29 @@
     meny.addEventListener('click', function (e) { if (e.target.closest('a')) sett(false); });
   }
 
+  // toppen på PC (fra 1100 px, stil.css): den følger med når man ruller (.flyter gir skyggen), og knappeparet i den skjules mens
+  // heroens knappepar står i vinduet (.skjul-par), så første skjerm har ett knappepar, ikke to. Sider uten knapper i heroen: paret står.
+  var topp = d.querySelector('.topp'), heroPar = d.querySelector('main .hero .innlogging');
+  if (topp) {
+    var pc = window.matchMedia('(min-width: 1100px)');
+    var flyt = function () { topp.classList.toggle('flyter', pc.matches && window.scrollY > 4); };
+    window.addEventListener('scroll', flyt, {passive: true}); flyt();
+    var par = topp.querySelector('.topp-innlogging');
+    if (heroPar && par && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (oppf) {
+        oppf.forEach(function (o) { topp.classList.toggle('skjul-par', o.isIntersecting); });
+      }, {rootMargin: '-80px 0px 0px 0px'}).observe(heroPar);
+    } else {
+      topp.classList.remove('skjul-par');       // bygget setter klassen bare der heroen har knapper; uten observatør står paret
+    }
+    // Firefox ruller ikke et element med tastaturfokus fri av en fast topp (scroll-padding gjelder ikke der): gjør det her
+    d.addEventListener('focusin', function (e) {
+      if (!pc.matches || topp.contains(e.target) || !e.target.matches(':focus-visible')) return;
+      var r = e.target.getBoundingClientRect(), t = topp.getBoundingClientRect();
+      if (r.top < t.bottom + 8) window.scrollBy(0, r.top - t.bottom - 24);
+    });
+  }
+
   // klebrig innloggingsknapp (bare smal skjerm): vises når ingen andre innloggingsknapper og ikke bunnen er synlige
   var kleb = d.querySelector('[data-klebrig]');
   if (kleb && 'IntersectionObserver' in window) {
