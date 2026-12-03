@@ -57,6 +57,15 @@
     });
   }
 
+  // PC: toppen er klebrig, og Firefox ruller ikke forbi den når Tab lander på noe som står delvis under den (Chromium og Safari bruker
+  // scroll-padding-top). Ringen rundt en lenke i innholdslista ble da delvis skjult (runde 4, riggen i Firefox på 1024 px).
+  var topp = d.querySelector('.topp');
+  if (topp) d.addEventListener('focusin', function (e) {
+    if (topp.contains(e.target) || !e.target.matches(':focus-visible') || getComputedStyle(topp).position !== 'sticky') return;
+    var r = e.target.getBoundingClientRect(), t = topp.getBoundingClientRect().bottom;
+    if (r.top < t + 8 && r.bottom > 0) window.scrollBy(0, r.top - t - 24);
+  });
+
   // kontaktskjemaet: sender til samme adresse som Elementor-skjemaet i dag og viser svaret fra serveren
   var skjema = d.querySelector('[data-kontakt]');
   if (skjema && window.fetch) {

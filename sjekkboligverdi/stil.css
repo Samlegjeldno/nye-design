@@ -35,7 +35,7 @@ figure{margin:0}
 .hopp:focus-visible{outline:3px solid #fff;outline-offset:-7px;border-radius:0}      /* ringen ligger inne i den mørke flaten, ikke over logoen */
 /* lange ord i store overskrifter: skriften krymper på smal skjerm i stedet for at ordet deles (byggets .o og --ord) */
 .o{font-size:min(var(--fs,22px),calc(100cqi / (var(--ord) * .52)))!important}
-.hus-kropp,.sek-inn,.kontaktkort,.forf,.dokument-tekst,.guide-hode-inn,.husrad > li{container-type:inline-size}
+.hus-kropp,.sek-inn,.kontaktkort,.forf,.dokument-tekst,.guide-hode-inn,.husrad > li,.mk-knapp{container-type:inline-size}
 .kicker{font-size:var(--t-liten);font-weight:650;line-height:1.35;color:var(--blekk-2);margin:0 0 10px;letter-spacing:.01em}
 .kicker-ikon{display:flex;align-items:center;gap:8px;color:var(--blekk);font-weight:680;margin-bottom:12px}
 .kicker-ikon .ikon{width:20px;height:20px}
@@ -95,7 +95,10 @@ figure{margin:0}
 .klebrig .knapp{flex:1 1 auto;min-height:56px}
 @media (min-width:861px){.klebrig{display:none!important}}
 
-.samtykke{font-size:14px;line-height:1.6;color:var(--blekk-2);margin:16px 0 0}      /* finskrift: samme størrelse ved hver knapp (03.12.2026) */
+.samtykke{font-size:14px;line-height:1.55;color:var(--blekk-2);margin:16px 0 0}      /* finskrift: samme størrelse ved hver knapp (03.12.2026) */
+/* telefon: tettere linjer, så blokka veier mindre under knappen (runde 4). Ikke mindre enn 14 px og ikke lysere: riggens gulv er 14 px, og
+   kontrasten måles i piksler (#5B6470 i 13 px målte 4,1:1, under 4,5) */
+@media (max-width:720px){.samtykke{line-height:1.45}}
 .samtykke a{color:inherit;white-space:nowrap}
 .samtykke a:focus-visible{outline-width:2px;outline-offset:2px}
 
@@ -130,7 +133,7 @@ figure{margin:0}
 .hero-knapp{display:flex;justify-content:center;margin-top:26px}
 .hero-knapp .knapp{width:100%;min-height:68px;font-size:22px}
 .hero-knapp .knapp img{height:24px}
-.hero-forside .samtykke,.hus-slutt .samtykke{max-width:none;margin:14px auto 0;line-height:1.55;text-wrap:balance}      /* to linjer på PC */
+.hero-forside .samtykke,.hus-slutt .samtykke{max-width:none;margin:12px auto 0;text-wrap:balance}      /* to linjer på PC */
 @media (max-width:360px){.hero-knapp .knapp{font-size:20px;padding:0 14px}.hero-knapp .knapp img{height:21px}}
 /* artiklene og de enkle sidene: et lavere hus, teksten til venstre */
 .hero-artikkel{padding-bottom:10px}
@@ -140,6 +143,9 @@ figure{margin:0}
 .hero-artikkel h1.lengst{--fs:clamp(28px,1.9vw + 15px,46px);line-height:1.08}     /* over 80 tegn */
 .hero-artikkel .hus{--tak-h:clamp(36px,4vw,64px)}
 .hero-artikkel .hus-kropp{padding-top:4px;padding-bottom:calc(var(--tak-h) / 2)}
+/* artiklene: luft under takfoten (runde 4: etiketten sto 8–13 px under den), og like mye lagt til nederst, så innholdet står midt i huset.
+   De enkle sidene har H1 midt under mønet og trenger det ikke */
+.hero-artikkel:not(.hero-enkel) .hus-kropp{--luft:clamp(20px,2.6vw,36px);padding-top:var(--luft);padding-bottom:calc(var(--tak-h) / 2 + var(--luft))}
 .hero-kicker{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .hero-kicker .ikon{width:20px;height:20px;color:var(--blekk)}
 .hero-artikkel .ingress{font-size:clamp(18px,.5vw + 14px,20px);color:var(--blekk-2);margin:18px 0 0}
@@ -184,6 +190,7 @@ figure{margin:0}
   .hero-artikkel .hus{--tak-h:34px}
   .pipe{height:34px;top:calc(var(--tak-h) * .56 - 24px)}
   .hus-kropp{border-radius:0 0 22px 22px;padding:2px 20px 26px}
+  .hero-artikkel:not(.hero-enkel) .hus-kropp{--luft:20px}
   .hero-forside .hus-kropp,.hus-slutt .hus-kropp{padding-top:8px}
   .hero-haker{gap:9px;margin-top:18px}
   .hero-knapp{margin-top:22px}
@@ -200,15 +207,19 @@ figure{margin:0}
 .sek-inn{max-width:var(--innhold);margin:0 auto}
 .sek-hode{margin-bottom:22px;max-width:var(--tekst)}
 .side-forside .sek-kropp > :is(.sitat,.cta,.plate,.faq){max-width:var(--tekst)}
-/* forsiden, seksjoner med bare tekst: overskriften og svaret til venstre, teksten til høyre (fra 1024 px) */
+/* seksjoner med bare tekst (forsiden, om tjenesten, kontakt oss): overskriften og svaret til venstre, teksten til høyre (fra 1024 px).
+   Om tjenesten og kontakt oss (side-bred) har samme brede spalte som forsiden fra 1024 px, så de ikke er en smal spalte midt i en tom flate */
 @media (min-width:1024px){
-  .side-forside .qa .sek-inn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,5vw,72px);align-items:start}
-  .side-forside .qa .sek-hode{margin-bottom:0;position:sticky;top:112px}
-  .side-forside .qa .sek-kropp{padding-top:6px}
-  .side-forside .qa .sek-kropp > *{max-width:none}
-  .side-forside .qa .tre-ledd{grid-template-columns:minmax(0,1fr)}     /* «slik tjener vi penger» i høyre spalte: leddene stablet */
+  .side-bred{--innhold:var(--bred)}
+  .qa .sek-inn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,5vw,72px);align-items:start}
+  .qa .sek-hode{margin-bottom:0;position:sticky;top:112px}
+  .qa .sek-kropp{padding-top:6px}
+  .qa .sek-kropp > *{max-width:none}
+  .qa .tre-ledd{grid-template-columns:minmax(0,1fr)}     /* «slik tjener vi penger» i høyre spalte: leddene stablet */
 }
 .sek h2,.faq-sek h2{--fs:var(--t-h2);font-size:var(--fs);letter-spacing:-.025em;font-weight:720}
+/* telefon: H2 fyller linjene (balance delte dem ved rundt 55 % av bredden og ga tre korte linjer med tom høyreside; runde 4) */
+@media (max-width:599px){.sek h2,.faq-sek h2,.guide-hode h2{text-wrap:pretty}}
 .sek :is(h3,h4,h5,h6){--fs:var(--t-h3);font-size:var(--fs);line-height:1.25;margin:34px 0 10px;font-weight:680}
 .svar{font-size:clamp(19px,.5vw + 15px,21px);line-height:1.5;margin:16px 0 0}
 .svar strong{font-weight:650}
@@ -225,6 +236,21 @@ figure{margin:0}
 .lenkeknapp:hover{background:#1D3446}
 .lenkeknapp.lys{background:transparent;color:var(--blekk)}
 .lenkeknapp.lys:hover{background:var(--blekk);color:#fff}
+
+/* forsidens første seksjon: sitatet og tekstene til venstre, den ene knappen til høyre (klebrig fra 1024 px). Før sto tre like
+   knappeblokker innenfor 900 px og høyre tredjedel var tom; de to andre knappene står nå i seksjonene om å sjekke verdien og om
+   innloggingen med Vipps (runde 4). Under 1024 px står knappen etter tekstene, der WordPress hadde den siste. */
+.med-knapp{margin-top:30px}
+.med-knapp .sitat{margin-top:0}
+.med-knapp :is(.sitat,.cta){max-width:var(--tekst)}
+.mk-tekst > :last-child{margin-bottom:0}
+@media (min-width:1024px){
+  .med-knapp{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:clamp(40px,4vw,56px);align-items:stretch}
+  .mk-tekst > *{max-width:none}
+  .mk-knapp .cta{position:sticky;top:112px;margin:0;background:var(--papir);border-radius:var(--r-kort);padding:26px 24px 24px;box-shadow:var(--skygge-lav)}
+  .mk-knapp .cta-tekst{font-size:22px;letter-spacing:-.01em}
+  .mk-knapp .knapp{padding:0 20px}
+}
 
 /* knappen midt i teksten: etiketten (knappeteksten fra innholdet), Vipps-knappen og samtykket */
 .cta{background:var(--plate);border-radius:var(--r-plate);padding:22px 26px;margin:28px 0 0;display:grid;gap:14px}
@@ -260,6 +286,8 @@ figure{margin:0}
 .toc ol{counter-reset:t}
 .toc li{counter-increment:t}
 .toc a{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:baseline;min-height:44px;padding:9px 0;color:var(--blekk);text-decoration:none;font-weight:600;line-height:1.3}
+/* telefon: tettere rader (22 punkter ble rundt 1 350 px; runde 4). Trykkflaten er fortsatt minst 44 px høy (riggens krav) */
+@media (max-width:720px){.toc a{padding:5px 0;line-height:1.28}.toc{padding:18px 20px 10px}}
 .toc a::before{content:counter(t,decimal-leading-zero);font-size:14px;font-weight:700;color:var(--blekk-2);font-variant-numeric:tabular-nums}
 .toc a:hover{text-decoration:underline}
 .toc-guide{background:#fff}
@@ -275,9 +303,12 @@ figure{margin:0}
 .oppsummert li{position:relative;padding-left:26px}
 .oppsummert li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;height:10px;background:var(--blekk);clip-path:polygon(50% 0,100% 45%,100% 100%,0 100%,0 45%)}
 
-/* husrad: kortene er små hus (gavl + kropp) i flaten som er motsatt av seksjonen */
+/* husrad: kort på rad i flaten som er motsatt av seksjonen. Innholdskortene er rette plater; bare artikkelkortene i oversikten
+   er små hus med gavl (runde 4: taket ble en flat fane på kort på 220–260 px og tok fra betydningen «din bolig») */
 .husrad{display:grid;gap:18px;margin:22px 0 28px;grid-template-columns:minmax(0,1fr)}
 .husrad > li{--hus-flate:var(--plate);display:flex;flex-direction:column}
+.husrad > .kort{background:var(--plate);border-radius:var(--r-plate);padding:22px 22px 24px}
+.husrad > .kort > p:not(.kicker){color:var(--blekk-2);margin:0}
 /* artiklene: kortene i lesespalta (740) ble så smale at teksten brakk på hvert tredje ord. Fra 1180 px er seksjonen med
    kortraden den brede spalta (1080), og alt annet i den står på lesespaltas venstrekant med positiv marg, så teksten står
    der den står i nabo-seksjonene og kortraden ligger innenfor sin egen boks (ingen negativ marg). */
@@ -286,10 +317,10 @@ figure{margin:0}
   .side-artikkel .sek:has(.sek-kropp > .husrad) :is(.sek-hode,.sek-kropp > :not(.husrad)){margin-left:calc((100% - var(--tekst)) / 2)}
   .side-artikkel .sek:has(.sek-kropp > .husrad) .sek-kropp > :not(.husrad,p,ul,ol,h3,h4,h5,h6){max-width:var(--tekst)}
 }
-.husrad .tak{display:block;width:100%;height:30px;fill:var(--hus-flate);margin-bottom:-1px}
-.husrad .hus-kropp{flex:1;border-radius:0 0 var(--r-plate) var(--r-plate);padding:6px 22px 22px;display:flex;flex-direction:column;justify-content:flex-start}
+.art-kort .tak{display:block;width:100%;height:30px;fill:var(--hus-flate);margin-bottom:-1px}
+.art-kort .hus-kropp{flex:1;border-radius:0 0 var(--r-plate) var(--r-plate);padding:6px 22px 22px;display:flex;flex-direction:column;justify-content:flex-start}
 .husrad h3{--fs:20px;font-size:var(--fs);margin:0 0 8px;line-height:1.25}
-.husrad .hus-kropp > p:not(.kicker){color:var(--blekk-2);margin:0}
+.art-kort .hus-kropp > p:not(.kicker){color:var(--blekk-2);margin:0}
 @media (min-width:700px){.husrad-2,.husrad-4{grid-template-columns:repeat(2,minmax(0,1fr))}.husrad-3,.artikkelrad{grid-template-columns:repeat(3,minmax(0,1fr))}
   .husrad-5{grid-template-columns:repeat(6,minmax(0,1fr))}.husrad-5 > li:nth-child(-n+3){grid-column:span 2}.husrad-5 > li:nth-child(n+4){grid-column:span 3}}
 @media (min-width:1100px){.husrad-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -358,6 +389,16 @@ figure{margin:0}
 .om-forf h3{--fs:22px;font-size:var(--fs);margin:0}
 .forf-rolle{color:var(--blekk-2);margin:4px 0 0;font-size:var(--t-liten);font-weight:650}
 .forf-bilde{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none}
+
+/* avsnitt som åpner med et fet merke (Boligverdi:, Kredittscore:, Gjeld:): én plate per avsnitt med ikonet fra regnestykket */
+.merket{display:grid;gap:12px;margin:4px 0 1.1em}
+.merket li{background:var(--plate);border-radius:var(--r-plate);padding:18px 22px;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:center}
+.merket p{margin:0;max-width:none}
+
+/* adresse, e-post og telefon som rader med ikonplate (kontakt oss) */
+.kontaktrader{display:grid;gap:12px;margin:22px 0 0}
+.kontaktrader li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;align-items:center;font-weight:600}
+.kontaktrader a{display:inline-flex;align-items:center;min-height:44px}
 
 /* sitatet */
 .sitat{margin:30px 0 0;background:var(--plate);border-radius:var(--r-plate);padding:26px 30px 24px;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px}
@@ -492,10 +533,21 @@ figure{margin:0}
 .skjema-svar{font-weight:700;margin:4px 0 0}
 .skjema-svar[hidden]{display:none}
 .enkel-sek .sek-inn{max-width:760px}       /* samme bredde som huset over */
-.adressekort{background:var(--stein);border-radius:var(--r-kort);padding:clamp(24px,3vw,36px);display:grid;gap:18px}
-.adressekort .adresse{font-size:19px;line-height:1.6;margin:0}
-.adressekort .ring{margin:0;font-size:19px}
-@media (min-width:700px){.adressekort{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px;align-items:center}}
+/* /kontakt/: kontaktkortets form (runde 4). Adressens fire linjer som rader med ikonplate (2 × 2 når kortet er bredt nok), og
+   ring-setningen på en hvit flate med telefonmerket. Radene er spenn i ett avsnitt, så teksten er den samme som i WordPress. */
+.adressekort{background:var(--stein);border-radius:var(--r-kort);padding:clamp(22px,3vw,34px);display:grid;gap:22px;container-type:inline-size}
+.adressekort .adresse{margin:0;max-width:none;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.adr-rad{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;align-items:center;font-weight:650;line-height:1.35}
+.adr-ik{background:var(--blekk) center/25px 25px no-repeat}
+.adr-kontor{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20.5h16M6.5 20.5V4.5h8v16M14.5 9.5h3v11'/%3E%3Cpath d='M9.2 8h2.6M9.2 11.5h2.6M9.2 15h2.6'/%3E%3C/svg%3E")}
+.adr-sted{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10' r='2.4'/%3E%3C/svg%3E")}
+.adr-post{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='6' width='17' height='12' rx='2'/%3E%3Cpath d='M4 7l8 6 8-6'/%3E%3C/svg%3E")}
+.adr-telefon{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.2 4.5h2.6l1.4 3.8-1.9 1.3a10 10 0 004.9 4.9l1.3-1.9 3.8 1.4v2.6a1.9 1.9 0 01-2 1.9C10.6 18.2 5.8 13.4 5.3 6.5a1.9 1.9 0 011.9-2z'/%3E%3C/svg%3E")}
+.ring-flate{background:var(--papir);border-radius:var(--r-plate);padding:18px 22px;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:center}
+.adressekort .ring{margin:0;max-width:none;font-size:19px;line-height:1.45}
+.adressekort .ring a{white-space:nowrap}
+@container (min-width:560px){.adressekort .adresse{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
+@container (max-width:290px){.ring-flate{grid-template-columns:minmax(0,1fr);row-gap:12px}}      /* til og med 360 px: merket over setningen, ellers fem–seks smale linjer (innholdsbredden, ikke vinduet) */
 .dokument{background:var(--papir);padding:clamp(36px,4vw,56px) var(--gutter) var(--pad-sek);display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
 .dokument-tekst{min-width:0}
 .dokument .sek{background:transparent;padding:0 0 clamp(28px,3vw,40px)}
