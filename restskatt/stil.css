@@ -26,6 +26,9 @@ h1,h2,h3,h4{line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:var(--t-1);font-weight:800;--fs:var(--t-1)}
 h2{font-size:var(--t-2);font-weight:750;--fs:var(--t-2)}
 h3,h4,h5{font-size:var(--t-3);font-weight:700;--fs:var(--t-3);line-height:1.25;letter-spacing:-.01em}
+/* telefon (runde 4): venstrestilte overskrifter fyller linja (balance delte «Hva er forskjellen / på skattemeldingen / og
+   skatteoppgjøret?» på 55 % av bredden). De sentrerte i arket beholder balance. */
+@media (max-width:599px){.les > :is(h2,h3,h4),.kap-tittel,.slutt-h2{text-wrap:pretty}}
 p{text-wrap:pretty}
 strong{font-weight:700}
 .hel{white-space:nowrap}
@@ -146,9 +149,13 @@ h4.ark-tittel{font-size:var(--t-1)}
    fram under det. Myntene og stempelet fra logoen på pulten er tatt ut (kritikken: klippkunst, og de sto på ulik høyde fra side til
    side); bunken følger arkets egen størrelse, så den står likt på hver side og hver bredde. Arket er like bredt som tekstspalta på PC
    (--ark-b), så heroen og alt under den deler én venstrekant og én høyrekant. */
-.hk{--hk-b:var(--ark-b)}
+.hk{--hk-b:var(--ark-b);--b1:9px;--b2:14px}       /* bunkens mål står på heroen: småskriften under bunken (søsken) leser dem også */
 .hk .hero-inn{position:relative;padding:12px var(--gutter) 34px}
-.hk-bunke{position:relative;max-width:var(--hk-b);margin:0 auto;--b1:9px;--b2:14px}
+.hk-bunke{position:relative;max-width:var(--hk-b);margin:0 auto}
+/* småskriften om Zen Finans under bunken, rett på pulten (runde 4): arket slutter med knappen som på refinansiering.no. Midt under
+   arket, i arkets akse, aldri bredere enn 640 px. */
+.hk .hk-etter{max-width:640px;margin:calc(var(--b1) * 2 + 16px) auto 0;text-align:center;text-wrap:balance}
+.hk .hk-etter a{color:var(--blekk)}
 /* to ark under: papirhvite, det nederste litt mørkere (det ligger lengst inn i skyggen), hjørnene runde (bare det øverste arket er
    brettet). Skyggene er korte og lyse, så kantene leses som papir og ikke som grå hyller. */
 .hk-bunke::before,.hk-bunke::after{content:"";position:absolute;border-radius:var(--radius);pointer-events:none}
@@ -182,9 +189,7 @@ h4.ark-tittel{font-size:var(--t-1)}
 .hk-ark .smaa{max-width:62ch;margin-inline:auto;text-wrap:balance}
 .hk-ark .tp a{text-wrap:balance}
 .hk-ark > .sok + .smaa{margin-top:16px}
-/* småskriften om Zen Finans og vilkårene: et eget felt nederst i arket, som merknadsfeltet på et skjema, venstrestilt (sentrert
-   småskrift over sju linjer på telefon var en tekstvegg rett under knappen) */
-.hk-ark > .smaa.samtykke{max-width:none;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--lys);text-align:left;text-wrap:pretty}
+/* (feltet med småskriften om Zen Finans nederst i arket fra runde 3 er borte: teksten står under bunken, .hk-etter over) */
 .hk-ark > .premie{--fs:clamp(1.5rem,1.2rem + 1.4vw,2.25rem);font-size:var(--fs);margin:12px 0 0}
 .hk-ark .feil-lenker{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px}
 .hk-ark .feil-lenker .lenkeknapp{width:100%;justify-content:center}
@@ -197,16 +202,15 @@ h4.ark-tittel{font-size:var(--t-1)}
 @media (max-width:359px){.ark.hk-ark{padding-inline:14px}}
 @media (min-width:600px){
   .hk .hero-inn{padding-top:32px;padding-bottom:52px}
-  .hk-bunke{--b1:12px;--b2:20px}
+  .hk{--b1:12px;--b2:20px}
   .ark.hk-ark{padding:40px 44px 34px}
   .hk-ark > * + *{margin-top:14px}
   .hk-ark > .tp-topp + *{margin-top:18px}
   .hk-ark > .sok-hero{margin-top:24px}
-  .hk-ark > .smaa.samtykke{padding:16px 20px;margin-top:20px}
 }
 @media (min-width:960px){
   .hk .hero-inn{padding-top:44px;padding-bottom:64px}
-  .hk-bunke{--b1:14px;--b2:26px}
+  .hk{--b1:14px;--b2:26px}
   .ark.hk-ark{max-width:var(--hk-b);padding:48px 64px 44px}
   .hk-ark > .tp-topp + *{margin-top:22px}
   .hk-ark > .ingress{font-size:1.25rem}
@@ -240,6 +244,7 @@ h4.ark-tittel{font-size:var(--t-1)}
 .tjeneste-tekst > p{max-width:68ch}
 .tjeneste-bilde{margin-top:28px;max-width:440px}      /* fila er 440 px bred: aldri vist større */
 .tjeneste-bilde img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+@media (max-width:599px){.tjeneste-bilde img{aspect-ratio:3/2}}      /* telefon: 70 px lavere, kalkulatoren kommer tilsvarende før */
 @media (min-width:960px){
   .tjeneste-par{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 48px;align-items:center}
   .tjeneste-bilde{margin:0;max-width:none}
@@ -261,7 +266,7 @@ h4.ark-tittel{font-size:var(--t-1)}
    på, teksten 56 px inn i en 1004-spalte og radene av kort i 1116: tre venstrekanter på samme side (kritikken). Teksten holder
    lesebredden (68 tegn) fra spaltas venstrekant. */
 .les > * + *{margin-top:16px}
-.les > :is(p,ul,ol,h2,h3,h4,h5):not(.kort-grid):not(.trinn):not(.frister):not(.scen):not(.faq){max-width:68ch}
+.les > :is(p,ul,ol,h2,h3,h4,h5):not(.kort-grid):not(.trinn):not(.frister):not(.scen):not(.faq):not(.ikonliste):not(.tallplate){max-width:68ch}
 .les > h2 + .svar{margin-top:14px}
 .les > h3,.les > h4{margin-top:32px}
 .les > h2 + h3{margin-top:20px}
@@ -271,13 +276,25 @@ h4.ark-tittel{font-size:var(--t-1)}
 .punkter{padding-left:1.25em;display:grid;gap:8px}
 .punkter li::marker{color:var(--gress-mork)}
 .punkter li > a:only-child{display:inline-block;padding:11px 0;margin:-8px 0}
-.les > :is(.kort-grid,.trinn,.frister,.scen,.flyt,.kalk,.komp,.tabell,.sitater,.punktkort){margin-top:26px}
+.les > :is(.kort-grid,.trinn,.frister,.scen,.flyt,.kalk,.komp,.tabell,.sitater,.punktkort,.ikonliste,.tallplate){margin-top:26px}
 .komp-tittel{margin-top:30px}
 .komp-intro{color:var(--blekk-2)}
 .les > .komp-tittel + *,.komp > .komp-tittel + *{margin-top:10px}
 .komp > * + *{margin-top:14px}
+/* Runde 4: en komponenttittel rett under H2-en (og svaret) er en bildetekst for komponenten under, ikke en ny overskrift: på fire
+   sider gjentok den H2-en nesten ordrett, og øyet leste to overskrifter på rad. Tabelltitlene likeså. Nivået (h3/h4) er urørt. */
+.les > :is(h2,.svar) + .komp-tittel,.les > :is(h2,.svar) + .komp > .komp-tittel:first-child,.tabell figcaption{
+  font-size:var(--t-liten);--fs:var(--t-liten);font-weight:500;line-height:1.4;letter-spacing:0;color:var(--blekk-2);text-wrap:pretty}
+/* en ingress rett under en slik bildetekst står i samme størrelse, ellers er teksten under større enn tittelen over */
+.les > :is(h2,.svar) + .komp-tittel + .komp-intro,.les > :is(h2,.svar) + .komp > .komp-tittel:first-child + .komp-intro{font-size:var(--t-liten);font-weight:500}
+.les > :is(h2,.svar) + .komp-tittel{margin-top:24px}
+.les > :is(h2,.svar) + .komp-tittel + *,.les > :is(h2,.svar) + .komp > .komp-tittel:first-child + *{margin-top:8px}
+/* tittelen inne i en boks (betalingstidspunktet, eksempelet) er boksens egen: kortets titteltrinn, ikke H3-trinnet */
+.ark-boks > .komp-tittel{font-size:1.125rem;--fs:1.125rem;letter-spacing:0}
 .figur img{border-radius:16px}
 .figur{max-width:520px}
+.figur.figur-bred{max-width:none}
+.figur-bred img{width:100%}
 .kap-tittel{font-size:var(--t-2);font-weight:750;line-height:1.1;letter-spacing:-.02em;--fs:var(--t-2)}
 .guide-start h1{max-width:20ch}
 .guide-start .byline{margin-top:14px}
@@ -314,17 +331,31 @@ h4.ark-tittel{font-size:var(--t-1)}
 .kontakt-kort h5{font-size:1.0625rem;--fs:1.0625rem}
 .kort-tittel a,.kontakt-verdi a{display:inline-block;padding:11px 0;margin:-11px 0}
 
-/* årsakene: ett kort per punkt, tittelen (fet) først */
-.punktkort{list-style:none;padding:0;display:grid;gap:10px;max-width:none!important}
-.punktkort li{position:relative;background:var(--kort);border-radius:16px;padding:16px 20px}
+/* årsaker, råd og grupper (runde 4): en liste uten kort. Ikonet på en liten plate til venstre, tittelens første linje midt ut for
+   det, teksten under tittelen, luft mellom punktene. To spalter fra 700 px. */
+.ikonliste{list-style:none;padding:0;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.ikonliste > li{display:flex;gap:16px;align-items:flex-start}
+.ikonliste .flis{width:40px;height:40px;border-radius:12px;background:var(--kort)}
+.ikonliste .flis .ikon{width:22px;height:22px}
+.ikonliste .kort-inn{padding-top:8px}                   /* 40 px plate, 23 px linje: tittelens første linje midt ut for ikonet */
+@media (min-width:700px){.ikonliste{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}}
+
+/* punktene med fet tittel først (årsakene på forsiden, rettighetene i personvernet): en liste med grønt punkt og luft, ikke ett kort
+   per punkt (runde 4: seks hvite kort under hverandre var den samme veggen som kritikken pekte på i guiden). Lesebredden som teksten. */
+.punktkort{list-style:none;padding:0;display:grid;gap:14px;max-width:68ch}
+.punktkort li{position:relative;padding-left:22px}
+.punktkort li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--gress-mork)}
 .punktkort strong{font-weight:700}
 
-/* nøkkeltall */
-.tall .kort{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px}
-@media (max-width:619px){.tall .kort{padding:16px 20px}}
-.tall .kort > *{flex:0 0 auto}
-.tall-etikett{font-size:var(--t-liten);color:var(--blekk-2);font-weight:600}
-.tall-verdi{font-size:1.375rem;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+/* nøkkeltall (runde 4): ett tallobjekt, en blekkblå plate med fire tall i to spalter, ikke fire like kort under hverandre. Ingen
+   streker mellom tallene: luft og raden bærer det. */
+.tallplate{list-style:none;padding:22px 20px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;
+  background:var(--blekk);color:#fff;border-radius:var(--radius)}
+.tallplate li{min-width:0}
+.tall-etikett{font-size:var(--t-liten);font-weight:600;color:var(--gress-lys);line-height:1.35}
+.tall-verdi{margin-top:4px;font-size:1.25rem;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.tall-merk{display:block;margin-top:2px;font-size:var(--t-liten);font-weight:600;letter-spacing:0;color:#fff}
+@media (min-width:600px){.tallplate{padding:28px 32px;gap:26px 32px}.tall-verdi{font-size:1.625rem}}
 
 /* nummererte steg */
 .trinn{list-style:none;padding:0;display:grid;gap:12px}
@@ -337,12 +368,20 @@ h4.ark-tittel{font-size:var(--t-1)}
 .trinn-enkel .trinn-inn{padding-top:0}
 .trinn-enkel > li{align-items:center}                              /* ett kort steg uten tittel: teksten midt ut for nummeret */
 .trinn-enkel .trinn-inn p{font-weight:600}
-/* «Slik funker det»: fire korte steg står som en rad på PC (nummeret over teksten), to og to fra 960 px, under hverandre på telefon */
-@media (min-width:960px){
+/* «Slik funker det»: fire korte steg (fire til seks ord) står to og to fra 360 px (nummeret over teksten) og som en rad på PC fra
+   1200 px. Under hverandre på telefon ble de 645 px høye, og kalkulatoren kom tilsvarende senere (runde 4). */
+@media (min-width:360px){
   .trinn-rad{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .trinn-rad > li{flex-direction:column;align-items:flex-start;gap:14px;padding:22px}
+  .trinn-rad > li{flex-direction:column;align-items:flex-start;gap:12px;padding:16px}
+  .trinn-rad .nr{width:40px;height:40px}
 }
+@media (min-width:600px){.trinn-rad > li{gap:14px;padding:22px}.trinn-rad .nr{width:44px;height:44px}}
 @media (min-width:1200px){.trinn-rad{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* stegene i guidene (runde 4): ett objekt, én plate med stegene som rader og luft imellom, ikke fem til sju like kort under
+   hverandre (kritikkens vegg av lysegrønne kort). «Slik funker det» (.trinn-rad) står fortsatt som fire kort i en rad. */
+.trinn:not(.trinn-rad){background:var(--kort);border-radius:var(--radius);padding:22px 18px;gap:24px}
+.trinn:not(.trinn-rad) > li{background:none;border-radius:0;padding:0}
+@media (min-width:600px){.trinn:not(.trinn-rad){padding:30px 30px;gap:28px}}
 .trinn-tips,.trinn-fremhevet{background:var(--inni);border-radius:12px;padding:10px 14px}
 .trinn-fremhevet{font-weight:700}
 .trinn-valg{list-style:none;padding:0;display:grid;gap:6px;margin-top:10px!important}
@@ -376,7 +415,7 @@ h4.ark-tittel{font-size:var(--t-1)}
 .ark-boks > .komp-tittel{margin-top:0}
 .scen{list-style:none;padding:0;display:grid;gap:10px}
 .scen > li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 14px;align-items:center;background:var(--inni);border-radius:16px;padding:16px}
-.scen .flis{color:#fff;grid-row:span 2}
+.scen .flis{color:#fff;grid-row:span 2;align-self:start}          /* telefon: ikonet ved tittelen, ikke midt mellom tittel og beløp */
 .scen-god .flis{background:var(--gress-mork)}
 .scen-midt .flis{background:var(--blekk)}
 .scen-sen .flis{background:var(--varsel)}
@@ -389,7 +428,7 @@ h4.ark-tittel{font-size:var(--t-1)}
 .scen.uten-sum .flis{grid-row:auto}
 @media (min-width:560px){
   .scen > li{grid-template-columns:46px minmax(0,1fr) auto;padding:16px 20px}
-  .scen .flis{grid-row:auto}
+  .scen .flis{grid-row:auto;align-self:center}
   .scen-sum{grid-column:3;flex-direction:column;align-items:flex-end;gap:0}
   .scen-ekstra{text-align:right}
   .ark-boks{padding:26px 26px}
@@ -397,9 +436,13 @@ h4.ark-tittel{font-size:var(--t-1)}
 
 /* kalkulatoren */
 .kalk{background:var(--kort);border-radius:var(--radius);padding:22px 18px 22px;position:relative}
-.kalk-hode h3{margin:0 0 4px}
-.kalk-hode p{color:var(--blekk-2)}
-.kalk-felt{position:relative;margin-top:16px;max-width:420px}
+/* kalkulatorens egen tittel er kortets tittel (kortets trinn, ikke H3-trinnet): den gjentok H1/H2 rett over (runde 4) */
+.kalk-hode h3{margin:0 0 2px;font-size:1.125rem;--fs:1.125rem;letter-spacing:0}
+.kalk-hode p{color:var(--blekk-2);font-size:var(--t-liten);line-height:1.45}
+.kalk-felt{position:relative;margin-top:14px;max-width:420px}
+/* kalkulatorsida: seksjonen med kalkulatoren står rett under heroen og har kortere luft over, så feltet når første skjerm */
+.verktoy-sek .sek-inn{padding-top:32px}
+@media (min-width:960px){.verktoy-sek .sek-inn{padding-top:56px}}
 .kalk-inn{display:block;width:100%;border:2px solid var(--blekk-2);border-radius:14px;background:var(--inni);font:inherit;font-size:1.75rem;font-weight:800;
   color:var(--blekk);padding:8px 58px 8px 16px;min-height:62px}
 .kalk-inn:focus-visible{outline:3px solid var(--blekk);outline-offset:3px;border-radius:14px}
@@ -427,14 +470,20 @@ h4.ark-tittel{font-size:var(--t-1)}
 .sitat blockquote{margin:0;flex:1 1 auto}
 .sitat figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--t-liten);color:var(--blekk-2);font-weight:600}
 .les > .sitat{max-width:none}
-/* PC: under hverandre i spalta, merket til venstre og teksten til høyre. Tre i en rad i 820 px ga kort på 5–12 linjer med tomrom
-   under de korte (runde 3). */
-@media (min-width:760px){
-  .sitat{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:20px;row-gap:8px;padding:26px 30px}
-  .sitat > :not(.sitat-merke){grid-column:2}
-  .sitat-merke{grid-row:1 / span 2}
-  .sitat:has(> .sitat-tittel) > .sitat-merke{grid-row:1 / span 3}      /* uten tittel: to rader, ellers en tom rad nederst */
-  .sitat blockquote{max-width:68ch}
+/* telefon og nettbrett (runde 4): merket på linje med tittelen, ikke på en egen rad over (44 px mindre per sitat) */
+@media (max-width:899px){
+  .sitat:has(> .sitat-tittel){display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:10px;align-items:center}
+  .sitat:has(> .sitat-tittel) > .sitat-merke{width:40px;height:40px;border-radius:12px}
+  .sitat:has(> .sitat-tittel) > :is(blockquote,figcaption){grid-column:1 / -1}
+}
+@media (min-width:600px) and (max-width:899px){.sitat{padding:26px 30px}}
+/* PC (runde 4): tre i en rad fra 900 px, som kritikken ba om. Raden er bredere enn lesespalta (opptil 1116 px), ellers ble sitatene
+   262 px brede og 11 linjer høye (grunnen til at runde 3 stablet dem); navnet står nederst i hvert kort, så kortene slutter likt. */
+@media (min-width:900px){
+  .sitat-sek .sitater{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .sitat{padding:26px 26px 24px}
+  .sitat figcaption{margin-top:auto;padding-top:6px}
+  .sitat blockquote{flex:0 0 auto}
 }
 
 /* spørsmål og svar */
@@ -451,14 +500,14 @@ details[open] > summary .faq-ikon{transform:rotate(180deg)}
 .faq-svar p + p{margin-top:10px}
 
 /* tabellene: stables på telefon */
-.tabell figcaption{font-weight:700;font-size:1rem;margin-bottom:10px}
+.tabell figcaption{margin-bottom:8px}          /* formen (bildetekst) står med komponenttitlene over */
 .tabell-rulle{overflow-x:auto;border-radius:18px;background:var(--kort)}
 .tabell table{width:100%;border-collapse:collapse;font-size:1rem}
 .tabell th,.tabell td{padding:13px 16px;text-align:left;vertical-align:baseline}
-.tabell thead th{color:var(--blekk-2);font-weight:400;font-size:var(--t-liten)}
+.tabell thead th{color:var(--blekk-2);font-weight:500;font-size:var(--t-liten)}   /* samme trinn som tabelltittelen og noten: tabellen har tre */
 .tabell tbody tr + tr :is(th,td){box-shadow:inset 0 1px 0 rgba(18,48,74,.12)}
 .tabell tbody th{font-weight:700}
-.tabell-note{margin-top:10px;font-size:var(--t-liten);color:var(--blekk-2)}
+.tabell-note{margin-top:10px;font-size:var(--t-liten);font-weight:500;color:var(--blekk-2)}
 /* to spalter på smal telefon: mindre luft i cellene, så en dato som ikke deles («24. september 2026») får plass uten sidescroll */
 @media (max-width:400px){.tabell:not(.stabel) :is(th,td){padding:12px 10px}}
 .les > .note{margin-top:10px}
@@ -534,6 +583,13 @@ details[open] > summary .faq-ikon{transform:rotate(180deg)}
 /* kampanjen */
 .vinner{position:relative;max-width:300px}
 .vinner img{border-radius:50%;width:100%}
+/* fra 600 px: vinneren til venstre og teksten ved siden av, ikke et bilde alene med to tredjedeler tom flate til høyre (runde 4) */
+@media (min-width:600px){
+  .vinner-sek .les{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:32px;align-items:center}
+  .vinner-sek .les > :not(.vinner){grid-column:1 / -1}
+  .vinner-sek .les > .vinner{grid-column:1}
+  .vinner-sek .les > .vinner + *{grid-column:2;margin-top:0;font-size:var(--t-3);font-weight:700;line-height:1.3}
+}
 .bunn-sek{background:var(--eng)}
 .bunn-sek .sok{margin-top:22px}
 
@@ -548,7 +604,7 @@ details[open] > summary .faq-ikon{transform:rotate(180deg)}
 @media (max-width:400px){.juridisk .les{font-size:1rem}.juridisk .punkter{padding-left:1.1em}}
 /* 320 px: «Markedsføringssamtykke:» er ett ord på 23 tegn og stakk 31 px ut av kortet (og ga sidescroll); ord deles aldri,
    så kortet får mindre polstring og ordet ett trinn mindre skrift */
-@media (max-width:359px){.juridisk .punktkort li{padding:14px 12px}.juridisk .punktkort strong{font-size:.875rem}}
+@media (max-width:359px){.juridisk .punktkort li{padding-left:18px}.juridisk .punktkort strong{font-size:.875rem}}
 @media (min-width:1024px){.dokument.med-toc{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:start}
   .dokument-toc{position:sticky;top:104px}}
 
