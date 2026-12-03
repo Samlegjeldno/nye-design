@@ -141,6 +141,13 @@ img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px
 @media (min-width:900px){.hero-liste .hero-kort{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-items:center;padding-bottom:var(--pk)}
   .hero-liste .ingress{margin:0;max-width:48ch;justify-self:end}}
 .hero-rapport.uten-bilde .hero-kort{max-width:var(--bred)}
+.hero-rapport h1{--fs:clamp(30px,1.6vw + 18px,44px);line-height:1.1}
+.hero-rapport .hero-bilde img{aspect-ratio:16/9;height:auto}
+@media (min-width:1024px){
+  .hero-rapport:not(.uten-bilde) .hero-inn{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+  .hero-artikkel.hero-rapport:not(.uten-bilde) .hero-bilde{min-height:0;position:static}
+  .hero-artikkel.hero-rapport:not(.uten-bilde) .hero-bilde img{position:static;min-height:0;aspect-ratio:16/9;height:auto}
+}
 .side-enkel .hero-enkel .hero-kort{max-width:880px}
 .side-enkel .hero-dokument .hero-kort{max-width:1102px}
 .lead{font-size:clamp(19px,.6vw + 15px,21px);line-height:1.6;color:var(--blekk)}
@@ -165,6 +172,10 @@ img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px
 .f1{background:var(--papir);--plate:var(--himmel)}
 .f2{background:var(--himmel);--plate:#fff}
 .sek-inn{max-width:var(--tekst);margin:0 auto}
+/* rytmen: luften over og under innholdet i en seksjon er seksjonens egen polstring (en marg på siste blokk, 30 px under en
+   knapperad eller 1,1 em under en liste, gjorde luften under ulik fra seksjon til seksjon; riggens «rytme», 03.12.2026) */
+.sek-inn > :first-child,.sek-inn > .intro-tekst > :first-child{margin-top:0}
+.sek-inn > :last-child,.sek-inn > .intro-tekst > :last-child,.sek-inn > :last-child > :last-child{margin-bottom:0}
 .sek.bred .sek-inn{max-width:var(--bred)}
 .sek.bred .sek-inn > *{max-width:var(--tekst);margin-left:auto;margin-right:auto}
 /* Bare rutenett med tre spalter går ut i full bredde. To spalter (to lister, kort to og to) står i tekstspalten, så en seksjon
@@ -173,6 +184,8 @@ img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px
 .sek.bred .sek-inn > .tabell.stabel{max-width:880px}   /* tre spalter eller flere; to spalter står i tekstspalten */
 .sek-hode{margin-bottom:22px}
 .sek h2,.faq-sek h2{--fs:var(--t-h2);font-size:var(--fs);letter-spacing:-.025em;--inn:40px}
+/* FAQ-overskriften som avsnitt (faq_tagg=p): WordPress hadde «Ofte stilte spørsmål» som avsnitt på /norsk-…/, ikke som H2 (Simen 01.12.2026). Samme form som H2 */
+.faq-sek .faq-tittel{margin:0;max-width:none;font-weight:720;line-height:1.14;color:var(--blekk);text-wrap:balance;--fs:var(--t-h2);font-size:var(--fs);letter-spacing:-.025em;--inn:40px}
 .sek h3,.sek h4,.sek h5,.sek h6{--fs:var(--t-h3);font-size:var(--fs);line-height:1.25;margin:34px 0 12px;--inn:40px}
 .sek-hode :is(h3,h4,h5,h6){margin-top:0;--fs:clamp(24px,1.2vw + 14px,30px);letter-spacing:-.02em}
 .svar{font-size:clamp(19px,.6vw + 15px,21px);line-height:1.55;margin:16px 0 0}
@@ -335,7 +348,9 @@ img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px
 }
 @media (min-width:1000px){.ikonkort-merket{grid-template-columns:repeat(3,1fr)}}
 .ikonkort li,.tittelkort li,.faktor{background:var(--plate);border-radius:var(--r-plate);padding:24px}
-.ikonkort > li,.tittelkort > li,.faktor:not(.avgjorende){display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+/* kort i en rad: innholdet øverst i hvert kort, så titlene står på samme linje (design-skillen, sjekkboligverdi.no 01.12.2026); før
+   sto innholdet midt i høyden, og titlene i samme rad sto opptil 14 px forskjøvet */
+.ikonkort > li,.tittelkort > li,.faktor:not(.avgjorende){display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
 .ikonkort > li > p,.tittelkort > li > p,.faktor > *{align-self:stretch}
 .kort-tittel{font-size:20px;font-weight:700;line-height:1.25;margin:14px 0 8px;color:inherit}
 .tittelkort .kort-tittel{margin-top:0}
@@ -372,7 +387,7 @@ img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px
 .skala-tall{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tolister{display:grid;gap:16px;margin:20px 0 28px}
 @media (min-width:760px){.tolister{grid-template-columns:1fr 1fr}}
-.tolister > div{background:var(--plate);border-radius:var(--r-plate);padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
+.tolister > div{background:var(--plate);border-radius:var(--r-plate);padding:22px 24px;display:flex;flex-direction:column;justify-content:flex-start}
 .tolister ul{display:grid;gap:10px;margin-top:10px}
 .tolister li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start}
 .tolister li .ikon{width:22px;height:22px;stroke-width:2.4;margin-top:3px}
@@ -445,9 +460,12 @@ img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px
 .rapport-inn{max-width:var(--bred);margin:0 auto;display:grid;gap:28px}
 .tall-del > :is(h3,h4,.oppsummert){--fs:var(--t-liten);font-size:var(--fs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blekk-2);margin:0 0 14px}
 .tallkort{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-.tallkort li{background:var(--himmel);border-radius:var(--r-plate);padding:20px 22px;line-height:1.5;display:flex;flex-direction:column;justify-content:center}
+.tallkort li{background:var(--himmel);border-radius:var(--r-plate);padding:20px 22px;line-height:1.5;display:flex;flex-direction:column;justify-content:flex-start}
 @media (min-width:700px){.tallkort-4{grid-template-columns:repeat(2,minmax(0,1fr))}.tallkort-3,.tallkort-6{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .tallkort-5{grid-template-columns:repeat(6,minmax(0,1fr))}.tallkort-5 > li{grid-column:span 2}.tallkort-5 > li:nth-child(-n+2){grid-column:span 3}}
+  .tallkort-5{grid-template-columns:repeat(2,minmax(0,1fr))}.tallkort-5 > li:last-child{grid-column:1/-1}}
+/* fem tallkort: 2 + 3 først fra 1000 px; i tre spalter på nettbrett ble kortene 210 px brede og «kredittopplysningsforetak.»
+   nådde kortkanten (03.12.2026). Under 1000 px to og to, det siste i full bredde. */
+@media (min-width:1000px){.tallkort-5{grid-template-columns:repeat(6,minmax(0,1fr))}.tallkort-5 > li,.tallkort-5 > li:last-child{grid-column:span 2}.tallkort-5 > li:nth-child(-n+2){grid-column:span 3}}
 .tallkort li strong:first-child{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--lenke);margin-bottom:4px}
 .graf-intro{color:var(--blekk-2);max-width:68ch}
 .tallkort + .graf-intro{margin-top:40px}
@@ -457,6 +475,7 @@ img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px
 .kapitler > .sek{padding:0;background:none}
 .kapitler > .sek + .sek{margin-top:clamp(40px,4.5vw,56px)}
 .kildekap .sek-inn{background:var(--plate);border-radius:var(--r-plate);padding:26px 28px}
+.sek-hode > .kap-etikett{--fs:var(--t-liten);font-size:var(--fs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lenke);margin:0 0 10px}
 
 /* bloggen: innleggene som kort på himmelen */
 .himmel{background:var(--himmel)}
@@ -471,7 +490,7 @@ img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px
 .post-bilde{aspect-ratio:16/10;overflow:hidden;border-radius:14px}
 .post-bilde img{width:100%;height:100%;object-fit:cover}
 .post-tekst{padding:16px 12px 0;display:flex;flex-direction:column;gap:8px;flex:1}
-.post .post-tekst > p:last-child{margin-top:auto}  /* utdraget i bunnen: innholdet står da midt i høyden i alle kortene i en rad (riggens symmetri) */
+/* utdraget står rett under tittelen; kortene i en rad er like høye, og luften samles nederst (riggens rad-regel: samme topp i raden) */
 .post-dato{font-size:var(--t-liten);color:var(--blekk-2);margin:0}
 .post h2{font-size:20px;line-height:1.28;letter-spacing:-.01em;--fs:20px;--inn:84px}
 .post h2 a{color:var(--blekk);text-decoration:none}
@@ -558,6 +577,8 @@ body.har-klebrig .fot-kopi{padding-bottom:110px}
   .hero-forside .innlogging .knapp,.slutt .innlogging .knapp{width:100%}
   .hero-haker{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;margin:18px auto 0;gap:8px}
   .bevis{font-size:15px;margin-bottom:12px}
+  .hero-forside .bevis{display:block;text-align:center;text-wrap:balance;margin-bottom:8px}
+  .hero-forside .bevis .hake{display:inline-block;vertical-align:-7px;margin-right:9px;width:24px;height:24px;padding:4.5px}
   .hero-foto{margin-top:26px;border-radius:24px}
   .hero-foto img{aspect-ratio:4/3}
   .hero-bilde{border-radius:24px}
@@ -568,6 +589,31 @@ body.har-klebrig .fot-kopi{padding-bottom:110px}
   .skalaliste li{grid-template-columns:26px 5.4em minmax(0,1fr);gap:10px}
   .slutt-kort{border-radius:24px}
   .dokument .sek{padding:24px 20px}
+}
+/* stegene og tidslinjen på smal telefon: nummeret over teksten, så lange ord («kredittopplysningsforetakene») får hele bredden
+   (i to spalter var tekstspalta 178 px på 320 px skjerm, og ordet gikk ut av kortet) */
+@media (max-width:400px){
+  .prosess-steg li,.tidslinje li{grid-template-columns:minmax(0,1fr);padding:20px}
+  .prosess-steg .nr{grid-row:auto;margin-bottom:10px}
+  .prosess-steg li > :not(.nr){grid-column:1}
+  .tidslinje .nr{margin-bottom:10px}
+}
+/* 320 px (iPhone SE første generasjon, små Android): knappene, overskriftene og de lange ordene får plass uten å deles (03.12.2026) */
+@media (max-width:359px){
+  :root{--t-h2:23px}
+  .knapp{padding:0 10px;gap:6px}   /* skriften står på 19 px: hvit på Vipps-oransje er 3,1:1 og holder bare som stor tekst */
+  .knapp-vipps img{height:21px}.knapp-bankid img{height:17px}
+  .hero-kort,.hero-forside .hero-kort{padding:20px 16px 18px}
+  .slutt-kort{padding:26px 16px 22px}
+  .cta{padding:20px 14px}
+  .klebrig{gap:8px;padding-left:8px;padding-right:8px}
+  .klebrig .knapp-vipps{padding:0 10px}.klebrig .kun-merke{padding:0 12px}.klebrig .kun-merke img{height:16px}.klebrig .knapp-vipps img{height:19px}
+  .faq summary{padding:14px 16px;gap:10px;font-size:15px}.faq-ikon{width:30px;height:30px}.faq-ikon::before,.faq-ikon::after{top:14px;left:9px;right:9px}
+  .faq-svar{padding:0 16px 14px}
+  .kontaktkort,.skjemakort{padding:20px 16px}
+  .kontaktliste li{grid-template-columns:36px minmax(0,1fr);gap:10px;font-size:14px}.kontaktliste .ikon{width:36px;height:36px;padding:8px}
+  .tabell{padding:16px 14px}.tabell table,.tabell figcaption{font-size:15px}.tabell th,.tabell td{padding-right:10px}
+  .kalk-svar{grid-template-columns:minmax(0,1fr)}.kalk-kort output{font-size:26px}.kalk-kort{padding:16px 16px}
 }
 
 /* fokuspunkt per bilde (ansiktene, regnet av bygg.py) */
