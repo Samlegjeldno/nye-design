@@ -260,7 +260,7 @@ form.elementor-form button.elementor-button {
       top: 18px;
       left: 30px;
       content: '';
-      background-image: url("/nye-design/gjeldsmeglerennorge/wp-content/uploads/2021/04/icon-faq-question.jpg");
+      background-image: url("https://gjeldsmeglerennorge.no/wp-content/uploads/2021/04/icon-faq-question.jpg");
       background-repeat: no-repeat;
       background-position: center;
       background-size: contain;
@@ -314,7 +314,7 @@ form.elementor-form button.elementor-button {
       top: 18px;
       left: 30px;
       content: '';
-      background-image: url("/nye-design/gjeldsmeglerennorge/wp-content/uploads/2021/04/icon-faq-answer.jpg");
+      background-image: url("https://gjeldsmeglerennorge.no/wp-content/uploads/2021/04/icon-faq-answer.jpg");
       background-repeat: no-repeat;
       background-position: center;
       background-size: contain;
@@ -404,7 +404,7 @@ form.elementor-form button.elementor-button {
             top: 0;
             display: block;
             content: '';
-            background-image: url("/nye-design/gjeldsmeglerennorge/wp-content/uploads/2021/04/icon-checked-green-transparent.png");
+            background-image: url("https://gjeldsmeglerennorge.no/wp-content/uploads/2021/04/icon-checked-green-transparent.png");
             width: 34px;
             height: 28px;
             background-position: center;
@@ -597,7 +597,7 @@ form.elementor-form button.elementor-button {
         top: 0;
         display: block;
         content: '';
-        background-image: url("/nye-design/gjeldsmeglerennorge/wp-content/uploads/2021/04/icon-checked-green-transparent.png");
+        background-image: url("https://gjeldsmeglerennorge.no/wp-content/uploads/2021/04/icon-checked-green-transparent.png");
         width: 34px;
         height: 28px;
         background-position: center;

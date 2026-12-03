@@ -108,22 +108,8 @@ strong{font-weight:700}
 h4.ark-tittel{font-size:var(--t-1)}
 .stempel-tittel{float:right;--s:50px;margin:0 0 8px 12px}
 .ark-tekst .ingress{font-size:1.125rem;line-height:1.55;color:var(--blekk);max-width:58ch;margin-bottom:18px}
-.ark-tekst .sok-hero{margin-top:4px;clear:both}
-.ark-smaa{margin-top:18px;clear:both}
-.ark-smaa > * + *{margin-top:12px}
-.ark-smaa .smaa{max-width:none}
-.ark-bilde{display:none}
-/* personsida på telefon og nettbrett: portrettet lite og rundt øverst til høyre i arket, med stempelet i hjørnet av bildet */
-@media (max-width:959px){
-  .ark-bilde.ark-portrett{display:block;position:absolute;top:30px;right:20px;width:84px}
-  .ark-portrett img{width:100%;height:auto;aspect-ratio:1;border-radius:50%}
-  .ark-portrett .stempel{position:absolute;right:-6px;bottom:-6px;--s:34px;border-width:3px}
-  .hero-person .ark-tittel,.hero-person .ark-tekst .ingress{margin-right:100px}
-}
-@media (min-width:600px) and (max-width:959px){
-  .ark-bilde.ark-portrett{top:46px;right:40px;width:104px}
-  .hero-person .ark-tittel,.hero-person .ark-tekst .ingress{margin-right:124px}
-}
+/* (bildet i arket, småtekstradene og portrettet ved tittelen fra heroen før 2.12.2026 er tatt ut: heroen med knapp er nå arket i
+   refinansiering-oppsettet under, og bare dokumentene bruker .ark-tekst) */
 .byline{container-type:inline-size;font-size:var(--t-liten);color:var(--blekk-2);margin:-4px 0 16px;white-space:nowrap}
 .byline a{color:var(--blekk);font-weight:700}
 .bl-del{white-space:nowrap}
@@ -139,8 +125,6 @@ h4.ark-tittel{font-size:var(--t-1)}
 .tp-ikon{display:inline-block;width:22px;height:22px;padding:4px;border-radius:50%;background:var(--blekk);color:#fff;stroke-width:3.2;margin-right:9px;vertical-align:-6px}
 .tp-ord{font-weight:700;margin-right:6px}
 .tp a:hover .tp-tekst{text-decoration:underline;text-decoration-color:var(--gress)}
-.tp-topp{margin:-10px 0 4px;padding-right:calc(var(--brettet,34px) + 4px)}
-@media (min-width:960px){.med-bilde .tp-topp{padding-right:0}}
 @media (min-width:600px){
   .hero-inn{padding-top:28px;padding-bottom:44px}
   .ark{padding:46px 40px 40px;--brettet:44px}
@@ -149,30 +133,102 @@ h4.ark-tittel{font-size:var(--t-1)}
 @media (min-width:960px){
   .hero-inn{padding-top:28px;padding-bottom:52px}
   .ark{padding:52px 56px 46px;--brettet:52px}
-  .ark:not(.med-bilde){max-width:calc(var(--les) + 112px)}
-  .ark.med-bilde{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,36vw,440px);gap:0 48px;align-items:stretch}
-  .ark.med-bilde .ark-smaa{grid-column:1;margin-top:28px}
-  .ark.med-bilde .ark-smaa.to{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:start}
-  .ark.med-bilde .ark-smaa.to > * + *{margin-top:0}
-  .ark.smaa-ved{grid-template-rows:minmax(0,1fr) auto}
-  .ark.smaa-ved > .ark-bilde{grid-row:1 / span 2}
-  .ark.smaa-ved > .ark-smaa{grid-row:2;margin-top:24px}
-  .ark.med-bilde .stempel-tittel{display:none}
-  .ark.med-bilde > .ark-tekst{align-self:center}
-  .ark-bilde{display:block;position:relative;min-height:380px}
-  .ark-bilde picture,.ark-bilde img{width:100%;height:100%}
-  /* bildet fyller høyden teksten gir (minst 380 px), i stedet for å gi arket sin egen høyde (550 px): en hero med tittel og knapp
-     ble 650 px høy med en tom halvdel ved siden av bildet. Portrettet og det kvadratiske bildet beholder sin form. */
-  .ark-bilde:not(.ark-portrett):not(.ark-liten) picture{position:absolute;inset:0}
-  .ark-bilde img{object-fit:cover;object-position:50% 28%;border-radius:16px}
-  .ark-bilde .stempel{position:absolute;left:20px;bottom:20px;--s:84px;border-width:6px}
-  .ark-portrett,.ark-liten{min-height:0;align-self:center}
-  .ark-portrett{width:min(300px,100%);justify-self:center}
-  .ark-liten img{height:auto;aspect-ratio:1}
-  .ark-portrett img{height:auto;aspect-ratio:1;border-radius:50%}
+  .ark:not(.hk-ark){max-width:calc(var(--les) + 112px)}
   .ark-tekst .ingress{font-size:1.25rem}
 }
 .hero-dokument .ark-tittel{max-width:24ch}
+
+/* ── heroen på sidene med søknadsknapp: refinansiering.no-oppsettet (Simen 01.12.2026) i arkets form ───────────────────────
+   Ett sentrert ark på den grønne pulten. Ovenfra: vurderingen (forsiden), overskriften, forfatterlinja (artiklene), én innledende
+   setning, hakene, knappen i full arkbredde og småskriften. Ingen bilder i arket; bildet står øverst i første seksjon under.
+   PC fra 1180 px: myntene og stempelet fra logoen ligger på pulten ved siden av arket (logoens komposisjon i heroens skala). */
+.hk{--hk-b:640px}
+.hero-salg{--hk-b:700px}
+.hero-artikkel{--hk-b:760px}
+.hero-kampanje{--hk-b:720px}
+.hk .hero-inn{position:relative;padding:12px var(--gutter) 26px}
+.ark.hk-ark{max-width:var(--hk-b);margin:0 auto;padding:24px 18px 22px;text-align:center;container-type:inline-size}
+.hk-ark > *{margin:0}
+.hk-ark > * + *{margin-top:12px}
+/* første linje fri av det brettede hjørnet, likt på begge sider (telefon: hjørnet når ned i første linje; fra 600 px står linja under) */
+@media (max-width:599px){.hk-ark > :first-child{padding-inline:calc(var(--brettet,34px) - 12px)}}
+.hk-ark .ark-tittel{--fs:clamp(2rem,1.45rem + 2.3vw,3.25rem);font-size:var(--fs);margin:0;line-height:1.04}
+.hk-ark .ark-tittel.hk-lang{--fs:clamp(1.75rem,1.4rem + 1.6vw,2.625rem);line-height:1.08}
+.hk-ark .ark-tittel.hk-lengst{--fs:clamp(1.5rem,1.28rem + 1.1vw,2.125rem);line-height:1.12}
+.hk-ark > .tp-topp{margin:-6px 0 0}
+@media (min-width:600px){.hk-ark > .tp-topp{padding-inline:0}}
+.hk-ark > .tp-topp + *{margin-top:8px}
+.hk-ark .tp a{padding:6px 0}
+.hk-ark > .ingress{font-size:1.125rem;line-height:1.5;max-width:44ch;margin-inline:auto}
+.hk-ark > .byline{margin-top:10px}
+.hk-ark > .haker{width:fit-content;max-width:100%;margin:16px auto 0;text-align:left;gap:8px}
+.hk-ark .haker li{line-height:1.4}
+.hk-ark .haker .hake{width:22px;height:22px}
+.hk-ark .sok{align-items:stretch;gap:0}
+.hk-ark > .sok-hero{margin-top:20px}
+.hk-ark .sok .knapp{width:100%;min-width:0}
+.hk-ark .smaa{max-width:62ch;margin-inline:auto;text-wrap:balance}
+.hk-ark .tp a{text-wrap:balance}
+.hk-ark > .sok + .smaa{margin-top:16px}
+.hk-ark > .premie{--fs:clamp(1.5rem,1.2rem + 1.4vw,2.25rem);font-size:var(--fs);margin:12px 0 0}
+.hk-ark .feil-lenker{justify-content:center;margin-top:18px}
+/* telefon: lenkene videre under hverandre i full bredde (1 + 1 + 2 i midten så ujevnt ut) */
+@media (max-width:599px){.hk-ark .feil-lenker{flex-direction:column;align-items:stretch}.hk-ark .feil-lenker .lenkeknapp{width:100%;justify-content:center}}
+.hk-ark .person-kontakt{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;margin-top:6px}
+.hk-ark > .hk-portrett{padding-block:6px;margin-top:-6px}   /* ringen står inne i sin egen boks, og arket har lik luft over og under */
+.hk-portrett img{width:92px;height:92px;margin:0 auto;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px var(--hvit),0 0 0 6px var(--eng)}
+.hk-ark > .hk-portrett + *{margin-top:16px}
+.hk-pynt{display:none}
+@media (max-width:359px){.ark.hk-ark{padding-inline:14px}}
+@media (min-width:600px){
+  .hk .hero-inn{padding-top:32px;padding-bottom:44px}
+  .ark.hk-ark{padding:40px 44px 34px}
+  .hk-ark > * + *{margin-top:14px}
+  .hk-ark > .sok-hero{margin-top:24px}
+}
+@media (min-width:960px){
+  .hk .hero-inn{padding-top:40px;padding-bottom:56px}
+  .ark.hk-ark{max-width:var(--hk-b);padding:48px 60px 42px}
+  .hk-ark > .ingress{font-size:1.25rem}
+  .hk-ark .sok .knapp{min-height:68px;font-size:1.25rem}
+  .hk-portrett img{width:112px;height:112px}
+}
+@media (min-width:1180px){
+  /* størrelsen følger plassen ved siden av arket (50vw minus halve arket), så myntene og stempelet aldri når skjermkanten:
+     artikkelarket er 760 px, og ved 1180 px er det bare 210 px på hver side */
+  .hk-pynt{display:block;position:absolute;pointer-events:none}
+  .hk-mynter{--w:min(188px,calc(50vw - var(--hk-b) / 2 - 76px));width:var(--w);left:calc(50% - var(--hk-b) / 2 - var(--w) - 44px);bottom:72px}
+  .hk-mynt-svg{display:block;width:100%;height:auto;overflow:visible}
+  .hk-mynt-svg .mk{fill:var(--gress-mork)}
+  .hk-mynt-svg .mt{fill:var(--gress)}
+  .hk-mynt-svg g > *{stroke:var(--eng);stroke-width:2.5}
+  /* stempelet er rotert: boksen rundt det er stor nok til hele den roterte flaten (stempelet × 1,19), så ingenting går utenfor */
+  .hk-stempel{--w:min(136px,calc(50vw - var(--hk-b) / 2 - 72px));display:grid;place-items:center;width:var(--w);height:var(--w);
+    right:calc(50% - var(--hk-b) / 2 - var(--w) - 40px);top:84px}
+  .stempel-pult{--s:calc(var(--w) * .82);border-width:7px;transform:rotate(-12deg);box-shadow:0 18px 30px -18px rgba(18,48,74,.6)}
+}
+
+/* bildet som sto i heroen, øverst i første seksjon under (artiklene, om oss, kontakt): 16:9 på telefon og nettbrett, 3:1 på PC */
+.les > .start-bilde + *{margin-top:28px}
+.start-bilde img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
+/* nettbrett: 16:9 i full bredde fylte nesten hele skjermen; 2:1 av samme utsnitt (beskåret mest nedenfra, så hodet aldri kuttes) */
+@media (min-width:600px) and (max-width:959px){.start-bilde img{aspect-ratio:2/1;object-position:50% 30%}}
+@media (min-width:960px){
+  .start-bilde img{aspect-ratio:3/1;border-radius:20px}
+  .start-bilde-lite{max-width:540px}
+  .start-bilde-lite img{aspect-ratio:16/9}
+  .les > .start-bilde + *{margin-top:36px}
+}
+/* forsiden: rådgiveren ved «Om tjenesten», ved siden av teksten på PC */
+.tjeneste-tekst > * + *{margin-top:16px}
+.tjeneste-tekst > p{max-width:68ch}
+.tjeneste-bilde{margin-top:28px;max-width:440px}      /* fila er 440 px bred: aldri vist større */
+.tjeneste-bilde img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+@media (min-width:960px){
+  .tjeneste-par{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 64px;align-items:center}
+  .tjeneste-bilde{margin:0;max-width:none}
+  .tjeneste-bilde img{aspect-ratio:4/5;border-radius:20px}
+}
 .feil-lenker{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .feil-lenker .lenkeknapp-rad{margin:0}
 /* kampanjen: den store overskriften med ordet som bærer saken markert */
@@ -442,18 +498,19 @@ details[open] > summary .faq-ikon{transform:rotate(180deg)}
 .post-inn{padding:16px 8px 0;display:flex;flex-direction:column;gap:8px;flex:1 1 auto}
 .post-pil{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--flis);color:var(--gress-mork);margin-top:auto}
 .post-meta{margin-bottom:6px}
-.post h2{font-size:1.3125rem;line-height:1.25;--fs:1.3125rem;letter-spacing:-.01em}
-.post h2 a{text-decoration:none;color:var(--blekk)}
-.post h2 a::after{content:"";position:absolute;inset:0}
+/* innleggstitlene er H3 som i WordPress-lista (SEO likt WordPress, Simen 01.12.2026); samme form som da de var H2 */
+.post h3{font-size:1.3125rem;line-height:1.25;--fs:1.3125rem;letter-spacing:-.01em;font-weight:750}
+.post h3 a{text-decoration:none;color:var(--blekk)}
+.post h3 a::after{content:"";position:absolute;inset:0}
 .post-dato{font-size:var(--t-liten);font-weight:600;color:var(--blekk-2)}
 .post-meta{color:var(--blekk-2);font-size:var(--t-liten)}
-.post:hover h2 a{text-decoration:underline;text-decoration-color:var(--gress)}
+.post:hover h3 a{text-decoration:underline;text-decoration-color:var(--gress)}
 /* telefon: bildet som et lite kvadrat ved siden av teksten. Med bildet over var hvert kort 550 px høyt og lista 13 skjermer lang. */
 @media (max-width:699px){
   .post{flex-direction:row;align-items:flex-start;gap:14px;padding:12px}
   .post-bilde{width:96px;flex:none;aspect-ratio:1;object-position:50% 30%;border-radius:10px}
   .post-inn{padding:0;gap:6px}
-  .post h2{font-size:1.125rem;--fs:1.125rem;line-height:1.3}
+  .post h3{font-size:1.125rem;--fs:1.125rem;line-height:1.3}
   .post-pil{display:none}
   .post-meta{margin-bottom:0}                       /* luften over pila trengs ikke når pila ikke vises */
 }
@@ -547,5 +604,5 @@ body.har-klebrig .fot-kopi{padding-bottom:110px}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
-/* beskjæringen av bildet i heroen, regnet fra ansiktet (bygg.py) */
-.ark-bilde img.fy0{object-position:50% 0%}.ark-bilde img.fy7{object-position:50% 7%}.ark-bilde img.fy9{object-position:50% 9%}.ark-bilde img.fy28{object-position:50% 28%}.ark-bilde img.fy29{object-position:50% 29%}.ark-bilde img.fy32{object-position:50% 32%}.ark-bilde img.fy100{object-position:50% 100%}
+/* beskjæringen av rådgiverbildene (4:5-utsnittet), regnet fra ansiktet (bygg.py) */
+img.fy29{object-position:50% 29%}
