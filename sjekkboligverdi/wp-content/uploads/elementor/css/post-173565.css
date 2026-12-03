@@ -9,27 +9,27 @@
 	font-style: normal;
 	font-weight: normal;
 	font-display: auto;
-	src: url('/nye-design/sjekkboligverdi/wp-content/uploads/2024/10/OverusedGrotesk-Roman.ttf') format('truetype');
+	src: url('https://sjekkboligverdi.no/wp-content/uploads/2024/10/OverusedGrotesk-Roman.ttf') format('truetype');
 }
 @font-face {
 	font-family: 'Overused grotesk';
 	font-style: normal;
 	font-weight: 200;
 	font-display: auto;
-	src: url('/nye-design/sjekkboligverdi/wp-content/uploads/2024/10/OverusedGrotesk-Roman.ttf') format('truetype');
+	src: url('https://sjekkboligverdi.no/wp-content/uploads/2024/10/OverusedGrotesk-Roman.ttf') format('truetype');
 }
 @font-face {
 	font-family: 'Overused grotesk';
 	font-style: normal;
 	font-weight: 500;
 	font-display: auto;
-	src: url('/nye-design/sjekkboligverdi/wp-content/uploads/2024/10/OverusedGrotesk-Medium.ttf') format('truetype');
+	src: url('https://sjekkboligverdi.no/wp-content/uploads/2024/10/OverusedGrotesk-Medium.ttf') format('truetype');
 }
 @font-face {
 	font-family: 'Overused grotesk';
 	font-style: normal;
 	font-weight: 700;
 	font-display: auto;
-	src: url('/nye-design/sjekkboligverdi/wp-content/uploads/2024/10/OverusedGrotesk-SemiBold.ttf') format('truetype');
+	src: url('https://sjekkboligverdi.no/wp-content/uploads/2024/10/OverusedGrotesk-SemiBold.ttf') format('truetype');
 }
 /* End Custom Fonts CSS */

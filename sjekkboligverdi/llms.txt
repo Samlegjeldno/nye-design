@@ -1,0 +1,21 @@
+# Sjekk Boligverdi (sjekkboligverdi.no)
+
+> Sjekk Boligverdi er en gratis tjeneste fra Zen Finans AS, en låneformidler registrert hos Finanstilsynet.
+
+## Guider
+- [Boligpriser i Norge: slik utvikler de seg](https://sjekkboligverdi.no/boligpriser-i-norge-slik-utvikler-de-seg/): Boligpriser i Norge forklart: hvem måler prisutviklingen, hva som driver prisene opp og ned, sesongvariasjon, og hvor du finner ferske tall.
+- [Boligverdi og rente: slik avgjør belåningsgraden hva boliglånet koster deg](https://sjekkboligverdi.no/boligverdi-belaningsgrad-og-rente/): Norges Bank hevet styringsrenten til 4,50 prosent. Slik avgjør belåningsgraden renten din, og slik ber du banken regne på nytt.
+- [E-takst: hva det er, hva det koster og hvordan du får en](https://sjekkboligverdi.no/e-takst/): E-takst forklart: hva en e-takst koster, hvordan du får en, hvor lenge den er gyldig, og forskjellen på e-takst, verdivurdering og tilstandsrapport.
+- [Formuesskatt på bolig: bunnfradraget går opp, men boliggrensen på 14 millioner står stille](https://sjekkboligverdi.no/formuesskatt-bolig/): Bunnfradraget i formuesskatten foreslås økt til 1 990 000 kroner, mens boliggrensen på 14 millioner står stille. Slik regner du ut skatten på boligen.
+- [Formuesverdi på bolig](https://sjekkboligverdi.no/formuesverdi-pa-bolig/): Formuesverdi på bolig forklart enkelt: se satsene for primær- og sekundærbolig, forskjellen fra markedsverdi, og hvordan du finner og endrer den.
+- [Hva ble boligen solgt for? Slik finner du salgsprisen](https://sjekkboligverdi.no/hva-ble-boligen-solgt-for/): Hva ble boligen solgt for? Se hvordan du finner salgsprisen gratis i grunnboken og på Finn, hvor lang tid det tar, og hva nabosalg betyr for verdien.
+- [Hva er boligen din verdt nå?](https://sjekkboligverdi.no/hva-er-boligen-verdt/): Boligprisene falt 2,6 prosent i juli 2026. Snittboligen kostet da 4,39 millioner kroner. Se hva som skjer i markedet og hvordan du finner boligens verdi.
+- [Hva er hytta verdt? Snittprisen er 2,7 millioner, men beliggenheten avgjør](https://sjekkboligverdi.no/hva-er-hytta-verdt/): Hytter solgt i 2025 kostet i snitt 2,7 millioner kroner, men snittet går fra 1,0 million i Finnmark til 7,8 i Færder. Slik finner du hva din hytte er verdt.
+- [Verdivurdering av bolig: slik får du riktig markedsverdi](https://sjekkboligverdi.no/verdivurdering-av-bolig-slik-far-du-riktig-markedsverdi/): Lurer du på hva boligen er verdt? Slik får du en riktig verdivurdering av bolig, hva som påvirker markedsverdien og når du bør bruke megler.
+
+## Om tjenesten
+- [Artikler](https://sjekkboligverdi.no/artikler/): Guider om boligverdi, salgspriser, e-takst, verdivurdering, formuesverdi, formuesskatt, belåningsgrad og boligpriser fra Sjekk Boligverdi.
+- [Sjekk boligverdi i dag](https://sjekkboligverdi.no/): Se hva boligen din er verdt – gratis verdivurdering på nett. Estimatet bygger på ferske salg i nabolaget og tar bare sekunder. Logg inn med Vipps.
+- [Kontakt oss](https://sjekkboligverdi.no/kontakt-oss/): Sjekk Boligverdi er en tjeneste levert av Zen Finans, en registrert låneformidler hos Finanstilsynet.
+- [Om tjenesten](https://sjekkboligverdi.no/om-oss/): Sjekk Boligverdi er en gratis tjeneste fra Zen Finans AS, en låneformidler registrert hos Finanstilsynet.
+- [Personvern- og brukervilkår](https://sjekkboligverdi.no/personvern/): Sjekkboligverdi.no er en tjeneste levert av Zen Finans AS. Det er derfor Zen Finans AS sin personvern og brukervilkår som er gjeldende. Dette er som følger:

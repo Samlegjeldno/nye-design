@@ -30,7 +30,7 @@
     rull();
   }
 
-  // klebrig Vipps-knapp (bare smal skjerm): vises når ingen annen Vipps-knapp på siden og ikke bunnen er synlig
+  // klebrig Vipps-knapp (bare smal skjerm): vises når ingen annen innloggingsknapp på siden og ikke bunnen er synlig
   var kleb = d.querySelector('[data-klebrig]');
   if (kleb && 'IntersectionObserver' in window) {
     var synlige = new Set();
@@ -45,7 +45,8 @@
       oppf.forEach(function (o) { if (o.isIntersecting) synlige.add(o.target); else synlige.delete(o.target); });
       oppdater();
     });
-    d.querySelectorAll('main .knapp-vipps, footer.fot').forEach(function (el) { obs.observe(el); });
+    // alle innloggingsknappene i innholdet (data-idp), ikke bare de oransje: splittest-varianten «se verdien» har en egen knapp (03.12.2026)
+    d.querySelectorAll('main [data-idp], footer.fot').forEach(function (el) { obs.observe(el); });
     if (mq.addEventListener) mq.addEventListener('change', oppdater);
     window.addEventListener('scroll', oppdater, {passive: true});
     // et element med tastaturfokus skal aldri gjemme seg bak den klebrige knappen (bare tastatur: et trykk skal aldri flytte siden)
