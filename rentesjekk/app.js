@@ -59,6 +59,20 @@
     });
   }
 
+  // runde 10: toppen er natt i natt over heroen og blir glass med skygge når siden er rullet (en klasse, ingen style-attributt)
+  var topp = d.querySelector('.topp');
+  if (topp) {
+    var rullet = function () { topp.classList.toggle('rullet', (window.scrollY || d.documentElement.scrollTop) > 8); };
+    rullet();
+    window.addEventListener('scroll', rullet, {passive: true});
+  }
+  // runde 10: heroen tennes ved lasting: et lysskjær går gjennom glasset i lupen, og en ring pulserer ut fra kortet to ganger.
+  // Bare uten prefers-reduced-motion; alt er pseudoelementer bak eller rundt innholdet, så ingen tekst starter skjult.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var scene = d.querySelector('.hero');
+    if (scene && window.requestAnimationFrame) requestAnimationFrame(function () { scene.classList.add('tent'); });
+  }
+
   // runde 9: bevegelse som tillegg. Alt står ferdig uten skript; ved prefers-reduced-motion settes ingenting på.
   // Sporene i stegene og flyten fylles, søylene i tegningene vokser og linsene får en ring når de kommer inn i bildet.
   var rolig = window.matchMedia('(prefers-reduced-motion: reduce)');

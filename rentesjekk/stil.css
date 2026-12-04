@@ -9,6 +9,8 @@
   --spalte:800px;--gutter:16px;--maks:1180px;--radius:22px;--skygge:0 16px 30px -22px rgba(14,37,36,.45);
   /* runde 7: lupen fra logoen (et helt, lukket glass med håndtak) som det ene bakgrunnsmerket på den mørke flaten */
   --lupe-bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23214F49' stroke-linecap='round'%3E%3Ccircle cx='250' cy='250' r='200' stroke-width='26'/%3E%3Cpath d='M404 404L556 556' stroke-width='40'/%3E%3C/g%3E%3C/svg%3E");
+  /* runde 10: glasset i heroen med en lyskant (salvie øverst til venstre, natt nede ved håndtaket), så lupen har lys og retning */
+  --lupe-lys:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cdefs%3E%3ClinearGradient id='r' gradientUnits='userSpaceOnUse' x1='60' y1='40' x2='520' y2='540'%3E%3Cstop offset='0' stop-color='%2388B7B5' stop-opacity='.85'/%3E%3Cstop offset='.5' stop-color='%234F7471' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23214F49'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23r)' stroke-linecap='round'%3E%3Ccircle cx='250' cy='250' r='200' stroke-width='26'/%3E%3Cpath d='M404 404L556 556' stroke-width='40'/%3E%3C/g%3E%3C/svg%3E");
   --lupe-merke:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%234F7471' stroke-linecap='round'%3E%3Ccircle cx='250' cy='250' r='190' stroke-width='70'/%3E%3Cpath d='M410 410L540 540' stroke-width='90'/%3E%3C/g%3E%3C/svg%3E");
 }
 @media (min-width:600px){:root{--gutter:24px}}
@@ -31,7 +33,7 @@ p{text-wrap:pretty}
 @media (max-width:599px){h2{text-wrap:pretty}}
 .hel{white-space:nowrap}
 :focus-visible{outline:3px solid var(--fokus);outline-offset:3px;border-radius:6px}
-.hopp{position:absolute;left:16px;top:-80px;z-index:60;background:var(--blekk);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none}
+.hopp{position:absolute;left:16px;top:-80px;z-index:60;background:var(--hvit);color:var(--blekk);padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none}
 .hopp:focus{top:6px}
 /* lange ord i store overskrifter: skriften krymper på smal skjerm i stedet for at ordet deles (byggets .o og --ord) */
 .o{font-size:min(var(--fs,22px),calc(100cqi / (var(--ord) * .56)))!important}
@@ -39,27 +41,49 @@ p{text-wrap:pretty}
 .i-tekst{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;margin-inline:.1em}
 
 /* ── toppen ─────────────────────────────────────────────────────────────────────────────── */
-.topp{position:sticky;top:0;z-index:50;background:var(--hvit);box-shadow:0 10px 24px -22px rgba(14,37,36,.6)}
+/* runde 10: toppen er en del av den mørke scenen, ikke en hvit stripe over den. Over heroen er den natt i natt (ingen søm, ingen
+   skygge); når siden er rullet (app.js setter .rullet) blir den glass over innholdet, med skygge. Logoen i hvitt (samme fil, CSS-filter:
+   den hvite utgaven er merkevarens egen), menypunktene hvite, og siden du står på får en salviestrek under ordet, ikke en flate. */
+.topp{position:sticky;top:0;z-index:50;background-color:var(--natt);color:#fff}
+.topp.rullet{box-shadow:0 16px 32px -24px rgba(0,0,0,.75)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .topp.rullet{background-color:rgba(15,48,45,.9);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+}
+@media (prefers-reduced-motion:no-preference){.topp{transition:background-color .3s,box-shadow .3s}}
 .topp-inn{max-width:var(--maks);margin:0 auto;padding:10px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;min-height:68px}
 .logo{display:flex;align-items:center;min-height:44px;flex:none}
 .logo img{height:40px;width:auto}
+.topp .logo img{filter:brightness(0) invert(1)}
+.topp :focus-visible,.hopp:focus-visible{outline-color:#fff}
 .meny ul{list-style:none;padding:0;display:flex;gap:4px}
-.meny a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:var(--blekk);text-decoration:none;font-weight:600;font-size:1rem;white-space:nowrap}
-.meny a:hover{background:var(--lys)}
-.meny a[aria-current]{color:var(--blekk);background:var(--lys)}
+.meny a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:rgba(255,255,255,.84);text-decoration:none;font-weight:600;font-size:1rem;white-space:nowrap}
+.meny a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:3px;background:rgba(255,255,255,.5);
+  transform:scaleX(0);transform-origin:50% 50%}
+.meny a:hover{color:#fff}
+.meny a:hover::after{transform:scaleX(1)}
+.meny a[aria-current]{color:#fff}
+.meny a[aria-current]::after{background:var(--salvie-3);transform:scaleX(1)}
 .meny a:focus-visible{outline-offset:-3px}
-.meny-knapp{display:none;width:48px;height:48px;border:0;border-radius:14px;background:var(--lys);color:var(--blekk);align-items:center;justify-content:center;cursor:pointer;flex:none}
+@media (prefers-reduced-motion:no-preference){.meny a::after{transition:transform .28s cubic-bezier(.2,.7,.2,1)}}
+/* menyknappen: en ring i natt, ikke en lys flis; åpen er den hvit som menyen den åpner */
+.meny-knapp{display:none;width:48px;height:48px;border:1.5px solid rgba(205,226,222,.38);border-radius:14px;background:transparent;color:#fff;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.meny-knapp:hover{border-color:rgba(255,255,255,.75)}
+.meny-knapp[aria-expanded=true]{background:var(--hvit);border-color:var(--hvit);color:var(--blekk)}
 .meny-knapp .ik-lukke{display:none}
 .meny-knapp[aria-expanded=true] .ik-aapne{display:none}
 .meny-knapp[aria-expanded=true] .ik-lukke{display:block}
 @media (min-width:1024px){.topp-inn{min-height:80px}.logo img{height:46px}}
 @media (max-width:860px){
   .meny-knapp{display:flex}
+  /* den åpne menyen er et hvitt kort på natt, som kortet i heroen */
   .meny{display:none;position:absolute;left:var(--gutter);right:var(--gutter);top:calc(100% - 4px);background:var(--hvit);border-radius:22px;padding:12px;
-    box-shadow:0 24px 40px -18px rgba(14,37,36,.45)}
+    box-shadow:0 28px 48px -18px rgba(0,0,0,.6)}
   .meny-knapp[aria-expanded=true] ~ .meny{display:block}
   .meny ul{flex-direction:column;gap:2px}
-  .meny a{font-size:1.125rem;min-height:52px}
+  .meny a{font-size:1.125rem;min-height:52px;color:var(--blekk)}
+  .meny a::after{display:none}
+  .meny a:hover,.meny a[aria-current]{color:var(--blekk);background:var(--lys)}
+  .topp .meny a:focus-visible{outline-color:var(--blekk)}
 }
 
 /* ── søknadsknappen: samme overalt ────────────────────────────────────────────────────────── */
@@ -1030,6 +1054,52 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 /* tallene står på samme linje i hver rad selv om én ledetekst brekker i to linjer: etiketten og tallet legges mot bunnen */
 .kalk-del{display:flex;flex-direction:column;justify-content:flex-end}
 .sek-avslutt.med-kalk .sek-hode > h2:last-child{margin-bottom:18px}      /* /kredittkort/: kortet har ikke noe svar under overskriften */
+
+/* ── runde 10: heroen får lys og dybde ────────────────────────────────────────────────────────
+   Meningen: kortet er det lupen har funnet. Bak kortet lyser flaten (en salvieglød), under ligger et fint rutenett som i et
+   rentediagram, og glasset i lupen forstørrer rutenettet og fanger lyset (PC fra 1200 px, der lupen står). Ved lasting går et
+   lysskjær gjennom glasset og to ringer pulserer ut fra kortet (bare med skript og uten prefers-reduced-motion; app.js
+   setter .tent). Alt er pseudoelementer bak innholdet: ingen tekst starter skjult, og flatene er natt, salvie og hvitt. */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 50% 48% at 50% 50%,rgba(136,183,181,.30),rgba(136,183,181,.10) 55%,rgba(136,183,181,0) 100%),
+    linear-gradient(rgba(205,226,222,.07) 1px,transparent 1px) 50% 50%/40px 40px,
+    linear-gradient(90deg,rgba(205,226,222,.07) 1px,transparent 1px) 50% 50%/40px 40px;
+  -webkit-mask-image:radial-gradient(ellipse 64% 50% at 50% 50%,#000 30%,transparent 100%);
+          mask-image:radial-gradient(ellipse 64% 50% at 50% 50%,#000 30%,transparent 100%)}
+/* kortet: en tynn lysrand og en smal glassrand i salvie rundt (tegnede ringer innenfor heroens polstring), og en skygge som slutter innenfor heroen (gløden er flaten bak, ikke skyggen: den lakk ned i seksjonen under) */
+.hk .hero-kort{position:relative;
+  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 6px rgba(136,183,181,.16),0 26px 42px -24px rgba(0,0,0,.72)}
+.hk .hero-kort::before,.hk .hero-kort::after{content:"";position:absolute;inset:-9px;border-radius:36px;border:2px solid rgba(136,183,181,.6);opacity:0;pointer-events:none;--ut:-15px}
+@media (min-width:720px){.hk .hero-kort::before,.hk .hero-kort::after{--ut:-34px}}
+@media (min-width:1180px){.hk .hero-kort::before,.hk .hero-kort::after{--ut:-50px}}
+@keyframes rs-puls{0%{inset:-9px;opacity:0}14%{opacity:.85}100%{inset:var(--ut);opacity:0;border-radius:56px}}
+@keyframes rs-skjaer{from{background-position:130% 0,0 0,50% 50%,50% 50%}to{background-position:-30% 0,0 0,50% 50%,50% 50%}}
+@media (prefers-reduced-motion:no-preference){
+  /* to ringer etter hverandre, ferdige etter rundt to sekunder (så et skjermbilde ikke fanger en ring midt i) */
+  .hero.tent .hero-kort::before{animation:rs-puls 1.6s cubic-bezier(.15,.6,.3,1) .15s 1}
+  .hero.tent .hero-kort::after{animation:rs-puls 1.6s cubic-bezier(.15,.6,.3,1) .55s 1}
+}
+/* glasset i lupen (fra 1200 px, der lupen står): natt med forstørret rutenett og lys, nøyaktig innenfor ringen, og det følger lupen
+   når den leter (samme --lx/--ly som ringen) */
+@media (min-width:1200px){
+  .hero.hk:not(.hk-med-bilde){background-image:var(--lupe-lys);--gx:300px;--gy:120px;--gd:348px}
+  .hero.hb{--gx:430px;--gy:50px;--gd:298px}
+  .hero.hk:not(.hk-med-bilde)::after,.hero.hb::after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+    width:var(--gd);height:var(--gd);left:calc(50% + var(--gx) - var(--gd) / 2);top:calc(var(--gy) - var(--gd) / 2);
+    background:
+      linear-gradient(115deg,transparent 38%,rgba(255,255,255,.2) 47%,rgba(255,255,255,.05) 53%,transparent 62%) 130% 0/300% 100% no-repeat,
+      radial-gradient(circle at 36% 30%,rgba(205,226,222,.22),rgba(205,226,222,.06) 50%,rgba(205,226,222,0) 72%),
+      linear-gradient(rgba(205,226,222,.14) 1px,transparent 1px) 50% 50%/64px 64px,
+      linear-gradient(90deg,rgba(205,226,222,.14) 1px,transparent 1px) 50% 50%/64px 64px,
+      var(--natt);
+    transform:translate(var(--lx,0px),var(--ly,0px))}
+}
+@media (min-width:1200px) and (prefers-reduced-motion:no-preference){
+  .hero.tent::after{animation:rs-skjaer 1.8s cubic-bezier(.45,0,.2,1) .3s 1}
+  .hero.hk.leter::after{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o18{--ord:18}.o19{--ord:19}.o22{--ord:22}
