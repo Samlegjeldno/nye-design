@@ -9,8 +9,6 @@
   --spalte:800px;--gutter:16px;--maks:1180px;--radius:22px;--skygge:0 16px 30px -22px rgba(14,37,36,.45);
   /* runde 7: lupen fra logoen (et helt, lukket glass med håndtak) som det ene bakgrunnsmerket på den mørke flaten */
   --lupe-bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23214F49' stroke-linecap='round'%3E%3Ccircle cx='250' cy='250' r='200' stroke-width='26'/%3E%3Cpath d='M404 404L556 556' stroke-width='40'/%3E%3C/g%3E%3C/svg%3E");
-  /* runde 10: glasset i heroen med en lyskant (salvie øverst til venstre, natt nede ved håndtaket), så lupen har lys og retning */
-  --lupe-lys:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cdefs%3E%3ClinearGradient id='r' gradientUnits='userSpaceOnUse' x1='60' y1='40' x2='520' y2='540'%3E%3Cstop offset='0' stop-color='%2388B7B5' stop-opacity='.85'/%3E%3Cstop offset='.5' stop-color='%234F7471' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23214F49'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23r)' stroke-linecap='round'%3E%3Ccircle cx='250' cy='250' r='200' stroke-width='26'/%3E%3Cpath d='M404 404L556 556' stroke-width='40'/%3E%3C/g%3E%3C/svg%3E");
   --lupe-merke:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%234F7471' stroke-linecap='round'%3E%3Ccircle cx='250' cy='250' r='190' stroke-width='70'/%3E%3Cpath d='M410 410L540 540' stroke-width='90'/%3E%3C/g%3E%3C/svg%3E");
 }
 @media (min-width:600px){:root{--gutter:24px}}
@@ -141,24 +139,27 @@ p{text-wrap:pretty}
 /* runde 8: heroen og løftene er én scene på natteflaten: kortet, løfteraden og foretaksopplysningene, så slutter det mørke */
 .natt-scene{background:var(--natt)}
 .hero-salg .hero-inn{padding-bottom:24px!important}
-.hero-kort{max-width:640px;margin:0 auto;background:var(--hvit);border-radius:26px;padding:24px 20px;text-align:center;
+.hero-kort{max-width:640px;margin:0 auto;background:var(--hvit);border-radius:24px;padding:28px 22px 24px;text-align:center;
   box-shadow:0 26px 44px -26px rgba(0,0,0,.6);container-type:inline-size}
 .hero-kort > *{margin:0}
-.hero-kort > * + *{margin-top:14px}
+.hero-kort > * + *{margin-top:16px}
 .hero-kort h1{--fs:clamp(2.125rem,1.75rem + 1.4vw,2.875rem);font-size:var(--fs);font-weight:750;letter-spacing:-.025em;line-height:1.06}
-.hero-kort > h1 + *{margin-top:10px}
+.hero-kort > h1 + *{margin-top:12px}
 .hk-under{font-size:1.0625rem;line-height:1.45;color:var(--blekk-2);max-width:36ch;margin-inline:auto!important}
 .hk-intro{font-size:1.0625rem;line-height:1.5;max-width:40ch;margin-inline:auto!important}
-.hero-kort > .hk-under + .haker,.hero-kort > .haker + .sok{margin-top:18px}
-.hero-kort .haker{list-style:none;padding:0;display:grid;gap:8px;width:fit-content;max-width:100%;margin-inline:auto;text-align:left}
-.hero-kort .haker li{display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.4;font-size:1rem;color:var(--blekk-2)}
+.hero-kort > .hk-under + .haker{margin-top:20px}
+.hero-kort > .haker + .sok{margin-top:24px}
+.hero-kort .haker{list-style:none;padding:0;display:grid;gap:10px;width:fit-content;max-width:100%;margin-inline:auto;text-align:left}
+.hero-kort .haker li{display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.4;font-size:1rem;color:var(--blekk)}
 .hero-kort .haker li > span{text-wrap:pretty}
-.haker .hake{width:22px;height:22px;padding:4px;border-radius:50%;background:var(--blekk);color:#fff;stroke-width:3;margin-top:0}
+/* runde 11: haken som en ren strek i lupens farge, ingen fylt sirkel (tre mørke prikker ved siden av knappen tok blikket) */
+.haker .hake{width:22px;height:22px;padding:0;border-radius:0;background:none;color:var(--ring);stroke-width:2.6;margin-top:0}
 .hero-kort .sok{align-items:stretch;gap:0}
 .hero-kort .sok .knapp{width:100%;min-width:0}
-.hero-kort > .sok-hero{margin-top:18px}
+.hero-kort > .sok-hero{margin-top:24px}
 .hero-kort .smaa{max-width:54ch;margin-inline:auto}
-.hero-kort > .sok + .smaa{margin-top:12px}
+.hero-kort > .sok + .smaa{margin-top:14px}
+.hero-kort .samtykke{font-size:.875rem;line-height:1.5}
 .hero-kort .byline{margin-top:10px}
 /* vurderingen (runde 4): én komponent overalt (forsiden, /lan/, /kredittkort/). Ordet i halvfet og tallene fra Trustpilot i samme
    linje, i én størrelse, høyst to linjer på 390 px, og kort luft ned til H1. Som tekst, uten stjerner (Trustpilots retningslinjer er
@@ -167,10 +168,12 @@ p{text-wrap:pretty}
 .tp a{display:inline-block;max-width:100%;padding:11px 4px;color:var(--blekk);text-decoration:none;text-wrap:balance}
 /* runde 6: i blekk, ikke dempet (den grå linja leste som en fotnote), ordet og karakteren i halvfet */
 .tp-ord,.tp-tall{font-weight:700}
-.tp-tekst{color:var(--blekk)}
+.tp-tekst{color:var(--blekk-2)}
+.tp-ord,.tp .tp-tall{color:var(--blekk)}
 .tp a:hover .tp-tekst{text-decoration:underline;text-decoration-color:var(--dyp)}
-.hero-kort > .tp-topp{margin:-10px 0 0}
-.hero-kort > .tp-topp + h1{margin-top:4px}
+.hero-kort > .tp-topp{margin:-10px 0 0;font-size:.875rem;line-height:20px}
+.hero-kort > .tp-topp a{padding-block:12px}     /* 20 px linje + 2 × 12 = 44 px trykkflate */
+.hero-kort > .tp-topp + h1{margin-top:6px}
 @media (min-width:600px){.hero-kort > .tp-topp + h1{margin-top:10px}}
 /* foretaksopplysningene (runde 8): én dempet blokk under løfteraden, på natteflaten, i kortets bredde og akse */
 .hk-foretak{max-width:640px;margin:26px auto 0;font-size:var(--t-liten);line-height:1.55;color:rgba(255,255,255,.72);text-wrap:pretty}
@@ -1055,51 +1058,8 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 .kalk-del{display:flex;flex-direction:column;justify-content:flex-end}
 .sek-avslutt.med-kalk .sek-hode > h2:last-child{margin-bottom:18px}      /* /kredittkort/: kortet har ikke noe svar under overskriften */
 
-/* ── runde 10: heroen får lys og dybde ────────────────────────────────────────────────────────
-   Meningen: kortet er det lupen har funnet. Bak kortet lyser flaten (en salvieglød), under ligger et fint rutenett som i et
-   rentediagram, og glasset i lupen forstørrer rutenettet og fanger lyset (PC fra 1200 px, der lupen står). Ved lasting går et
-   lysskjær gjennom glasset og to ringer pulserer ut fra kortet (bare med skript og uten prefers-reduced-motion; app.js
-   setter .tent). Alt er pseudoelementer bak innholdet: ingen tekst starter skjult, og flatene er natt, salvie og hvitt. */
-.hero{position:relative;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(ellipse 50% 48% at 50% 50%,rgba(136,183,181,.30),rgba(136,183,181,.10) 55%,rgba(136,183,181,0) 100%),
-    linear-gradient(rgba(205,226,222,.07) 1px,transparent 1px) 50% 50%/40px 40px,
-    linear-gradient(90deg,rgba(205,226,222,.07) 1px,transparent 1px) 50% 50%/40px 40px;
-  -webkit-mask-image:radial-gradient(ellipse 64% 50% at 50% 50%,#000 30%,transparent 100%);
-          mask-image:radial-gradient(ellipse 64% 50% at 50% 50%,#000 30%,transparent 100%)}
-/* kortet: en tynn lysrand og en smal glassrand i salvie rundt (tegnede ringer innenfor heroens polstring), og en skygge som slutter innenfor heroen (gløden er flaten bak, ikke skyggen: den lakk ned i seksjonen under) */
-.hk .hero-kort{position:relative;
-  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 6px rgba(136,183,181,.16),0 26px 42px -24px rgba(0,0,0,.72)}
-.hk .hero-kort::before,.hk .hero-kort::after{content:"";position:absolute;inset:-9px;border-radius:36px;border:2px solid rgba(136,183,181,.6);opacity:0;pointer-events:none;--ut:-15px}
-@media (min-width:720px){.hk .hero-kort::before,.hk .hero-kort::after{--ut:-34px}}
-@media (min-width:1180px){.hk .hero-kort::before,.hk .hero-kort::after{--ut:-50px}}
-@keyframes rs-puls{0%{inset:-9px;opacity:0}14%{opacity:.85}100%{inset:var(--ut);opacity:0;border-radius:56px}}
-@keyframes rs-skjaer{from{background-position:130% 0,0 0,50% 50%,50% 50%}to{background-position:-30% 0,0 0,50% 50%,50% 50%}}
-@media (prefers-reduced-motion:no-preference){
-  /* to ringer etter hverandre, ferdige etter rundt to sekunder (så et skjermbilde ikke fanger en ring midt i) */
-  .hero.tent .hero-kort::before{animation:rs-puls 1.6s cubic-bezier(.15,.6,.3,1) .15s 1}
-  .hero.tent .hero-kort::after{animation:rs-puls 1.6s cubic-bezier(.15,.6,.3,1) .55s 1}
-}
-/* glasset i lupen (fra 1200 px, der lupen står): natt med forstørret rutenett og lys, nøyaktig innenfor ringen, og det følger lupen
-   når den leter (samme --lx/--ly som ringen) */
-@media (min-width:1200px){
-  .hero.hk:not(.hk-med-bilde){background-image:var(--lupe-lys);--gx:300px;--gy:120px;--gd:348px}
-  .hero.hb{--gx:430px;--gy:50px;--gd:298px}
-  .hero.hk:not(.hk-med-bilde)::after,.hero.hb::after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
-    width:var(--gd);height:var(--gd);left:calc(50% + var(--gx) - var(--gd) / 2);top:calc(var(--gy) - var(--gd) / 2);
-    background:
-      linear-gradient(115deg,transparent 38%,rgba(255,255,255,.2) 47%,rgba(255,255,255,.05) 53%,transparent 62%) 130% 0/300% 100% no-repeat,
-      radial-gradient(circle at 36% 30%,rgba(205,226,222,.22),rgba(205,226,222,.06) 50%,rgba(205,226,222,0) 72%),
-      linear-gradient(rgba(205,226,222,.14) 1px,transparent 1px) 50% 50%/64px 64px,
-      linear-gradient(90deg,rgba(205,226,222,.14) 1px,transparent 1px) 50% 50%/64px 64px,
-      var(--natt);
-    transform:translate(var(--lx,0px),var(--ly,0px))}
-}
-@media (min-width:1200px) and (prefers-reduced-motion:no-preference){
-  .hero.tent::after{animation:rs-skjaer 1.8s cubic-bezier(.45,0,.2,1) .3s 1}
-  .hero.hk.leter::after{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-}
+/* runde 11: gløden, rutenettet, ringene, pulsen og lysskjæret fra runde 10 er tatt ut igjen (Bendik 04.12.2026: «litt for mye, litt for
+   ai-aktig»). Heroen er natt med lupen som eneste merke, og kortet er rent. */
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o18{--ord:18}.o19{--ord:19}.o22{--ord:22}
