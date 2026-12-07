@@ -1149,9 +1149,10 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
   .med-kalk .kalk-rad{grid-template-columns:112px minmax(0,1fr);gap:14px}
   .sek-avslutt.med-kalk .sek-kropp > .sok{margin-top:28px}
 }
-/* kortet med kalkulatoren er lesestoff til venstre (venstrestilt, knappen i samme kant), ikke et midtstilt rutenett */
+/* kortet med kalkulatoren er lesestoff til venstre (venstrestilt), ikke et midtstilt rutenett. Knappen står midt under kalkulatoren
+   (Bendik 07.12.2026), på forsiden, /lan/ og /kredittkort/: den avslutter regnestykket, som står i hele kortets bredde. */
 .sek.sek-avslutt.med-kalk .sek-hode,.sek.sek-avslutt.med-kalk .sek-kropp > p{text-align:left;margin-inline:0}
-.sek.sek-avslutt.med-kalk .sek-kropp > .sok{align-items:flex-start}
+.sek.sek-avslutt.med-kalk .sek-kropp > .sok{align-items:center}
 /* tallene står på samme linje i hver rad selv om én ledetekst brekker i to linjer: etiketten og tallet legges mot bunnen */
 .kalk-del{display:flex;flex-direction:column;justify-content:flex-end}
 .sek-avslutt.med-kalk .sek-hode > h2:last-child{margin-bottom:18px}      /* /kredittkort/: kortet har ikke noe svar under overskriften */
@@ -1189,7 +1190,8 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 }
 @media (min-width:960px){.om-rad{grid-template-columns:304px minmax(0,1fr);gap:48px;margin-top:8px}}
 
-/* «Rentesjekk i dag.»: fotoet over avsnittene på telefon, i en spalte til høyre for dem fra 768 px (strukket til avsnittenes høyde) */
+/* «Rentesjekk i dag.»: fotoet over avsnittene på telefon, i en spalte til høyre for dem fra 768 px (strukket til avsnittenes høyde).
+   Kvinnen ser mot venstre, så spalten står til høyre og blikket går inn i teksten; ansiktet står ved 68 % i utsnittet (object-position). */
 .idag-intro{display:grid;gap:20px}
 .idag-foto{display:block}
 .idag-foto img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:18px}
@@ -1197,7 +1199,7 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 @media (min-width:768px){
   .idag-intro{grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:32px}
   .idag-foto{grid-column:2;grid-row:1;position:relative;min-height:240px}
-  .idag-foto img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:42% 0;border-radius:20px}
+  .idag-foto img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:68% 0;border-radius:20px}
   .idag-tekst{grid-column:1;grid-row:1;align-self:center}
 }
 
