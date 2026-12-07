@@ -908,7 +908,9 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 /* «Om tjenesten»: problemet, løsningen og prisen som tre ledd, hvert med sin tegning på lys plate (hvit flate rundt, så platen er sitt
    eget objekt). Telefon: tegningen over avsnittet. Fra 600 px: tre rader med tegningen til venstre og avsnittet midt for den.
    Runde 13 (Bendik 07.12.2026, valgte «tre rader»): tre spalter på PC ga sju, fem og tre linjer under tegningene (tekstene er 266,
-   190 og 113 tegn), og ordene står. I rader er det tegningen som gir høyden, så ulik lengde synes ikke; radene står i lesespalta. */
+   190 og 113 tegn), og ordene står. I rader er det tegningen som gir høyden, så ulik lengde synes ikke; radene står i lesespalta.
+   Runde 14 (07.12.2026): forsiden har portrettet fra WordPress ved de tre avsnittene i stedet (.om-rad nederst i fila); ingen side
+   bruker .ledd nå. Reglene står til de tas i bruk igjen eller ryddes ut. */
 .ledd{display:grid;gap:26px}
 .ledd-del{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
 .ledd-tegning{display:flex;align-items:center;justify-content:center;height:136px;border-radius:22px;background:var(--lys);padding:14px 20px}
@@ -1156,6 +1158,48 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 
 /* runde 11: gløden, rutenettet, ringene, pulsen og lysskjæret fra runde 10 er tatt ut igjen (Bendik 04.12.2026: «litt for mye, litt for
    ai-aktig»). Heroen er natt med lupen som eneste merke, og kortet er rent. */
+
+/* ── runde 14 (Bendik 07.12.2026: «få inn ekte bilder som har brukt på rentesjekk.no fra før av på forsiden») ──────────────────
+   Fotografi gir livet, ikke effekter: tre av rentesjekk.no sine egne fotografier, hvert med én jobb (maler.py, «Fotografiene»).
+   Ingen slør, glød eller masker på bildene; de står i hele farger med husets radius. */
+
+/* Heroen på forsiden, fra 1180 px: fotoet fra WordPress-heroen ligger bak kortet, i en avrundet flate på salvien (salvien er rammen).
+   Kortet står midt på som før. Skalaen regnes ut av flatens bredde P, så ansiktet (sentrum x 920 i utsnittet) alltid står midt i
+   feltet til høyre for kortet og ser mot det: s = (0,75·P + 160) / 920,5, bildebredde = 1120·s. Bildets venstrekant er flatens.
+   Under 1180 px er feltet ved kortet for smalt for ansiktet: heroen står som før, og <source> gir en tom gif (ingenting lastes). */
+.hk-foto-bilde{display:none}
+@media (min-width:1180px){
+  .hero.hk-foto{background-image:none}
+  .hk-foto > .hero-inn{position:relative;z-index:1;padding-top:80px;padding-bottom:80px!important}
+  .hk-foto-bilde{display:block;position:absolute;z-index:0;top:24px;bottom:24px;left:max(var(--gutter),calc(50% - 688px));right:max(var(--gutter),calc(50% - 688px));
+    border-radius:32px;overflow:hidden}      /* uten egen flate: før fotoet er lastet, står kortet på salvien som før */
+  .hk-foto-bilde img{position:absolute;left:0;top:0;width:calc((75% + 160px) * 1.21673);max-width:none;height:auto}
+}
+
+/* «Om tjenesten»: portrettet til venstre og de tre avsnittene midt for det, i lesespalta (fra 768 px). Under 768 px står portrettet
+   over avsnittene: kvadratisk på telefon, 16:10 på 600–767 px (et kvadrat i full bredde ble 720 px høyt der). */
+.om-rad{display:grid;gap:24px}
+.om-portrett{display:block}
+.om-portrett img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:var(--radius)}
+.om-tekst > * + *{margin-top:16px}
+@media (min-width:600px){.om-portrett img{aspect-ratio:16/10;object-position:50% 22%;border-radius:24px}}
+@media (min-width:768px){
+  .om-rad{grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:32px;align-items:center;max-width:var(--spalte);margin-inline:auto}
+  .om-portrett img{aspect-ratio:4/5;object-position:50% 50%}
+}
+@media (min-width:960px){.om-rad{grid-template-columns:304px minmax(0,1fr);gap:48px;margin-top:8px}}
+
+/* «Rentesjekk i dag.»: fotoet over avsnittene på telefon, i en spalte til høyre for dem fra 768 px (strukket til avsnittenes høyde) */
+.idag-intro{display:grid;gap:20px}
+.idag-foto{display:block}
+.idag-foto img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:18px}
+.idag-tekst > * + *{margin-top:16px}
+@media (min-width:768px){
+  .idag-intro{grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:32px}
+  .idag-foto{grid-column:2;grid-row:1;position:relative;min-height:240px}
+  .idag-foto img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:42% 0;border-radius:20px}
+  .idag-tekst{grid-column:1;grid-row:1;align-self:center}
+}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o18{--ord:18}.o19{--ord:19}.o22{--ord:22}
