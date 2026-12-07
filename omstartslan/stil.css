@@ -1,0 +1,799 @@
+/* omstartslån.net · «Ringen» (valgt 11.11.2026). FASE4: oppusset 11.11.2026 kveld (arbeidsfiler/omstartslan/retninger_lys/oppussing_funn.md).
+   Lyst hele veien, og alt er bygget rundt ringen i logoen. Bryggebildet står i et rundt vindu med krusninger utover,
+   trykket som lys cyanotypi. Hver seksjon åpner med seksjonens ikon i en hel, lukket ring (aldri
+   buer eller segmenter: de leses som et lastehjul). Overskriftene står midt på, teksten i en rolig spalte under. Stegene går i sikksakk langs en midtlinje.
+   Avsnitt etter en figur blir kort. Bunnen er lys. Én skriftfamilie (Figtree). Flaten skifter mellom seksjoner, aldri en
+   strek. Ord deles aldri: ingen hyphens, ingen brytende overflow-regler. Markupen lages av maler.py. */
+@font-face{font-family:"Figtree";src:url("/nye-design/omstartslan/fonter/figtree-normal.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+
+:root{
+  --blekk:#0A235C;
+  --tekst-2:#22345F;
+  --dempet:#3F5079;
+  --natt:#06122D;
+  --klar:#1095FF;
+  --klar-lys:#58B4FF;
+  --klar-dyp:#0A55B5;
+  --dis:#C9D9F3;
+  --papir:#FFFFFF;
+  --himmel:#DCEAFF;       /* 35 nivåer fra papir */
+  --fjord:#C9DEFF;        /* kort fortalt og bunnen: 54 nivåer fra papir, 19 fra himmel */
+
+  --t-display:clamp(3.25rem,6.4vw,6rem);
+  --t-h1:clamp(2rem,4.2vw,3.25rem);
+  --t-h2:clamp(1.75rem,3.4vw,2.75rem);
+  --t-ingress:clamp(1.125rem,1.5vw,1.3125rem);
+  --t-brod:1.0625rem;
+  --t-liten:.9375rem;
+
+  --side:clamp(1.25rem,5vw,4rem);
+  --luft:clamp(3.5rem,7vw,6rem);       /* fase 4: litt strammere (var inntil 112 px), mindre tomt rom mellom båndene */
+  --radius:24px;
+  --ramme:40px;
+
+  /* skyggene (oppussing 16.11.2026, Bendik: «få inn skygge bak bokser»): myke, i flere lag, tonet i husets blekk (10,35,92) og
+     aldri grå. Hvert lag har negativ spredning, så skyggen faller under boksen og ikke smitter over på naboen i en stabel.
+     1 = kort i rader og stabler, 2 = plater, 3 = det som skal løfte seg mest. -klar er for de klare blå platene og knappene. */
+  --skygge-1:0 1px 2px rgba(10,35,92,.06),0 3px 8px -2px rgba(10,35,92,.07),0 12px 24px -12px rgba(10,35,92,.18);
+  --skygge-2:0 1px 2px rgba(10,35,92,.05),0 8px 16px -6px rgba(10,35,92,.08),0 24px 48px -20px rgba(10,35,92,.24);
+  --skygge-3:0 2px 4px rgba(10,35,92,.06),0 16px 32px -12px rgba(10,35,92,.18),0 44px 80px -32px rgba(10,35,92,.38);
+  --skygge-klar:0 2px 4px rgba(10,85,181,.16),0 16px 30px -12px rgba(16,149,255,.55),0 36px 64px -30px rgba(10,85,181,.55);
+  --skygge-knapp:0 1px 2px rgba(10,85,181,.2),0 10px 20px -10px rgba(16,149,255,.8);
+}
+
+/* ── flatene: tekst, plate, lenke og fokusring per flate ───────────────────────────────────────── */
+.tema-dag{--tekst:var(--blekk);--brod:var(--tekst-2);--svak:var(--dempet);--lenke:var(--klar-dyp);--lenke-strek:currentColor;--fokus:var(--blekk);
+  --rad:rgba(10,35,92,.16);--ring:var(--klar);--spor:rgba(10,35,92,.12);--flate:var(--papir);--plate:var(--himmel);color:var(--tekst)}
+.paa-is{--flate:var(--papir);--plate:var(--himmel);background:var(--papir)}
+.paa-himmel{--flate:var(--himmel);--plate:var(--papir);background:var(--himmel)}
+.paa-kf{--flate:var(--fjord);--plate:var(--papir);background:var(--fjord)}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--papir);color:var(--tekst);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--t-brod);line-height:1.64;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+address{font-style:normal}
+a{color:var(--lenke);text-decoration-line:underline;text-decoration-color:var(--lenke-strek);text-decoration-thickness:.08em;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:.16em}
+strong,b{font-weight:700}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px;border-radius:6px}
+main:focus{outline:none}
+section[id]{scroll-margin-top:1.5rem}
+.inn{max-width:1240px;margin-inline:auto;padding-inline:var(--side)}
+.hel{white-space:nowrap}
+.ikonark{position:absolute;width:0;height:0;overflow:hidden}
+.ikon{flex:none;width:16px;height:16px}
+.skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hopp{position:absolute;left:var(--side);top:.75rem;z-index:20;padding:.7rem 1.1rem;border-radius:12px;background:var(--blekk);color:#FFFFFF;font-weight:700;transform:translateY(-300%)}
+.hopp:focus{transform:none;--fokus:var(--klar)}
+.tall{font-weight:700;color:var(--klar-dyp)}
+
+/* ── knappen: dagens klare blå, med mørk tekst ─────────────────────────────────────────────────── */
+.knapp,.flyt a.arv-knapp{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:.95rem 1.75rem;border-radius:16px;background:var(--klar);color:var(--natt);font-weight:700;font-size:var(--t-brod);line-height:1.25;text-decoration:none;text-align:center;text-wrap:balance;box-shadow:var(--skygge-knapp);transition:background-color .18s,transform .18s,box-shadow .18s}
+.knapp:hover,.flyt a.arv-knapp:hover{background:var(--klar-lys);transform:translateY(-1px);box-shadow:0 1px 2px rgba(10,85,181,.2),0 14px 26px -12px rgba(16,149,255,.85)}
+.knapp-liten{min-height:46px;padding:.6rem 1.25rem;border-radius:13px;box-shadow:0 1px 2px rgba(10,85,181,.18),0 6px 14px -8px rgba(16,149,255,.75)}
+
+/* ── topp: lys, mørk logo ──────────────────────────────────────────────────────────────────────── */
+.topp{position:relative;z-index:5;background:var(--papir)}
+.topp-inn{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.1rem}
+.logo{display:flex;align-items:center;flex:none;min-height:44px}
+.logo img{height:40px;width:auto}
+.meny{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2rem)}
+.meny ul{display:flex;gap:clamp(1rem,2.2vw,2rem)}
+.meny li a{display:block;padding:.6rem 0;font-weight:600;color:var(--blekk);text-decoration:none;white-space:nowrap}
+.meny li a:hover,.meny li a[aria-current]{text-decoration:underline;text-decoration-color:var(--klar);text-decoration-thickness:3px;text-underline-offset:9px}
+.meny-knapp{display:none}
+@media (max-width:960px){
+  .logo img{height:34px}
+  .meny-knapp{display:inline-flex;align-items:center;min-height:46px;padding:.5rem 1.1rem;border:2px solid var(--blekk);border-radius:13px;background:transparent;color:var(--blekk);font:inherit;font-weight:700;cursor:pointer}
+  .meny{display:none;flex-direction:column;align-items:stretch;gap:.75rem;position:absolute;inset:100% var(--side) auto var(--side);padding:1rem 1.25rem 1.25rem;border-radius:var(--radius);background:var(--himmel);box-shadow:var(--skygge-3)}
+  .topp[data-apen] .meny{display:flex}
+  .meny ul{flex-direction:column;gap:0}
+  .meny li a{padding:.75rem 0;font-size:1.125rem}
+}
+/* ── forsiden: teksten til venstre, bryggebildet i et rundt vindu med krusninger ───────────────── */
+.hero{position:relative;overflow:clip;background:linear-gradient(180deg,rgba(255,255,255,0) 70%,var(--papir)),radial-gradient(circle at 76% 46%,#E4EFFF 0,#F4F8FF 34%,var(--papir) 62%)}
+.hero-inn{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(2rem,5vw,5rem);padding-block:clamp(1.5rem,3vw,2.75rem) clamp(2.75rem,4.5vw,4rem)}
+.hero-tekst{min-width:0;container:herotekst/inline-size}
+.hero h1{font-size:var(--t-display);font-weight:800;line-height:.98;letter-spacing:-.035em;white-space:nowrap;color:var(--blekk)}
+.hero-under{margin-top:.75rem;max-width:22ch;font-size:clamp(1.375rem,2.3vw,1.875rem);font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--klar-dyp);text-wrap:balance}
+.hero-def{margin-top:1.1rem;max-width:36rem;font-size:var(--t-ingress);line-height:1.52;color:var(--tekst-2)}
+.hero .knapp{margin-top:1.6rem;border-radius:40px}
+.hero-vindu{position:relative;justify-self:center;width:min(100%,540px);aspect-ratio:1}
+.hero-krus{position:absolute;inset:-12%;width:124%;height:124%;max-width:none;overflow:visible}
+.hero-krus .krus{fill:none;stroke:var(--klar);stroke-width:1.5;opacity:.34}
+.hero-krus .krus:nth-child(2){stroke-width:3;opacity:.22}
+.hero-sirkel{position:absolute;inset:7%;border-radius:50%;overflow:hidden;background:var(--himmel);box-shadow:var(--skygge-3)}
+.hero-sirkel .hero-bilde,.hero-sirkel .hero-bilde img{display:block;width:100%;height:100%}
+.hero-sirkel .hero-bilde img{object-fit:cover;object-position:50% 60%}
+/* tillitsraden: de tre påstandene med hake i fylt sirkel (aldri en åpen bue: den leses som et lastehjul). Trustpilot står i båndet under. */
+.tillit{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;margin-top:1.5rem;font-size:var(--t-liten);font-weight:650;color:var(--blekk)}
+.tillit li{display:flex;align-items:center;gap:.5rem;min-height:24px}
+.tillit-hake{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--klar);color:var(--natt)}
+.tillit-hake .ikon{width:13px;height:13px}
+/* Trustpilots offisielle widgeter: fast plass, så ingenting hopper når rammen lastes */
+.trustpilot-widget a{display:block;line-height:24px}
+@media (max-width:860px){
+  .hero-inn{grid-template-columns:minmax(0,1fr);gap:2.5rem;padding-block:1.25rem 3rem}
+  .hero-vindu{width:min(78%,340px)}
+}
+/* knappen fyller bredden bare på telefon; på nettbrett ble den 730 px bred */
+@media (max-width:540px){.hero .knapp{width:100%}}
+
+/* ── tillitsbåndet «Natt» under heroen (Bendik valgte B 16.11.2026): én mørk plate (--natt) med hierarki. «Konsesjon fra
+      Finanstilsynet» er overskriften, med navnet i --klar-lys; FinAut og Vipps/BankID står små under, skilt av en liten ring.
+      Trustpilots Mini i mørk utgave står til høyre, inne i tre ringer som gjentar krusningene rundt bildet i heroen. Ringene er
+      dekor og klippes av plata (overflow:clip), så ingenting går utenfor den. Hvert navn står én gang; ingen logoer i plata.
+      Bankene står under plata, uten egen flate. ── */
+.segl{background:var(--papir);padding-bottom:clamp(2.5rem,5vw,4rem)}
+.natt{position:relative;overflow:clip;isolation:isolate;display:grid;gap:1.75rem;margin-bottom:2rem;
+  padding:clamp(1.75rem,4vw,3rem);border-radius:var(--radius);background:var(--natt);color:#fff;--fokus:#fff;box-shadow:var(--skygge-3)}
+/* Ringene har faste mål (max-width:none, ellers krymper den globale svg-regelen dem til plata og flytter dem), og ligger der
+   ingen tekst kan nå dem. Smal skjerm: øverst i hjørnet til høyre (sentrum 60 px utenfor, 30 px ned, ytterste radius 130 px);
+   overskriften er høyst 14ch og to linjer, så den slutter minst 17 px før den ytterste ringen også på 360 px. */
+.natt-ringer{position:absolute;z-index:-1;max-width:none;width:263.5px;height:263.5px;right:-191.75px;top:-101.75px;
+  fill:none;stroke:var(--klar);stroke-width:1.4;opacity:.42}
+.natt-tekst{display:grid;gap:1rem;min-width:0}
+.natt-hoved{justify-self:start;max-width:14ch;font-size:clamp(1.875rem,3.6vw,3rem);font-weight:750;line-height:1.05;letter-spacing:-.025em;color:#fff;text-decoration:none;text-wrap:balance}
+.natt-hoved span{color:var(--klar-lys)}
+.natt-hoved:hover span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}
+.natt-sma{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;font-size:var(--t-liten);font-weight:650;color:var(--dis)}
+.natt-sma li{display:flex;align-items:center}
+/* trykkflaten 44 px høy uten å flytte linja: polstring ut, like mye negativ marg inn */
+.natt-sma a{display:inline-block;padding-block:.7rem;margin-block:-.7rem;color:inherit;text-decoration:none}
+.natt-sma a:hover{text-decoration:underline;text-underline-offset:.22em}
+/* Mini: innholdet i rammen er målt til høyst 115 px på 180-290 px bredde (_verktoy/fase4_tp.txt), så 120 px klipper ingenting */
+.natt-tp .trustpilot-widget{width:236px;max-width:100%;height:120px}
+/* telefon: alt i plata står midtstilt over hverandre (Bendik 17.11.2026: «teksten må midtstilles») */
+@media (max-width:719px){
+  .natt{justify-items:center;text-align:center}
+  .natt-tekst{justify-items:center}
+  .natt-hoved{justify-self:center}
+  .natt-sma{align-items:center}
+  .natt-tp{max-width:100%;min-width:0}          /* 320 px: merket (236) er bredere enn plata (224) og skjøv alt 12 px skjevt */
+}
+/* to spalter fra 720 px: Trustpilot til høyre (236 px), og ringene står med sentrum midt i merket (3,25rem + 118 px fra
+   høyre kant). Ytterste radius 190 px rekker 72 px forbi merket, og mellomrommet til tekstspalta er 80 px, så ringene kan
+   aldri krysse teksten, uansett hvor lang den er. Innerste radius 131 px går klar av merket (halv bredde 118 px). */
+@media (min-width:720px){
+  .natt{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:5rem;padding:2.75rem 3.25rem}
+  .natt-hoved{max-width:none}
+  .natt-ringer{width:385px;height:385px;right:calc(3.25rem - 74.5px);top:50%;transform:translateY(-50%)}
+}
+/* FinAut og Vipps/BankID på én linje når tekstspalta er bred nok, skilt av en liten ring */
+@media (min-width:1000px){
+  .natt-sma{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.5rem 0}
+  .natt-sma li+li::before{content:"";flex:none;width:7px;height:7px;margin-inline:1rem;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--klar)}
+}
+/* bankene: like spor, logoene midt i sporet; høyden er et tak (max-height), så en smal skjerm krymper logoen uten å strekke den */
+.segl-banker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:1.25rem 1rem}
+.segl-banker li{display:grid;place-items:center;min-width:0;min-height:44px}
+.banklogo{width:auto;max-width:100%}
+.segl-banker .banklogo{height:auto;max-height:28px}
+.segl-banker [src*="bluestep"]{max-height:24px}
+.segl-banker [src*="bank2"]{max-height:34px}
+.segl-banker [src*="kraft"]{max-height:25px}
+.segl-banker [src*="nordax"]{max-height:42px}
+.segl-banker [src*="svea"]{max-height:25px}
+.segl-banker [src*="instabank"]{max-height:26px}
+@media (min-width:900px){.segl-banker{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+
+/* ── seksjonene: ringen, H2 og svarsetningen midt på; teksten i en rolig spalte under ──────────── */
+.sek{padding-block:var(--luft)}
+.sek-hode{display:grid;justify-items:center;max-width:50rem;margin-inline:auto;text-align:center}
+/* merket er en skive i plateflaten med skygge (16.11.2026): et objekt, ikke bare en strek rundt et ikon */
+.sek-merke{position:relative;display:grid;place-items:center;width:80px;height:80px;margin-bottom:1.25rem;border-radius:50%;background:var(--plate);box-shadow:var(--skygge-1);color:var(--blekk)}
+.sek-merke .ikon{width:30px;height:30px}
+.sek-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.sek-ring circle{fill:none;stroke-width:5}
+.sek-ring .fylt{stroke:var(--klar)}
+.sek h2{max-width:22ch;font-size:var(--t-h2);font-weight:800;line-height:1.08;letter-spacing:-.025em;color:var(--blekk);text-wrap:balance}
+.svar{max-width:44rem;margin-top:1.1rem;font-size:clamp(1.1875rem,1.7vw,1.375rem);line-height:1.5;color:var(--blekk);text-wrap:balance}
+.svar strong{font-weight:650}
+.flyt{margin-top:2.5rem;color:var(--brod)}
+.flyt>*{max-width:44rem;margin-top:1.15rem;margin-inline:auto}
+.flyt>.bred{max-width:66rem}
+.flyt>h3{margin-top:2.75rem;font-size:1.375rem;font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--blekk);text-align:center;text-wrap:balance}
+.flyt>figure,.flyt>.cta,.flyt>.kalk,.flyt>.steg,.flyt>.kontakt,.flyt>.liste-kort,.flyt>.avsnitt{margin-block:2.5rem}
+.flyt>:first-child{margin-top:0}
+.flyt>:last-child{margin-bottom:0}
+@media (max-width:600px){.sek-hode{justify-items:start;text-align:start}.flyt>h3{text-align:start}}
+/* tekst rett på flaten (oppussing 16.11.2026, Bendik: «vurder noe annet enn bokser på steder der det funker bra»). Fase 4 la
+   avsnittene på en plate; med plater nesten overalt ble sidene en stabel av like kort. Nå:
+   - en seksjon med bare avsnitt («kort») står i DELT layout fra 1024 px: ringen, H2 og svarsetningen til venstre, teksten til høyre,
+     rett på flaten. Under 1024 px står teksten i den rolige spalta under hodet, som i de andre seksjonene.
+   - avsnittgruppene etter en figur («avsnitt») står i den samme rolige spalta som resten av teksten. To spalter (fase 4) ble
+     tatt bort 16.11.2026: når et avsnitt deles mellom to spalter, ruller WebKit (Safari) til feil sted når en lenke i den andre
+     spalta får fokus med tastaturet, og lenka havner over vinduet (målt: «Kartverket» på forsiden, 1024 px).
+   Ordene og rekkefølgen er de samme; H2 og svarsetningen står fortsatt først i seksjonen. */
+.avsnitt>p{margin:0}
+.avsnitt>p+p{margin-top:1.15rem}
+@media (min-width:1024px){
+  .sek-kort .sek-inn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(3.5rem,6.5vw,7rem);align-items:start}
+  .sek-kort .sek-hode{justify-items:start;max-width:none;margin:0;text-align:start}
+  .sek-kort .svar{text-wrap:pretty}
+  /* teksten starter i høyde med H2, ikke med merket over den (80 px merke + 1.25rem luft) */
+  .sek-kort .flyt{margin-top:calc(80px + 1.25rem)}
+  .sek-kort .flyt>*{max-width:none;margin-inline:0}
+  .sek-kort .flyt>p:first-child{margin-top:0}
+}
+
+
+/* lister (fase 4): punktene på ÉN plate i to balanserte spalter, ingen egen boks per punkt (da fikk de korte punktene tomrom
+   under seg i en strukket rad). Haken står i en fylt sirkel, som i heroen. */
+.punkt li{position:relative}
+.liste-kort{display:block;padding:clamp(1.25rem,3.2vw,2.5rem);border-radius:var(--radius);background:var(--plate);box-shadow:var(--skygge-2)}
+.flyt>.liste-kort{max-width:58rem}
+.liste-kort li{display:inline-grid;width:100%;vertical-align:top;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.85rem;break-inside:avoid}
+.liste-kort li+li{margin-top:1rem}
+.punkt-merke{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--klar);color:var(--natt)}       /* ingen negativ toppmarg: i en spalteflyt la WebKit da en bit av haken nederst i forrige spalte */
+.punkt-merke .ikon{width:15px;height:15px}
+@media (min-width:760px){.flyt>.liste-kort{columns:2 17rem;column-gap:clamp(2rem,4vw,3.5rem)}
+  .flyt>.liste-kort li{margin:0 0 1.1rem}.flyt>.liste-kort li:last-child{margin-bottom:0}}
+
+/* kort fortalt (fase 4): på forsiden ÉN hvit plate på fjordflaten med punktene i to balanserte spalter, uten egen boks per
+   punkt. Før var det fem kort strukket til lik høyde, og de med kort tekst fikk tomrom under seg. Samme form som på guidene. */
+.kf-sek{padding-block:clamp(3rem,6vw,5rem)}
+.kf-merke{font-size:1.375rem;font-weight:800;line-height:1.2;letter-spacing:-.015em;color:var(--blekk)}
+.kf-sek .kf-merke{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.025em;text-align:center}
+.kf-liste{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;margin-top:1.5rem}
+.kf-liste li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.85rem;font-size:1rem;line-height:1.55;color:var(--brod)}
+.kf-sek .kf-liste{display:block;max-width:66rem;margin:1.75rem auto 0;padding:clamp(1.35rem,3.8vw,2.85rem);border-radius:var(--ramme);background:var(--plate);box-shadow:var(--skygge-2)}
+/* inline-grid, ikke grid: WebKit (Safari) delte et grid-punkt mellom spaltene og lot haken stå igjen nederst i venstre spalte.
+   Et atomisk inline-element deles aldri (målt i WebKit 11.11.2026). */
+.kf-sek .kf-liste li{display:inline-grid;width:100%;vertical-align:top;break-inside:avoid}
+.kf-sek .kf-liste li+li{margin-top:1.1rem}
+@media (min-width:760px){
+  .kf-sek .kf-liste{columns:2 19rem;column-gap:clamp(2.5rem,5vw,4.5rem)}
+  .kf-sek .kf-liste li,.kf-sek .kf-liste li+li{margin:0 0 1.25rem}
+  .kf-sek .kf-liste li:last-child{margin-bottom:0}
+}
+
+/* ── regnestykket: elvene renner sammen i ett lån ──────────────────────────────────────────────── */
+.elv{container:elv/inline-size}
+.elv-tittel{font-size:1.375rem;font-weight:750;line-height:1.25;letter-spacing:-.01em;color:var(--blekk)}
+.elv-rute{display:grid;grid-template-columns:minmax(0,1fr);margin-top:1.25rem}
+.elv-for,.elv-for thead,.elv-for tbody,.elv-for tfoot{display:block}
+.elv-for{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;color:var(--blekk)}
+.elv-for tbody{display:grid;grid-auto-rows:1fr;row-gap:10px;padding-block:5px}
+.elv-for tr{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .9rem;padding:.7rem 1.1rem}
+.elv-for th,.elv-for td{padding:0;text-align:left;font-weight:650;line-height:1.35}
+.elv-for tbody tr{align-content:center;border-radius:14px;background:var(--plate)}
+.elv-for th[scope=row],.elv-for thead th:first-child{order:1;flex:1 1 calc(100% - 8.5rem)}
+.elv-for .elv-mnd{order:2;margin-left:auto;text-align:right;white-space:nowrap}
+.elv-for td.elv-gjeld,.elv-for td.elv-rente{font-weight:400;color:var(--svak);white-space:nowrap}
+.elv-for .elv-gjeld{order:3}
+.elv-for .elv-rente{order:4}
+.elv-for thead tr{padding-block:0 .35rem}
+.elv-for thead th{font-size:var(--t-liten);color:var(--svak)}
+.elv-for thead th.elv-gjeld,.elv-for thead th.elv-rente{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.elv-for tfoot tr{padding-block:.55rem 0}
+.elv-lop{position:relative}
+.elv-lop svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.elv-lop path{fill:none;stroke-linecap:butt;vector-effect:non-scaling-stroke}
+.elv-stopp-1{stop-color:#8FB2EA}
+.elv-stopp-2{stop-color:var(--klar)}
+.elv-lop-bred{display:none}
+.elv-lop-bred path{stroke:url(#elv-farge)}
+.elv-lop-smal{height:clamp(84px,16cqw,128px);margin-top:.5rem}
+.elv-lop-smal path{stroke:url(#elv-farge-ned)}
+.elv-etter{padding:clamp(1.4rem,3vw,2.25rem);border-radius:28px;background:var(--klar);color:var(--natt);box-shadow:var(--skygge-klar)}
+.elv-navn{font-size:1.375rem;font-weight:750;line-height:1.25}
+.elv-detalj,.elv-tall{font-weight:650;font-variant-numeric:tabular-nums}
+.elv-tall{margin-top:.75rem}
+.elv-tall b{display:block;font-size:clamp(2.5rem,13cqw,3.75rem);font-weight:800;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.elv-tall-lang b{font-size:clamp(1.75rem,9cqw,3rem)}
+.elv-diff{padding:.9rem 1.1rem 0;font-weight:650;font-variant-numeric:tabular-nums;color:var(--blekk)}
+.elv-vilkaar{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;margin-top:clamp(1.5rem,3vw,2.25rem)}
+/* forbeholdet og forutsetningene står side om side som tekst rett på flaten (16.11.2026): før var det ene en boks og det andre
+   løs tekst ved siden av, med ulik topp og ulik høyde */
+.elv-forbehold{display:flex;gap:.75rem;color:var(--blekk)}
+.elv-forbehold .ikon{width:20px;height:20px;margin-top:.22rem;color:var(--klar)}
+.elv-forut{color:var(--svak)}
+@container elv (min-width:560px){
+  .elv-for tr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.1fr);column-gap:.9rem}
+  .elv-for th,.elv-for td,.elv-for th[scope=row],.elv-for thead th:first-child,.elv-for .elv-gjeld,.elv-for .elv-rente,.elv-for .elv-mnd{order:0;margin-left:0}
+  .elv-for .elv-gjeld,.elv-for .elv-rente{text-align:right}
+  .elv-for .elv-mnd{grid-column:4}
+  .elv-for tfoot th[scope=row]{grid-column:1/4}
+  .elv-for thead th.elv-gjeld,.elv-for thead th.elv-rente{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
+@container elv (min-width:860px){
+  .elv-rute{grid-template-columns:minmax(0,1.5fr) clamp(88px,12cqw,170px) minmax(0,.86fr);grid-template-rows:auto auto auto}
+  .elv-for{display:grid;grid-column:1;grid-row:1/4;grid-template-rows:subgrid}
+  .elv-for tbody tr{border-radius:14px 0 0 14px}
+  .elv-lop-bred{display:block;grid-column:2;grid-row:2}
+  .elv-lop-smal{display:none}
+  .elv-etter{grid-column:3;grid-row:2;align-self:center}
+  .elv-tall b{font-size:clamp(2.5rem,4.9cqw,4rem)}
+  .elv-tall-lang b{font-size:clamp(1.75rem,3.4cqw,2.75rem)}
+  .elv-diff{grid-column:3;grid-row:3;padding:.55rem 0 0 clamp(1.4rem,3vw,2.25rem)}
+  .elv-vilkaar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start}
+}
+/* ── tabellene: på en rund plate, med stolper tegnet av tallene ────────────────────────────────── */
+.tabell{container:tabell/inline-size;padding:clamp(1.15rem,2.6vw,2rem);border-radius:var(--ramme);background:var(--plate);box-shadow:var(--skygge-2)}
+.tab-rull{overflow-x:auto}
+.tab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1rem;color:var(--blekk)}
+.tab caption{caption-side:top;padding-bottom:1rem;text-align:center;font-weight:750;line-height:1.3;text-wrap:balance}
+.tab th,.tab td{padding:.9rem 0 .9rem 1.25rem;border-bottom:1px solid var(--rad);text-align:left;vertical-align:baseline;line-height:1.45}
+.tab th:first-child{padding-left:0}
+.tab tbody tr:last-child th,.tab tbody tr:last-child td{border-bottom:0}
+.tab thead th{padding-block:.6rem;border-bottom:2px solid var(--blekk);font-size:var(--t-liten);font-weight:600;line-height:1.3;color:var(--svak);vertical-align:bottom}
+.tab tbody th{font-weight:750}
+.tab-logo{display:block;box-sizing:border-box;width:auto;height:34px;max-width:112px;padding-top:13px;margin-bottom:.5rem}
+/* Alle logoene har samme boks (34 px), og den målte høyden står i bunnen av boksen (padding-top = 34 − høyden): Bluestep 20, Instabank 21,
+   Svea 22, Bank2 og Kraft 28, Nordax 34. Radene med logo står med vertical-align:top og nabocellene skyves ned like langt som logoboksen,
+   så teksten står på linje med banknavnet. Grunnen: med baseline-justering la Firefox radhøyden for lavt, og teksten i nabocellene rant
+   inn i neste rad (målt på /omstartslan-uten-sikkerhet/ 768-1440, 11.11.2026). */
+.tab-logo[src*="bluestep"]{padding-top:14px}
+.tab-logo[src*="svea"]{padding-top:12px}
+.tab-logo[src*="bank2"],.tab-logo[src*="kraft"]{padding-top:6px}
+.tab-logo[src*="nordax"]{padding-top:0}
+.tab :where(tr:has(.tab-logo))>*{vertical-align:top}
+.tab :where(tr:has(.tab-logo))>td{padding-top:calc(.9rem + 34px + .5rem)}
+.tab tbody th:has(.tab-logo){white-space:nowrap}
+.tab a{color:inherit}
+.tab-tall .tab{table-layout:fixed}
+.tab-tall .tab th+th,.tab-tall .tab td{text-align:right;white-space:nowrap}
+.tab-tall .tab tbody th{white-space:nowrap}
+.tab-note{margin-top:1rem;font-size:var(--t-liten);font-weight:600;line-height:1.5;color:var(--svak);text-align:center;text-wrap:balance}
+.celle{display:block}
+.stolpe{display:block;width:100%;height:10px;margin-top:.5rem;border-radius:5px;overflow:hidden}
+.stolpe-spor{fill:rgba(10,35,92,.1)}
+.stolpe-verdi{fill:var(--klar)}
+/* ── tabell stablet: under en bredde (målt på tabellen) blir hver rad et kort, etiketten fra data-etikett ── */
+@container tabell (max-width:519.98px){
+  .tab-s520 .tab,.tab-s520 .tab tbody,.tab-s520 .tab tr,.tab-s520 .tab th,.tab-s520 .tab td,.tab-s520 .tab caption{display:block}
+  .tab-s520 .tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tab-s520 .tab tbody{display:grid;gap:.65rem}
+  .tab-s520 .tab tbody tr{padding:1rem 1.1rem;border-radius:16px;background:var(--rad-flate,var(--flate))}
+  .tab-s520 .tab th,.tab-s520 .tab td{padding:0;border:0;text-align:left;white-space:normal}
+  .tab-s520 .tab tbody th{margin-bottom:.45rem;white-space:normal}
+  .tab-s520 .tab td{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 1rem;padding-block:.22rem;text-align:right}
+  .tab-s520 .tab td::before{content:attr(data-etikett);font-size:var(--t-liten);font-weight:600;text-align:left;color:var(--svak)}
+  .tab-s520 .tab td .stolpe{grid-column:1/-1}
+  .tab-s520.tab-lang .tab td{display:block;padding-block:.35rem;text-align:left}
+  .tab-s520.tab-lang .tab td::before{display:block;max-width:none}
+  .tab-s520 .tab td:empty{display:none}
+}
+@container tabell (max-width:639.98px){
+  .tab-s640 .tab,.tab-s640 .tab tbody,.tab-s640 .tab tr,.tab-s640 .tab th,.tab-s640 .tab td,.tab-s640 .tab caption{display:block}
+  .tab-s640 .tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tab-s640 .tab tbody{display:grid;gap:.65rem}
+  .tab-s640 .tab tbody tr{padding:1rem 1.1rem;border-radius:16px;background:var(--rad-flate,var(--flate))}
+  .tab-s640 .tab th,.tab-s640 .tab td{padding:0;border:0;text-align:left;white-space:normal}
+  .tab-s640 .tab tbody th{margin-bottom:.45rem;white-space:normal}
+  .tab-s640 .tab td{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 1rem;padding-block:.22rem;text-align:right}
+  .tab-s640 .tab td::before{content:attr(data-etikett);font-size:var(--t-liten);font-weight:600;text-align:left;color:var(--svak)}
+  .tab-s640 .tab td .stolpe{grid-column:1/-1}
+  .tab-s640.tab-lang .tab td{display:block;padding-block:.35rem;text-align:left}
+  .tab-s640.tab-lang .tab td::before{display:block;max-width:none}
+  .tab-s640 .tab td:empty{display:none}
+}
+@container tabell (max-width:719.98px){
+  .tab-s720 .tab,.tab-s720 .tab tbody,.tab-s720 .tab tr,.tab-s720 .tab th,.tab-s720 .tab td,.tab-s720 .tab caption{display:block}
+  .tab-s720 .tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tab-s720 .tab tbody{display:grid;gap:.65rem}
+  .tab-s720 .tab tbody tr{padding:1rem 1.1rem;border-radius:16px;background:var(--rad-flate,var(--flate))}
+  .tab-s720 .tab th,.tab-s720 .tab td{padding:0;border:0;text-align:left;white-space:normal}
+  .tab-s720 .tab tbody th{margin-bottom:.45rem;white-space:normal}
+  .tab-s720 .tab td{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 1rem;padding-block:.22rem;text-align:right}
+  .tab-s720 .tab td::before{content:attr(data-etikett);font-size:var(--t-liten);font-weight:600;text-align:left;color:var(--svak)}
+  .tab-s720 .tab td .stolpe{grid-column:1/-1}
+  .tab-s720.tab-lang .tab td{display:block;padding-block:.35rem;text-align:left}
+  .tab-s720.tab-lang .tab td::before{display:block;max-width:none}
+  .tab-s720 .tab td:empty{display:none}
+}
+@container tabell (max-width:879.98px){
+  .tab-s880 .tab,.tab-s880 .tab tbody,.tab-s880 .tab tr,.tab-s880 .tab th,.tab-s880 .tab td,.tab-s880 .tab caption{display:block}
+  .tab-s880 .tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tab-s880 .tab tbody{display:grid;gap:.65rem}
+  .tab-s880 .tab tbody tr{padding:1rem 1.1rem;border-radius:16px;background:var(--rad-flate,var(--flate))}
+  .tab-s880 .tab th,.tab-s880 .tab td{padding:0;border:0;text-align:left;white-space:normal}
+  .tab-s880 .tab tbody th{margin-bottom:.45rem;white-space:normal}
+  .tab-s880 .tab td{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 1rem;padding-block:.22rem;text-align:right}
+  .tab-s880 .tab td::before{content:attr(data-etikett);font-size:var(--t-liten);font-weight:600;text-align:left;color:var(--svak)}
+  .tab-s880 .tab td .stolpe{grid-column:1/-1}
+  .tab-s880.tab-lang .tab td{display:block;padding-block:.35rem;text-align:left}
+  .tab-s880.tab-lang .tab td::before{display:block;max-width:none}
+  .tab-s880 .tab td:empty{display:none}
+}
+/* ── steg: ringene på en midtlinje, stegene i sikksakk ─────────────────────────────────────────── */
+.steg{position:relative;display:grid;gap:.85rem}
+.flyt>.steg{max-width:60rem}
+.steg::before{content:"";position:absolute;left:28px;top:28px;bottom:28px;width:4px;margin-left:-2px;border-radius:2px;background:linear-gradient(180deg,#8DB8F2,var(--klar));transform-origin:50% 0}
+.steg li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:1.1rem}
+.steg li p{padding:1.15rem 1.3rem;border-radius:var(--radius);background:var(--plate);color:var(--brod);box-shadow:var(--skygge-1)}
+.steg-ring{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--plate);box-shadow:var(--skygge-1);font-size:1.25rem;font-weight:850;line-height:1;font-variant-numeric:tabular-nums;color:var(--blekk)}
+.steg-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.steg-ring circle{fill:none;stroke-width:5.5}
+.steg-ring .fylt{stroke:var(--ring)}
+@media (min-width:900px){
+  .steg::before{left:50%}
+  .steg li{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);gap:1.5rem}
+  .steg li .steg-ring{grid-column:2;grid-row:1}
+  .steg li:nth-child(odd) p{grid-column:1;grid-row:1}
+  .steg li:nth-child(even) p{grid-column:3;grid-row:1}
+}
+
+/* ── sitat midt på, søknadsplata i den klare blå ───────────────────────────────────────────────── */
+/* sitatet uten boks (16.11.2026): et uthevet sitat rett på flaten, med portrettet i et rundt vindu med de samme krusningene som
+   bildet i heroen. Fra 760 px står portrettet til venstre og sitatet til høyre; på telefon står portrettet ved navnet under
+   sitatet. Ordene og rekkefølgen er de samme (sitatet, så navnet og rollen); portrettet har alt="" som før. */
+.sitat{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;max-width:50rem;color:var(--blekk);text-align:start}
+.flyt>.sitat{max-width:50rem}
+.sitat-ring{width:44px;height:44px;color:var(--klar)}
+.sitat blockquote p{margin-top:.85rem;font-size:clamp(1.375rem,2.5vw,2rem);font-weight:700;line-height:1.3;letter-spacing:-.018em;text-wrap:pretty}
+.sitat figcaption{margin-top:1.25rem}
+.sitat-hvem{display:grid;line-height:1.35}
+.sitat-hvem b{font-weight:750}
+.sitat-rolle{color:var(--svak)}
+.sitat-rolle::first-letter{text-transform:uppercase}
+.sitat-foto{position:relative;width:64px;aspect-ratio:1}
+.sitat-foto img{position:relative;width:100%;height:100%;border-radius:50%;box-shadow:var(--skygge-2)}
+.sitat-foto .hero-krus{display:none}
+.sitat-med-foto{grid-template-columns:64px minmax(0,1fr);grid-template-areas:"ikon ikon" "sitat sitat" "foto hvem";column-gap:1rem;align-items:center}
+.sitat-med-foto .sitat-ring{grid-area:ikon}
+.sitat-med-foto blockquote{grid-area:sitat}
+.sitat-med-foto .sitat-foto{grid-area:foto;margin-top:1.25rem}
+.sitat-med-foto figcaption{grid-area:hvem}
+@media (min-width:760px){
+  /* portrettet i et rundt vindu med krusningene (dekor, aria-hidden) rundt; 16 % luft på alle kanter, så ringene står innenfor */
+  .sitat-med-foto{grid-template-columns:clamp(150px,17vw,190px) minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"foto ikon" "foto sitat" "foto hvem";column-gap:clamp(2.5rem,5vw,4rem);align-content:center}
+  /* fast bredde (68 % av spalta, 16 % luft på hver side): med width:auto og aspect-ratio krymper et rutenettelement til innholdet
+     sitt, og før bildet var lastet tegnet WebKit krusningene i full størrelse over sitatet (målt 16.11.2026) */
+  .sitat-med-foto .sitat-foto{grid-row:1/-1;align-self:center;justify-self:start;width:68%;margin:16%}
+  .sitat-foto .hero-krus{display:block;inset:-14%;width:128%;height:128%}
+}
+
+/* søknadsplata: den klare blå, med tre krusninger i to hjørner (samme ringer som i heroen og tillitsbåndet, dekor bak teksten,
+   klippet av plata) og en klar skygge under */
+.cta{position:relative;isolation:isolate;display:grid;justify-items:center;gap:1.1rem;padding:clamp(1.75rem,4.5vw,3.25rem);border-radius:var(--ramme);background:var(--klar);color:var(--natt);--fokus:var(--natt);text-align:center;overflow:clip;box-shadow:var(--skygge-klar)}
+.cta-ringer{position:absolute;z-index:-1;top:0;right:0;width:clamp(170px,30vw,400px);height:auto;max-width:none;fill:none;stroke:#FFFFFF;stroke-width:1.6;opacity:.34;transform:translate(46%,-46%);pointer-events:none}
+.cta-ringer+.cta-ringer{top:auto;right:auto;bottom:0;left:0;transform:translate(-46%,46%)}
+/* under 1024 px fyller overskriften nesten hele bredden, så ringene ville krysset den: da står de i de to nederste hjørnene,
+   der det bare er knappen (ugjennomsiktig) og den korte linja under den, midt på */
+@media (max-width:1023.98px){.cta-ringer{top:auto;bottom:0;width:170px;transform:translate(50%,50%)}.cta-ringer+.cta-ringer{transform:translate(-50%,50%)}}
+/* ringene i de små vinduene (sitat, fagansvarlig) og i søknadsplata har fast strektykkelse, ellers blir de hårtynne når svg-en er liten */
+.cta-ringer circle,.sitat-foto .krus,.forf-foto .krus{vector-effect:non-scaling-stroke}
+.cta-tekst{max-width:36rem;font-size:clamp(1.25rem,2.2vw,1.625rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.cta-valg{display:grid;justify-items:center;gap:.8rem}
+.cta .knapp{background:#FFFFFF;color:var(--natt);border-radius:40px;box-shadow:0 1px 2px rgba(6,18,45,.14),0 10px 22px -10px rgba(6,18,45,.5)}
+.cta .knapp:hover{background:var(--himmel)}
+.cta-zen{font-size:var(--t-liten);font-weight:650}
+@media (max-width:540px){.cta-valg{justify-items:stretch;width:100%}.cta .knapp{width:100%}}
+
+/* ── spørsmål og svar ──────────────────────────────────────────────────────────────────────────── */
+.oss{display:grid;gap:.75rem;max-width:48rem;margin:2.25rem auto 0}
+.oss details{border-radius:var(--radius);background:var(--plate);box-shadow:var(--skygge-1);transition:box-shadow .18s}
+.oss details[open],.oss details:hover{box-shadow:var(--skygge-2)}
+.oss summary{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding:1.2rem clamp(1.15rem,2.4vw,1.75rem);cursor:pointer;list-style:none;border-radius:var(--radius)}
+.oss summary::-webkit-details-marker{display:none}
+.oss h3{font-size:1.1875rem;font-weight:750;line-height:1.3;color:var(--blekk)}
+.oss-ikon{position:relative;flex:none;width:36px;height:36px;border:3px solid var(--klar);border-radius:50%;transition:transform .2s}
+.oss-ikon::before,.oss-ikon::after{content:"";position:absolute;inset:50% auto auto 50%;width:13px;height:2.5px;margin:-1.25px 0 0 -6.5px;background:var(--blekk)}
+.oss-ikon::after{transform:rotate(90deg)}
+details[open] .oss-ikon{transform:rotate(45deg)}
+.oss-svar{padding:0 clamp(1.15rem,2.4vw,1.75rem) .9rem;color:var(--brod)}
+
+/* ── kilder: kildene i to balanserte spalter rett på flaten, med en liten fylt prikk foran (16.11.2026: platen er tatt bort; en
+      liste med lenker trenger ikke en boks). Én kilde står midt på. ── */
+.kildeliste{columns:2 19rem;column-gap:clamp(2rem,4vw,3.5rem);max-width:58rem;margin:2rem auto 0}
+.kildeliste li{display:inline-block;width:100%;vertical-align:top;break-inside:avoid}
+/* lenka er en blokk (ikke flex): da bryter teksten som vanlig tekst, også når den har et ord med bindestrek pakket i .hel */
+.kildeliste a{position:relative;display:block;min-height:44px;padding:.62rem 0 .62rem 1.3rem;line-height:1.4;font-weight:600;text-decoration:none}
+.kildeliste a::before{content:"";position:absolute;left:.1rem;top:1.15rem;width:7px;height:7px;border-radius:50%;background:var(--klar)}
+.kildeliste a:hover{text-decoration:underline}
+.kildeliste:has(>li:only-child){columns:auto;width:fit-content;max-width:100%}       /* én kilde: bare lenka midt på */
+
+/* ── fagansvarlig: delt layout uten boks (16.11.2026). Portrettet i et rundt vindu med krusningene fra heroen, navn, rolle og
+      omtale ved siden av. På telefon står portrettet over teksten. Før var det en midtstilt plate. ── */
+.forf{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:1.25rem;max-width:52rem;margin-inline:auto;color:var(--blekk);text-align:start}
+.forf-foto{position:relative;width:clamp(104px,30vw,128px);aspect-ratio:1;margin:1.1rem}
+.forf-foto img{position:relative;width:100%;height:100%;border-radius:50%;box-shadow:var(--skygge-2)}
+.forf-foto .hero-krus{inset:-15%;width:130%;height:130%}
+@media (min-width:760px){
+  .forf{grid-template-columns:clamp(190px,20vw,230px) minmax(0,1fr);align-items:center;column-gap:clamp(2rem,4.5vw,3.75rem)}
+  .forf-foto{justify-self:start;width:66%;margin:17%}       /* fast bredde, se .sitat-foto: width:auto ga null før bildet var lastet */
+}
+.forf-navn{font-size:1.375rem;font-weight:800;line-height:1.25}
+.forf-navn a{display:inline-block;padding-block:.55rem;color:var(--blekk);text-decoration:none}
+.forf-navn a:hover{text-decoration:underline}
+.forf-rolle{font-weight:650;color:var(--klar-dyp)}
+.forf-bio{margin-top:.5rem;color:var(--svak)}
+.forf-lenke{margin-top:.2rem}
+.forf-lenke a{display:inline-block;padding-block:.55rem;font-weight:650}
+.sek-forf{padding-block:clamp(3rem,6vw,5rem)}
+
+/* ── bryggebildet i bunnen, teksten på en rund plate midt på ───────────────────────────────────── */
+.brygge{position:relative;isolation:isolate;overflow:clip;background:var(--himmel)}
+.brygge-bilde{position:absolute;inset:0;z-index:-1}
+.brygge-bilde img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.brygge-inn{display:grid;place-items:center;min-height:clamp(460px,46vw,640px);padding-block:clamp(3rem,6vw,5rem)}
+.brygge-plate{display:grid;justify-items:center;max-width:34rem;padding:clamp(1.75rem,4vw,3rem);border-radius:var(--ramme);background:var(--papir);color:var(--blekk);text-align:center;box-shadow:var(--skygge-3)}
+.brygge-stor{font-size:var(--t-h2);font-weight:800;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.brygge-under{margin-top:.6rem;font-size:var(--t-liten);font-weight:650;color:var(--svak)}
+.brygge .knapp{margin-top:1.5rem;border-radius:40px}
+.brygge-zen{margin-top:.9rem;font-size:var(--t-liten);font-weight:650;color:var(--svak)}
+/* lenkene er 44 px høye for fingeren; den usynlige luften under den siste trekkes inn igjen, så plata har lik luft over og under */
+.brygge-kontakt{display:grid;justify-items:center;gap:.1rem;margin-top:.9rem;margin-bottom:-.7rem;font-size:var(--t-liten);font-weight:650;color:var(--svak)}
+.brygge-kontakt li{display:flex;align-items:center;gap:.55rem}
+.brygge-k-ikon{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--himmel);color:var(--blekk)}
+.brygge-k-ikon .ikon{width:16px;height:16px}
+/* de små linjene i plata (tagline, avsender, kontakt) i ett og samme trinn: tre typetrinn i plata, ikke fem */
+.brygge-kontakt a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--svak)}
+.brygge-k-tid{color:var(--svak);font-weight:650;white-space:nowrap}
+.brygge-k-tid::before{content:"";display:inline-block;width:4px;height:4px;margin:0 .5rem 0 .35rem;border-radius:50%;background:currentColor;vertical-align:middle}
+/* Trustpilot-karusellen på egen plate (fase 4): rammen er gjennomsiktig, så anmeldelsene står på plata, ikke løst på flaten */
+.anmeldelser{container:anmeldelser/inline-size;max-width:66rem;margin:clamp(2.5rem,5vw,3.5rem) auto 0;padding:clamp(1rem,2.4vw,1.5rem) clamp(.75rem,2.4vw,1.75rem);border-radius:var(--ramme);background:var(--plate);box-shadow:var(--skygge-1)}
+/* fast plass, så ingenting hopper. Karusellen bytter oppsett etter sin EGEN bredde: under 520 px står sammendraget over én
+   anmeldelse (innholdet målt til 262 px), fra 520 px står de side om side (139 px). Derfor en container query på plata, ikke
+   en media query på vinduet: med 300 px fast høyde ble det 160 px tomt på nettbrett (_verktoy/fase4_tp.txt).
+   ⚠ Under 520 px må rammen være minst 290 px høy: lavere enn det skjuler Trustpilot anmeldelsen og viser bare sammendraget (målt). */
+.anmeldelser .trustpilot-widget,.anmeldelser iframe{width:100%;height:300px!important;overflow:hidden}
+@container anmeldelser (min-width:520px){.anmeldelser .trustpilot-widget,.anmeldelser iframe{height:140px!important}}
+/* Karusellen trenger minst 300 px bredde (innholdet målt til 300 px også i en smalere ramme, og pila til høyre ble kuttet på 320-360).
+   På de smaleste telefonene blir plata derfor et bånd fra kant til kant innenfor seksjonen, så rammen får vinduet minus 20 px. */
+@media (max-width:379.98px){.anmeldelser{margin-inline:calc(-1 * var(--side));padding-inline:10px;border-radius:0}}
+@media (max-width:540px){.brygge .knapp{width:100%}.brygge-plate{justify-items:stretch}}
+
+/* ── bunnen: lys fjordflate, mørk logo ─────────────────────────────────────────────────────────── */
+.fot{background:var(--fjord);--tekst:var(--blekk);--svak:var(--dempet);--lenke:var(--blekk);--fokus:var(--blekk);color:var(--blekk)}
+.fot-bunn{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr) minmax(0,1fr);gap:2.5rem;padding-block:clamp(2.5rem,5vw,4rem) 2rem}
+.fot-om img{height:36px;width:auto;margin-bottom:1rem}
+.fot-bunn p,.fot-bunn li{color:var(--dempet)}
+.fot-bunn a{display:inline-flex;align-items:center;min-height:44px;color:var(--blekk);text-decoration-color:rgba(10,35,92,.35);text-underline-offset:4px}
+.fot-bunn a:hover{text-decoration-color:var(--blekk)}
+.fot-bunn .fot-tittel{margin-bottom:.35rem;font-weight:800;color:var(--blekk)}
+.fot-om ul{margin-top:.6rem}
+.fot-kol nav{margin-bottom:1.5rem}
+.fot-eks{padding-bottom:clamp(2.5rem,5vw,4rem)}
+.fot-eks p{max-width:60rem;color:var(--dempet)}
+.fot-eks p+p{margin-top:.5rem}
+@media (max-width:820px){.fot-bunn{grid-template-columns:minmax(0,1fr);gap:1.75rem}}
+
+/* ── hodet på guidene: teksten til venstre, et rundt vindu til høyre ───────────────────────────── */
+.hode{position:relative;overflow:clip;background:linear-gradient(180deg,rgba(255,255,255,0) 68%,var(--papir)),radial-gradient(circle at 82% 50%,#E4EFFF 0,#F4F8FF 30%,var(--papir) 58%);padding-block:clamp(1.25rem,3vw,2.5rem) clamp(2.75rem,5vw,4rem)}
+/* 404 og videresendingen: linja står i hodet rett under H1, og hodet er hele siden over bunnen */
+.hode-linje{margin-top:1rem;max-width:44rem;font-size:var(--t-ingress);line-height:1.52;color:var(--tekst-2)}
+.hode-alene{padding-bottom:clamp(3.5rem,7vw,5.5rem)}
+.hode-inn{position:relative}
+.hode-tekst{max-width:52rem;container:hode/inline-size}
+.smuler ol{display:flex;flex-wrap:wrap;gap:0 .6rem;margin-bottom:.5rem;font-size:var(--t-liten);font-weight:600}
+.smuler li{display:flex;align-items:center;gap:.6rem}
+.smuler li+li:not(.skjult)::before{content:"/";color:var(--svak)}
+.smuler a{display:inline-flex;align-items:center;min-height:44px;color:var(--svak);text-decoration-color:rgba(10,35,92,.3)}
+.smuler a:hover{color:var(--blekk)}
+.hode h1{font-size:var(--t-h1);font-weight:800;line-height:1.06;letter-spacing:-.028em;color:var(--blekk);text-wrap:balance}
+.ingress{max-width:44rem;margin-top:1.1rem;font-size:var(--t-ingress);line-height:1.52;color:var(--tekst-2)}
+/* ── forfatterlinja ─────────────────────────────────────────────────────────────────────────────── */
+/* forfatterlinja står ALLTID på én linje. Under 690 px (spalta, ikke vinduet) vises datoene som ikon + kortform. */
+.byline{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.5rem;font-size:var(--t-liten);font-weight:500;white-space:nowrap;color:var(--svak)}
+.byline a{display:inline-block;padding-block:.75rem;font-weight:700}
+.byline-datoer{display:flex;gap:1.5rem}
+.byline-dato{display:inline-flex;align-items:center;gap:.4rem}
+.byline .ikon,.byline-kort{display:none}
+@container hode (max-width:690px){
+  .byline-datoer{gap:.9rem}
+  .byline .ikon{display:block}
+  .byline-kort{display:inline;font-variant-numeric:tabular-nums}
+  .byline-lang{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@container hode (max-width:350px){
+  .byline{gap:.5rem;font-size:.875rem}
+  .byline-datoer{gap:.55rem}
+  .byline-dato{gap:.25rem}
+  .byline .ikon{width:14px;height:14px}
+}
+/* ── hodets runde vindu og profilhodet ─────────────────────────────────────────────────────────── */
+.hode-vindu{display:none}
+@media (min-width:900px){
+  .hode-ring .hode-inn{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,24vw,320px);gap:clamp(2.5rem,5vw,5rem);align-items:center}
+  .hode-ring .hode-vindu{display:block;aspect-ratio:1;border-radius:50%;background:url("/nye-design/omstartslan/bilder/topp-1200.webp") 50% 60%/cover no-repeat var(--himmel);background-image:image-set(url("/nye-design/omstartslan/bilder/topp-1200.avif") type("image/avif"),url("/nye-design/omstartslan/bilder/topp-1200.webp") type("image/webp"));box-shadow:0 0 0 14px rgba(16,149,255,.12),0 0 0 30px rgba(16,149,255,.06)}
+}
+/* profilhodet: portrettet i et rundt vindu med de samme krusningene som forsiden, navn og rolle ved siden av */
+.hode-profil{overflow:clip}
+.hode-profil .hode-inn{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:2.25rem}
+.hode-profil .hode-tekst{min-width:0;width:100%}
+.profil-foto{position:relative;width:clamp(150px,40vw,250px);aspect-ratio:1;margin:8% 0 0 8%}
+.profil-foto .hero-krus{position:absolute;inset:-14%;width:128%;height:128%;max-width:none;overflow:visible}
+.profil-foto img{position:absolute;inset:6%;width:88%;height:88%;border-radius:50%;box-shadow:var(--skygge-3)}
+.profil-rolle{margin-top:.6rem;font-size:var(--t-ingress);font-weight:650;color:var(--klar-dyp)}
+.profil-lenke{margin-top:.5rem}
+.profil-lenke a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+@media (min-width:760px){
+  .hode-profil .hode-inn{grid-template-columns:clamp(190px,22vw,250px) minmax(0,1fr);align-items:center;gap:clamp(3rem,7vw,6rem)}
+  .profil-foto{width:100%;margin:0}
+}
+
+/* ── guidene: kort fortalt og innholdet side om side, så seksjonene som bånd ──────────────────── */
+.art-topp{padding-block:clamp(2rem,4vw,3rem)}
+/* «Kort fortalt» og innholdet i ÉN plate med to spalter: ingen av dem blir et halvtomt kort ved siden av et langt */
+.art-topp-inn{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;padding:clamp(1.4rem,3vw,2.5rem);border-radius:var(--ramme);background:var(--plate);box-shadow:var(--skygge-2)}
+.art-topp .kf-liste{gap:.6rem;margin-top:.9rem}
+.art-topp .kf-liste li{padding:0;background:none;border-radius:0}
+@media (min-width:1024px){.art-topp-inn{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2.5rem,5vw,4.5rem);align-items:start}}
+.toc-merke{font-size:1.375rem;font-weight:800;line-height:1.2;letter-spacing:-.015em;color:var(--blekk)}
+.toc ol{display:grid;gap:.15rem;margin-top:.6rem}
+.toc li a{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:.75rem;min-height:44px;padding-block:.35rem;font-weight:600;line-height:1.35;color:var(--blekk);text-decoration:none}
+.toc li a:hover .toc-tekst{text-decoration:underline;text-decoration-color:var(--klar);text-decoration-thickness:2px}
+.toc-ikon{display:grid;place-items:center;width:32px;height:32px;border:2.5px solid var(--klar);border-radius:50%;color:var(--blekk)}
+.toc-ikon .ikon{width:16px;height:16px}
+.toc-knapp{margin-top:1rem;border-radius:40px}
+.kf-liste li .punkt-tekst{min-width:0}
+/* de enkle sidene (kontakt, personvern, takkesidene): seksjonene som bånd, som guidene */
+.art-enkel>.sek:last-child{padding-bottom:clamp(4rem,8vw,6.5rem)}
+.juridisk-liste{display:grid;gap:1rem}
+.juridisk-liste li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.85rem}
+.juridisk-liste .punkt-merke{width:auto;height:auto;margin-top:.3rem;border:0;background:none;color:var(--klar)}
+.juridisk-liste .punkt-merke .ikon{width:16px;height:16px}
+.arv-knapp-rad{text-align:center}
+.flyt>.arv-tp{display:grid;justify-items:center;width:min(100%,21rem);padding:1.1rem;border-radius:var(--radius);background:var(--plate);box-shadow:var(--skygge-1)}
+.arv-tp .trustpilot-widget{width:100%;max-width:280px;height:120px}
+@media (max-width:600px){.flyt>.arv-tp{width:100%;margin-inline:0}}       /* på telefon står overskriften til venstre: flisen følger samme kant */
+/* 404 og videresendingen: én rolig flate under hodet */
+.kort-side{padding-block:clamp(2.5rem,5vw,4rem)}
+.hode-kort{padding-block:clamp(1rem,2.5vw,2rem) clamp(1.75rem,3.5vw,2.75rem)}
+.hode-kort+.art-enkel>.sek:first-child{padding-top:clamp(2.5rem,5vw,4rem)}
+@media (min-width:900px){
+  .hode-kort .hode-inn{grid-template-columns:minmax(0,1fr) clamp(130px,13vw,180px)}
+  .hode-kort .hode-vindu{box-shadow:0 0 0 9px rgba(16,149,255,.12),0 0 0 19px rgba(16,149,255,.06)}
+}
+
+/* ── etter artikkelen: fagansvarlig og tre andre guider ────────────────────────────────────────── */
+.etter{padding-block:clamp(3rem,6vw,5rem)}
+.etter .forf+.les{margin-top:clamp(2rem,4vw,3rem)}
+.les-merke{font-size:1.375rem;font-weight:800;line-height:1.2;letter-spacing:-.015em;color:var(--blekk);text-align:center}
+.les ul{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;margin-top:1rem}
+.les li{display:grid}
+.les a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;padding:1.2rem;border-radius:var(--radius);background:var(--plate);color:var(--blekk);text-decoration:none;box-shadow:var(--skygge-1);transition:background-color .18s,box-shadow .18s,transform .18s}
+.les-ikon{display:grid;place-items:center;width:46px;height:46px;border:3px solid var(--klar);border-radius:50%;color:var(--blekk)}
+.les-ikon .ikon{width:20px;height:20px}
+.les-tittel{font-size:1.125rem;font-weight:750;line-height:1.3;text-wrap:balance}
+.les-pil,.guide-pil{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--klar);color:var(--natt)}
+.les-pil .ikon,.guide-pil .ikon{width:18px;height:18px}
+.les a:hover,.guide:hover{background:var(--klar);box-shadow:var(--skygge-klar);transform:translateY(-3px)}
+.les a:hover .les-pil,.guide:hover .guide-pil{background:#FFFFFF}
+.les a:hover .les-ikon{border-color:var(--natt)}
+@media (min-width:900px){
+  .les-n3 ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .les-n2 ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .les a{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:start;min-height:11rem}
+  .les-ikon{grid-column:1;grid-row:1}
+  .les-tittel{grid-column:1/-1;grid-row:2;align-self:end}
+  .les-pil{grid-column:2;grid-row:1;justify-self:end}
+}
+
+@media (max-width:480px){
+  /* smal skjerm: ikonet og pila på første rad, tittelen får hele bredden under, så et langt ord aldri går inn under pila */
+  .les a{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:.75rem 1rem}
+  .les-ikon{grid-column:1;grid-row:1}
+  .les-pil{grid-column:2;grid-row:1}
+  .les-tittel{grid-column:1/-1;grid-row:2}
+}
+/* ── oversikten over guidene: kort med seksjonens ringikon, på fjordflaten. Aldri én alene på siste rad. ── */
+.liste-inn{padding-block:clamp(3rem,6vw,5rem)}
+.liste-inn>.sek{padding-block:0 2rem}
+.guider{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.guider>li{display:grid;min-width:0}
+/* pila står nederst til høyre (16.11.2026): kortene i en rad er like høye, og med pila øverst ble det tomt under teksten i de
+   korteste kortene. Nå spenner innholdet alltid fra ikonet øverst til pila nederst. */
+.guide{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;align-items:start;gap:.85rem 1rem;padding:clamp(1.3rem,2.6vw,1.9rem);border-radius:var(--radius);background:var(--plate);color:var(--blekk);text-decoration:none;box-shadow:var(--skygge-1);transition:background-color .18s,box-shadow .18s,transform .18s}
+.guide-ikon{grid-column:1;grid-row:1;display:grid;place-items:center;width:46px;height:46px;border:3px solid var(--klar);border-radius:50%;color:var(--blekk)}
+.guide-ikon .ikon{width:20px;height:20px}
+.guide-pil{grid-column:2;grid-row:3;align-self:end;justify-self:end}
+.guide .guide-tittel{grid-column:1/-1;grid-row:2;font-size:1.3125rem;font-weight:800;line-height:1.22;letter-spacing:-.012em;text-wrap:balance}
+.guide p{grid-column:1;grid-row:3;color:var(--tekst-2)}
+.guide:hover .guide-ikon{border-color:var(--natt)}
+.guide .guide-tittel.ord-xl{font-size:1.125rem}
+@media (min-width:700px){
+  .guider{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .guider>li{grid-column:span 3}
+  .guider>li:first-child:nth-last-child(odd){grid-column:span 6}
+}
+@media (min-width:1040px){
+  .guider>li,.guider>li:first-child:nth-last-child(odd){grid-column:span 2}
+  .guider>li:first-child:nth-last-child(3n+1){grid-column:span 6}
+  .guider>li:first-child:nth-last-child(3n+2),.guider>li:first-child:nth-last-child(3n+2)+li{grid-column:span 3}
+}
+/* ── kontakt: tre opplysninger med hvert sitt ikon i en skive, rett på flaten (16.11.2026). Før var det tre plater, og
+      e-postkortet var halvtomt fordi det har én linje mindre enn de to andre. På telefon står ikonet til venstre. ── */
+.flyt>.kontakt{max-width:62rem}
+.kontakt{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
+.kontakt-kort{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:start;align-content:start;gap:1.1rem}
+.kontakt-ikon{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--plate);box-shadow:var(--skygge-1);color:var(--klar-dyp)}
+.kontakt-ikon .ikon{width:24px;height:24px}
+.kontakt-merke{font-size:var(--t-liten);font-weight:600;color:var(--svak)}
+.kontakt-kort a{display:inline-block;padding-block:.55rem;font-size:1.1875rem;font-weight:700}
+.kontakt-tekst p+p:not(.kontakt-under){font-size:1.1875rem;font-weight:700}
+.kontakt-merke+p:not(:has(a)){padding-block:.55rem}
+@media (min-width:900px){
+  .kontakt{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+  .kontakt-kort{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:.9rem}
+}
+/* ── kalkulatoren: gliderne på en lys plate, svaret på den klare blå plata. Ingenting flytter seg når tallene endres. ── */
+.kalk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:clamp(1.25rem,3vw,2.25rem);padding:clamp(1.25rem,3vw,2.25rem);border-radius:var(--ramme);background:var(--plate);color:var(--blekk);box-shadow:var(--skygge-2)}
+.flyt>.kalk{max-width:66rem}
+.kalk-felt{display:grid;gap:1.35rem;align-content:center;min-width:0}
+.kalk-rad{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;row-gap:.3rem}
+.kalk-rad label{font-weight:650}
+.kalk-rad output{font-size:1.1875rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kalk-styr{grid-column:1/-1;display:flex;align-items:center;gap:.6rem}
+.kalk-steg{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0 0 .12em;border:2px solid var(--blekk);border-radius:50%;background:var(--flate);color:var(--blekk);font:inherit;font-size:1.5rem;font-weight:650;line-height:1;cursor:pointer;transition:background-color .18s}
+.kalk-steg:hover{border-color:var(--klar);background:var(--klar);color:var(--natt)}
+.kalk input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;margin:0;border-radius:22px;background:transparent;cursor:pointer}
+.kalk input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--klar) var(--p,0%),rgba(10,35,92,.18) var(--p,0%))}
+.kalk input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:rgba(10,35,92,.18)}
+.kalk input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--klar)}
+.kalk input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-10px;border:7px solid var(--klar);border-radius:50%;background:#FFFFFF;box-shadow:0 2px 6px -1px rgba(10,35,92,.35)}
+.kalk input[type=range]::-moz-range-thumb{width:28px;height:28px;border:7px solid var(--klar);border-radius:50%;background:#FFFFFF;box-sizing:border-box;box-shadow:0 2px 6px -1px rgba(10,35,92,.35)}
+.kalk-svar{container:svar/inline-size;display:grid;align-content:center;min-width:0;padding:clamp(1.4rem,3vw,2.1rem);border-radius:var(--radius);background:var(--klar);color:var(--natt);--fokus:var(--natt);box-shadow:var(--skygge-klar)}
+.kalk-merke{font-size:1.1875rem;font-weight:700;line-height:1.25}
+.kalk-termin b{display:block;margin-top:.35rem;font-size:clamp(2.25rem,14.5cqw,3.75rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kalk-note,.kalk-sum dt{font-weight:600}
+.kalk-note{margin-top:.5rem}
+.kalk-sum{display:grid;gap:.7rem;margin-top:1.25rem}
+.kalk-sum dd{font-size:1.1875rem;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ── klebrig søknadsknapp (mobil): skjult i markupen, vist av app.js når hovedknappen er ute av syne og ingen annen
+      søknadsknapp eller bunnen er synlig. Aldri over 860 px. ── */
+.klebrig{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:.7rem var(--side) calc(.7rem + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);box-shadow:0 -14px 32px -20px rgba(10,35,92,.55)}
+.klebrig[hidden]{display:none}
+.klebrig .knapp{width:100%;min-height:52px;padding-block:.75rem}
+@media (min-width:861px){.klebrig{display:none!important}}
+@media (max-width:860px){html.klebrig-vist{scroll-padding-bottom:6.5rem}}
+
+/* ── svært lange ord og de smaleste skjermene ──────────────────────────────────────────────────── */
+@media (max-width:480px){
+  .hode h1.ord-l{font-size:1.5rem}
+  .hode h1.ord-xl{font-size:1.25rem}
+  /* H2-ene på én side skal ha samme størrelse: et langt ord krymper bare så mye det trenger. Lengste ord i en .sek h2
+     er «betalingsanmerkningene?», 11,48 em (målt 16.11.2026), så 11,6 gir full --t-h2 fra 375 px og 24 px på 320.
+     Fast 21 px her ga 21 mot 28 px på samme side på åtte av fjorten sider. */
+  .sek h2.ord-l{font-size:min(var(--t-h2),calc((100vw - 2 * var(--side)) / 11.6))}
+  .sek h2.ord-xl{font-size:min(var(--t-h2),calc((100vw - 2 * var(--side)) / 14))}
+  .guide .guide-tittel.ord-l{font-size:1.3125rem}
+  .guide .guide-tittel.ord-xl{font-size:1.125rem}
+  .flyt>h3.ord-l,.les-tittel.ord-l{font-size:1.125rem}
+  .flyt>h3.ord-xl,.les-tittel.ord-xl,.oss h3.ord-xl{font-size:1rem}
+  .oss h3.ord-l{font-size:1.0625rem}
+}
+@media (max-width:420px){
+  /* de lengste ordene i kildelista («Kredittopplysningsforskriften») skal få plass på 320 px uten å deles */
+  .kildeliste a{padding-left:1.15rem;font-size:.9375rem}
+  .kildeliste a::before{top:1.1rem}
+  .steg li{gap:.75rem;grid-template-columns:46px minmax(0,1fr)}
+  .steg::before{left:23px}
+  .steg-ring{width:46px;height:46px;font-size:1.125rem}
+  .steg li p{padding:.9rem 1rem}
+  .oss summary{gap:.75rem;padding-inline:1rem}
+  .oss-svar{padding-inline:1rem}
+  .oss-ikon{width:32px;height:32px}
+  .sek-merke{width:68px;height:68px}
+}
+@media (max-width:350px){
+  .cta,.tabell,.art-topp-inn{padding:1.1rem}
+  .sitat blockquote p,.cta-tekst{font-size:1.125rem}
+  .les a,.guide{padding:1.1rem}
+  .guide .guide-tittel{font-size:1.1875rem}
+}
+
+/* ── rolige scrolldetaljer: ringen i hver seksjon fylles når den kommer inn, kortene løfter seg litt,
+      buen rundt vinduet dreier seg med rullingen. Teksten står alltid; bare dekor og posisjon beveger seg. ─── */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .sek-ring .fylt{animation:ring-fylles linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+    .liste-kort,.kf-sek .kf-liste,.steg li p,.tabell,.sitat-foto{animation:loft linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    .stolpe-verdi{transform-box:fill-box;transform-origin:0 50%;animation:stolpe-vokser linear both;animation-timeline:view();animation-range:entry 30% cover 40%}
+    .steg::before{animation:linje-vokser linear both;animation-timeline:view();animation-range:entry 20% cover 60%}
+  }
+}
+@keyframes ring-fylles{from{opacity:.15}}
+@keyframes loft{from{transform:translateY(28px)}to{transform:none}}
+@keyframes stolpe-vokser{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes linje-vokser{from{transform:scaleY(0)}to{transform:scaleY(1)}}
