@@ -337,15 +337,20 @@ p{text-wrap:pretty}
 .lofte-sek{background:transparent;color:var(--blekk)}
 .lofte-sek .sek-inn{padding-top:8px;padding-bottom:44px}
 .lofter{list-style:none;padding:0;display:grid;gap:14px 28px;grid-template-columns:minmax(0,1fr);max-width:640px;margin-inline:auto}
-.lofter li{display:flex;gap:12px;align-items:flex-start}
+.lofter li{display:flex;gap:10px;align-items:flex-start}
 .lofte-ikon{flex:none;display:flex;color:var(--ring);margin-top:-1px}
 .lofte-ikon .ikon{width:24px;height:24px;stroke-width:1.75}
 .lofte-tittel{font-size:1rem;--fs:1rem;font-weight:500;line-height:1.4;letter-spacing:0;color:var(--blekk);text-wrap:pretty}
 /* løfteraden og foretaksopplysningene står i kortets innerkant (kortets polstring), så ikonene står under hakene i kortet */
 .lofter,.hk-foretak{padding-inline:20px}
-@media (min-width:600px){.lofter{grid-template-columns:repeat(2,minmax(0,1fr))}.lofter,.hk-foretak{padding-inline:40px}}
+/* like mange linjer i hver rad (Bendik 07.12.2026: «to linjer på alle, ikke tre på den til venstre»): to spalter fra 700 px og fire
+   fra 1180 px, der det lengste løftet («Vi sjekker om du kan få bedre rente hos opptil 15 banker») får plass på to linjer; imellom
+   står de i én eller to spalter. Under 360 px er polstringen smal, så det lengste løftet ikke går over tre linjer der heller. */
+@media (min-width:600px){.lofter,.hk-foretak{padding-inline:40px}}
+@media (min-width:700px){.lofter{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:359px){.lofter,.hk-foretak{padding-inline:6px}}
 @media (min-width:960px){.lofter,.hk-foretak{padding-inline:44px}}
-@media (min-width:1100px){.lofter-4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;padding-inline:0}}
+@media (min-width:1180px){.lofter-4{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;max-width:none;padding-inline:0}}
 @media (min-width:960px){.lofte-sek .sek-inn{padding-top:12px;padding-bottom:64px}}
 
 /* sitatene */
@@ -825,20 +830,22 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 }
 .sek-form.bred .sek-kropp{max-width:none}
 
-/* «Om tjenesten»: problemet, løsningen og prisen som tre ledd, hvert med sin tegning. Telefon: tegningen til venstre for avsnittet;
-   PC: tre like spalter med tegningen over, på lys plate (hvit flate rundt, så platen er sitt eget objekt) */
+/* «Om tjenesten»: problemet, løsningen og prisen som tre ledd, hvert med sin tegning på lys plate (hvit flate rundt, så platen er sitt
+   eget objekt). Telefon: tegningen over avsnittet. Fra 600 px: tre rader med tegningen til venstre og avsnittet midt for den.
+   Runde 13 (Bendik 07.12.2026, valgte «tre rader»): tre spalter på PC ga sju, fem og tre linjer under tegningene (tekstene er 266,
+   190 og 113 tegn), og ordene står. I rader er det tegningen som gir høyden, så ulik lengde synes ikke; radene står i lesespalta. */
 .ledd{display:grid;gap:26px}
 .ledd-del{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
 .ledd-tegning{display:flex;align-items:center;justify-content:center;height:136px;border-radius:22px;background:var(--lys);padding:14px 20px}
 .ledd-tegning .tegning{width:auto;height:100%;max-width:100%}
 @media (min-width:600px){
-  .ledd-del{grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+  .ledd-del{grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center}
   .ledd-tegning{height:156px;border-radius:24px}
 }
 @media (min-width:960px){
-  .ledd{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:8px}
-  .ledd-del{grid-template-columns:minmax(0,1fr);gap:24px}
-  .ledd-tegning{height:210px;padding:26px 30px;border-radius:26px}
+  .ledd{max-width:var(--spalte);margin:8px auto 0;gap:28px}
+  .ledd-del{grid-template-columns:280px minmax(0,1fr);gap:44px}
+  .ledd-tegning{height:190px;padding:24px 30px;border-radius:26px}
 }
 
 /* «… gratis og uforpliktende tjeneste»: logg inn → vi sjekker → du sammenlikner, på et spor (som stegene, men på hvitt) */
@@ -1013,9 +1020,7 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 
 /* ── kalkulatoren «hva sparer du på lavere rente» (runde 9, Bendik 04.12.2026) ─────────────────────────────────────────────
    Selve regnestykket er sjekken, så panelet står på natteflaten (mørk = sjekken). I avslutningskortet på forsiden og /lan/:
-   på PC teksten og knappen til venstre og kalkulatoren til høyre i et bredere kort; på telefon kalkulatoren mellom teksten og
-   knappen. Tre typetrinn i panelet: ledetekstene (15/500, lys salvie), tallene (24/750, hvit) og feltene (18/650, blekk på hvitt). */
-.sek-avslutt.med-kalk > .sek-inn{max-width:calc(var(--maks) - 64px)}
+   kalkulatoren mellom teksten og knappen (runde 13: på PC med feltene og svaret side om side, se under). Tre typetrinn i panelet: ledetekstene (15/500, lys salvie), tallene (24/750, hvit) og feltene (18/650, blekk på hvitt). */
 .med-kalk .kalk{margin-top:26px}
 .kalk{background:var(--natt);color:#fff;border-radius:24px;padding:22px 18px 20px;display:grid;gap:22px}
 .kalk p{margin:0}
@@ -1053,14 +1058,15 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
   .kalk{padding:28px 28px 24px}
   .kalk-rad{grid-template-columns:132px minmax(0,1fr);gap:18px}
 }
-@media (min-width:960px){
-  .sek-avslutt.med-kalk > .sek-inn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:repeat(7,auto) 1fr;
-    column-gap:56px;align-items:start}
-  .sek-avslutt.med-kalk .sek-hode,.sek-avslutt.med-kalk .sek-kropp{display:contents}
-  .sek-avslutt.med-kalk .sek-hode > *,.sek-avslutt.med-kalk .sek-kropp > *{grid-column:1}
-  .sek-avslutt.med-kalk .sek-hode > .svar{margin-bottom:22px}
+/* runde 13 (Bendik 07.12.2026: «det skal aldri være noe tomrom i bokser som dette»): teksten til venstre og kalkulatoren til høyre
+   etterlot 240–550 px tomt under knappen, fordi teksten er ulikt lang på forsiden, /lan/ og /kredittkort/. Nå står kortet i
+   tekstspaltas bredde som de andre avslutningskortene: teksten øverst, kalkulatoren i hele bredden med feltene til venstre og svaret
+   (søylene og forskjellen) til høyre, og knappen rett under. Leseren regner først og handler så, og høyden følger innholdet. */
+@media (min-width:860px){
+  .med-kalk .kalk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;row-gap:20px;align-items:center;margin-top:32px}
+  .med-kalk .kalk-note{grid-column:1 / -1}
+  .med-kalk .kalk-rad{grid-template-columns:112px minmax(0,1fr);gap:14px}
   .sek-avslutt.med-kalk .sek-kropp > .sok{margin-top:28px}
-  .sek-avslutt.med-kalk .kalk{grid-column:2;grid-row:1 / -1;margin-top:0}
 }
 /* kortet med kalkulatoren er lesestoff til venstre (venstrestilt, knappen i samme kant), ikke et midtstilt rutenett */
 .sek.sek-avslutt.med-kalk .sek-hode,.sek.sek-avslutt.med-kalk .sek-kropp > p{text-align:left;margin-inline:0}
