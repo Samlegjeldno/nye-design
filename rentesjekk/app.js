@@ -67,6 +67,96 @@
     window.addEventListener('scroll', rullet, {passive: true});
   }
 
+  // innholdslista, «sporet» (07.12.2026): kapitlet du leser markeres i lista (aria-current="location"), og når lista er rullet forbi,
+  // står sporet i kort form under toppen (.toc-dokk) til siste kapittel er lest. Et trykk på linja åpner hele lista. Uten skript står
+  // lista som den er og linja finnes ikke (hidden i HTML-en). Ingen style-attributt: --fram og --topp-h settes i det egne stilarket.
+  var toc = d.querySelector('nav.toc'), dokk = d.querySelector('[data-toc-dokk]');
+  if (toc && dokk) {
+    var tLenker = [].slice.call(toc.querySelectorAll('.toc-liste a'));
+    var pLenker = [].slice.call(dokk.querySelectorAll('.toc-liste a'));
+    var maal = tLenker.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
+    var ts = [].slice.call(dokk.querySelectorAll('.ts'));
+    var dKnapp = dokk.querySelector('.toc-dokk-knapp'), panel = dokk.querySelector('.toc-dokk-panel');
+    var dStil = regel('.toc-dokk'), rStil = regel(':root');
+    var toppH = 0, dokkH = 56, inne = false, aapen = false, naa = -2, tRid = 0;
+    if (maal.indexOf(null) === -1 && ts.length === maal.length && pLenker.length === maal.length) {
+      dokk.hidden = false;                       // står skjult (.toc-dokk:not(.inne)) til lista er rullet forbi
+      var maalTopp = function () {
+        var t = d.querySelector('.topp');
+        toppH = t ? t.getBoundingClientRect().height : 0;
+        if (rStil) rStil.setProperty('--topp-h', toppH.toFixed(1) + 'px');
+      };
+      var aapne = function (ja) {
+        aapen = ja;
+        panel.hidden = !ja;
+        dKnapp.setAttribute('aria-expanded', ja ? 'true' : 'false');
+      };
+      var marker = function (i) {
+        [tLenker, pLenker].forEach(function (liste) {
+          liste.forEach(function (a, j) {
+            if (j === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+            a.parentNode.classList.toggle('forbi', j < i);
+          });
+        });
+        ts.forEach(function (s, j) { s.classList.toggle('naa', j === i); s.classList.toggle('forbi', j < i); });
+      };
+      var oppdaterToc = function () {
+        tRid = 0;
+        // kapitlet du leser er det siste som har passert linja like under linja (der et hopp fra lista lander, jf. scroll-padding-top)
+        var linje = toppH + dokkH + 24;
+        // helt nederst på siden når de siste kapitlene aldri opp til linja: da er det siste kapitlet som står i øvre del av vinduet
+        // (bare helt nederst, ellers ville et hopp til et kort kapittel nær slutten markert det neste)
+        var rest = d.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+        if (rest < 4) linje = Math.max(linje, window.innerHeight * 0.7);
+        var i = -1, n = maal.length, f = 0;
+        for (var j = 0; j < n; j++) { if (maal[j].getBoundingClientRect().top <= linje) i = j; }
+        var sisteBunn = maal[n - 1].getBoundingClientRect().bottom;
+        if (i >= 0) {
+          var a = maal[i].getBoundingClientRect().top, b = i < n - 1 ? maal[i + 1].getBoundingClientRect().top : sisteBunn;
+          f = b > a ? Math.min(1, Math.max(0, (linje - a) / (b - a))) : 1;
+        }
+        if (i !== naa) { naa = i; marker(i); }
+        if (dStil) dStil.setProperty('--fram', (n > 1 ? Math.min(1, Math.max(0, (Math.max(i, 0) + (i >= 0 ? f : 0)) / (n - 1))) : 1).toFixed(4));
+        // linja står fra lista er rullet inn under toppen (eller et kapittel er nådd) til siste kapittel er slutt; åpen eller med fokus står den
+        var vis = (i >= 0 || toc.getBoundingClientRect().bottom < toppH) && sisteBunn > toppH + dokkH;
+        if (!vis && (aapen || dokk.contains(d.activeElement))) vis = true;
+        if (vis !== inne) {
+          inne = vis;
+          dokk.classList.toggle('inne', vis);
+          d.body.classList.toggle('toc-dokket', vis);
+          if (!vis && aapen) aapne(false);
+        }
+      };
+      var planlegg = function () { if (!tRid) tRid = requestAnimationFrame(oppdaterToc); };
+      maalTopp();
+      oppdaterToc();
+      window.addEventListener('scroll', planlegg, {passive: true});
+      window.addEventListener('resize', function () { maalTopp(); planlegg(); });
+      // fokus til kapittelets overskrift etter et valg i lista (Firefox tar fokus bort når den hopper, så det gjøres også etter hashchange)
+      var fokusH = null, fokus = function () { if (fokusH) fokusH.focus({preventScroll: true}); };
+      window.addEventListener('hashchange', function () { planlegg(); if (fokusH) setTimeout(fokus, 0); });
+      dKnapp.addEventListener('click', function () { aapne(!aapen); });
+      d.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && aapen) { aapne(false); dKnapp.focus(); }
+      });
+      d.addEventListener('click', function (e) { if (aapen && !dokk.contains(e.target)) aapne(false); });
+      // et valg i lista lukker den, og fokus flyttes til kapittelets overskrift (lenka forsvinner med lista)
+      panel.addEventListener('click', function (e) {
+        var a = e.target.closest('a');
+        if (!a) return;
+        var mal = d.getElementById(a.getAttribute('href').slice(1));
+        aapne(false);
+        var h = mal && mal.querySelector('h2');
+        if (!h) return;
+        h.setAttribute('tabindex', '-1');
+        fokusH = h;
+        setTimeout(fokus, 0);
+        setTimeout(function () { if (fokusH === h) fokusH = null; }, 600);
+      });
+      dokk.addEventListener('focusout', function () { setTimeout(planlegg, 0); });
+    }
+  }
+
   // runde 9: bevegelse som tillegg. Alt står ferdig uten skript; ved prefers-reduced-motion settes ingenting på.
   // Sporene i stegene og flyten fylles, søylene i tegningene vokser og linsene får en ring når de kommer inn i bildet.
   var rolig = window.matchMedia('(prefers-reduced-motion: reduce)');
