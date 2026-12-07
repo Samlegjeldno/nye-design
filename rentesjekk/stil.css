@@ -350,28 +350,40 @@ p{text-wrap:pretty}
 
 /* sitatene */
 .sitat-sek{background:var(--lys)}
-/* runde 6: hvert sitat er en snakkeboble (anførselstegnet, tittelen og sitatet; hjørnet ned mot den som snakker er spisst) med
-   navnet under. Ikke restskatt.no sine anmeldelseskort (merke, tekst og navn i én boks). */
-.sitater{list-style:none;padding:0;display:grid;gap:24px;grid-template-columns:minmax(0,1fr);margin-inline:auto}
-@media (max-width:599px){.sitater{gap:16px}}
-@media (min-width:860px){.sitater{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
-@media (max-width:859px){.sitater{max-width:640px}}
+/* runde 13 (Bendik 07.12.2026: «disse må presenteres MYE bedre»): tre stemmer, og den i midten bærer. Naz Ali sier det rentesjekken
+   gjør (fikk ikke hjelpen selv hos bankene, fikk bedre tilbud gjennom oss), så kortet hans står på natt (sjekkens farge), høyere enn
+   de to andre og med sitatet et trinn større. Raden er symmetrisk om midten; bredden er lik (riggen krever det), høyden gjør
+   forskjellen. Anførselstegnet er et stort tegn som åpner sitatet, ikke en prikk ved tittelen, og signaturen står nederst under en
+   kort strek i ringfargen. Under 1024 px står de under hverandre (tre spalter på 250 px ga sitater på tre ord per linje). */
+.sitater{list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);max-width:640px;margin-inline:auto}
+@media (min-width:600px){.sitater{gap:20px}}
+@media (min-width:1024px){
+  .sitater{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:none;align-items:stretch}
+  .sitater > li:not(:nth-child(2)){padding-block:36px}
+}
 .sitater > li{display:flex}
-/* runde 7: hele figuren er boblen, og navnet står nederst inne i den (det sto under boblen og så ut til å høre til neste) */
-.sitat{display:flex;flex-direction:column;gap:16px;width:100%;background:var(--hvit);border-radius:22px 22px 22px 6px;padding:18px 18px 18px;
+.sitat{display:flex;flex-direction:column;gap:22px;width:100%;background:var(--hvit);border-radius:var(--radius);padding:26px 22px;
   box-shadow:0 18px 32px -26px rgba(14,37,36,.5)}
-@media (min-width:600px){.sitat{padding:24px 24px 22px;gap:18px}}
-.sitat-boble{flex:1 1 auto;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;row-gap:10px;align-items:start;align-content:start}
-.sitat-boble > blockquote,.sitat-boble:not(:has(> .sitat-tittel)) > .sitat-merke{grid-column:1 / -1}
-/* runde 8: anførselstegnet er et merke som linsene: natt med lyst tegn, på linje med tittelen (ikke et grått tegn over den) */
-.sitat-merke{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--natt);color:#fff}
-.sitat-merke .ikon{width:18px;height:18px;fill:currentColor;stroke:none}
-.sitat-tittel{font-weight:600;font-size:var(--t-brod);line-height:1.3;color:var(--blekk);min-height:36px;display:flex;align-items:center}
-.sitat blockquote{margin:0;line-height:1.55}
+@media (min-width:600px){.sitat{padding:32px 30px}}
+.sitat-boble{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.sitat-merke{display:block;line-height:0;color:var(--salvie-3);margin-bottom:8px}
+.sitat-merke .ikon{width:46px;height:31px;fill:currentColor;stroke:none}
+.sitat-tittel{font-weight:650;font-size:var(--t-brod);line-height:1.35;color:var(--blekk)}
+.sitat blockquote{margin:0;line-height:1.6}
 .sitat figcaption{padding:0}
-/* runde 8: signaturen i to linjer: navnet halvfet i blekk (samme trinn som tittelen), «Trustpilot» under i dempet */
-.sitat-hvem{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:var(--t-brod);font-weight:600;line-height:1.35;color:var(--blekk)}
+.sitat figcaption::before{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--salvie-3);margin-bottom:14px}
+.sitat-hvem{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:var(--t-brod);font-weight:650;line-height:1.35;color:var(--blekk)}
 .sitat-kilde,.sitat-rolle{font-size:var(--t-liten);font-weight:400;color:var(--dyp-tekst)}
+/* kortet i midten: natt og sitatet i trinnet over brødteksten. En svak lupe nede til høyre ble prøvd og tatt ut: ved navnet leste
+   den som et søkeikon, ikke som merket */
+.sitater > li:nth-child(2) .sitat{background:var(--natt);color:var(--hvit);
+  box-shadow:0 30px 54px -30px rgba(14,37,36,.75)}
+.sitater > li:nth-child(2) :is(.sitat-tittel,.sitat-hvem){color:var(--hvit)}
+.sitater > li:nth-child(2) .sitat-merke{color:var(--salvie-3)}
+.sitater > li:nth-child(2) blockquote{font-size:1.1875rem;line-height:1.55}
+@media (min-width:1024px){.sitater > li:nth-child(2) blockquote{font-size:var(--t-3)}}
+.sitater > li:nth-child(2) .sitat-kilde{color:var(--salvie)}
+.sitater > li:nth-child(2) figcaption::before{background:var(--salvie-3)}
 
 /* kampanjen: vinnerne og nedtellingen */
 .vinnere{list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}
