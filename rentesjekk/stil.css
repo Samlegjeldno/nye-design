@@ -1065,25 +1065,38 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
   .ledd-tegning{height:190px;padding:24px 30px;border-radius:26px}
 }
 
-/* «… gratis og uforpliktende tjeneste»: logg inn → vi sjekker → du sammenlikner, på et spor (som stegene, men på hvitt) */
-.flyt{display:grid}
-.flyt-del{display:flex;gap:18px;align-items:flex-start;position:relative;padding-bottom:22px}
+/* «… gratis og uforpliktende tjeneste»: logg inn → vi sjekker → du sammenlikner.
+   Runde 4 (Bendik 08.12.2026, «sterilt og kjedelig»): seksjonen har sin egen salvieflate (lys over og under), «gratis» og
+   «uforpliktende» er merket i overskriften med samme strek som «gjeld» i kampanjeheroen, og de tre stegene står nummerert på ett hvitt
+   ark med store linser og sporet mellom dem. Stegene står alltid under hverandre (de tre setningene gir ulikt antall linjer side om
+   side). PC: overskriften, svaret og knappen til venstre, arket til høyre, så knappen er det sterkeste objektet i sin spalte. */
+.sek-gratis{background:var(--salvie)}
+.merk{background:linear-gradient(transparent 64%,var(--salvie-3) 64%,var(--salvie-3) 90%,transparent 90%);padding:0 .06em}
+.flyt{display:grid;counter-reset:steg;background:var(--hvit);border-radius:var(--radius);box-shadow:var(--skygge);padding:24px 20px}
+.flyt-del{display:flex;gap:18px;align-items:flex-start;position:relative;padding-bottom:26px;counter-increment:steg}
 .flyt-del:last-child{padding-bottom:0}
-.flyt-del:not(:last-child)::before,.flyt-del:not(:last-child)::after{content:"";position:absolute;left:24.5px;top:58px;bottom:6px;width:3px;border-radius:2px;background:var(--salvie)}
+.flyt-del:not(:last-child)::before,.flyt-del:not(:last-child)::after{content:"";position:absolute;left:28.5px;top:68px;bottom:6px;width:3px;border-radius:2px;background:var(--salvie)}
 .flyt-del:not(:last-child)::after{background:var(--natt);transform-origin:top;transition:transform .45s cubic-bezier(.4,0,.2,1)}
 .flyt-del:nth-child(2)::after{transition-delay:.45s}
-.flyt .linse{width:52px;height:52px;position:relative;z-index:1}
-.flyt .linse .ikon{width:26px;height:26px;stroke-width:1.9}
-.flyt-del > p{display:flex;align-items:center;min-height:52px;font-weight:500}
+.flyt .linse{width:60px;height:60px;position:relative;z-index:1}
+.flyt .linse .ikon{width:28px;height:28px;stroke-width:1.9}
+/* nummeret på linsens kant, innenfor linsens egen boks (hjørnet av kvadratet rundt sirkelen) */
+.flyt .linse::after{content:counter(steg);position:absolute;top:-2px;right:-2px;width:24px;height:24px;border-radius:50%;background:var(--salvie-3);
+  color:var(--natt);font-size:.8125rem;font-weight:800;line-height:24px;text-align:center;box-shadow:0 0 0 3px var(--hvit)}
+.flyt-del > p{display:flex;align-items:center;min-height:60px;font-weight:600;color:var(--blekk)}
 .sek-form .flyt + *{margin-top:30px}
-@media (min-width:900px){
-  .flyt{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;position:relative;margin-top:12px}
-  .flyt::before,.flyt::after{content:"";position:absolute;top:24.5px;left:calc((100% - 56px) / 6);right:calc((100% - 56px) / 6);height:3px;border-radius:2px;background:var(--salvie)}
-  .flyt::after{background:var(--natt);transform-origin:left;transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
-  .flyt-del{flex-direction:column;align-items:center;text-align:center;padding:0;gap:16px}
-  .flyt-del:not(:last-child)::before,.flyt-del:not(:last-child)::after{content:none}
-  .flyt-del > p{display:block;min-height:0;max-width:22ch;text-wrap:balance}
-  .sek-form .flyt + *{margin-top:40px}
+@media (min-width:600px){.flyt{padding:32px 32px}.sek-gratis .flyt{text-align:left}}
+@media (min-width:960px){
+  .sek.sek-gratis > .sek-inn{max-width:calc(1040px + 2 * var(--gutter));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+    grid-template-rows:auto auto 1fr;column-gap:56px;align-items:start}
+  .sek-gratis .sek-hode{grid-column:1;grid-row:1;text-align:left;margin:0}
+  .sek-gratis .sek-hode .svar{margin-inline:0}
+  .sek-gratis .sek-kropp{display:contents}
+  .sek-gratis .flyt{grid-column:2;grid-row:1 / 4;padding:40px 40px}
+  .sek-gratis .sek-kropp > p{grid-column:1;grid-row:2;text-align:left;margin-top:28px}
+  .sek-gratis .sok{grid-column:1;grid-row:3;align-items:flex-start;margin-top:20px}
+  .sek-gratis .flyt-del > p{font-size:1.125rem}
+  .sek-gratis .flyt-del:not(:last-child){padding-bottom:36px}
 }
 
 /* «Rentesjekk i dag.»: det du betaler i dag ved siden av det nye lånet. Telefon: tegningen over overskriften; fra 768 px står den
@@ -1127,7 +1140,6 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 }
 .js-bev .trinn-rad:not(.i-syne)::after,.js-bev .trinn-rad:not(.i-syne) li::after{transform:scaleX(0)}
 .js-bev .trinn-rad:not(.i-syne) li::after,.js-bev .flyt:not(.i-syne) .flyt-del::after{transform:scaleY(0)}
-@media (min-width:900px){.js-bev .flyt:not(.i-syne)::after{transform:scaleX(0)}}
 @keyframes linse-puls{0%{box-shadow:0 0 0 0 rgba(136,183,181,.75)}100%{box-shadow:0 0 0 16px rgba(136,183,181,0)}}
 .js-bev .i-syne .linse{animation:linse-puls .8s ease-out backwards}
 .js-bev .i-syne > :nth-child(2) .linse{animation-delay:.4s}
