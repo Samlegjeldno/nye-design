@@ -82,7 +82,14 @@ p{text-wrap:pretty}
   .meny a::after{display:none}
   .meny a:hover,.meny a[aria-current]{color:var(--blekk);background:var(--lys)}
   .topp .meny a:focus-visible{outline-color:var(--blekk)}
+  /* runde 4: hver rad med linse, ord og pil (som sidene videre på 404), så menyen er en liste med vei videre, ikke ord på et tomt kort */
+  .meny a{display:grid;grid-template-columns:44px minmax(0,1fr) 22px;column-gap:14px;padding:6px 14px 6px 8px;min-height:60px}
+  .meny .meny-linse{display:inline-flex;width:44px;height:44px}
+  .meny .meny-linse .ikon{width:22px;height:22px}
+  .meny .meny-pil{display:block;width:22px;height:22px;color:var(--dyp);stroke-width:2.4}
+  .meny a[aria-current] .meny-linse{background:var(--ring)}
 }
+@media (min-width:861px){.meny .meny-linse,.meny .meny-pil{display:none}}
 
 /* ── søknadsknappen: samme overalt ────────────────────────────────────────────────────────── */
 .knapp{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 26px;border:0;border-radius:16px;
@@ -1455,6 +1462,59 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 .side-kontakt .slutt-kort{background:var(--lys);box-shadow:none}
 @media (min-width:960px){.side-kontakt .slutt-kort{max-width:1040px}}
 @media (min-width:768px){.side-kontakt .hb .hero-inn{padding-bottom:8px}.side-kontakt .kontakt-sek > .sek-inn{padding-top:32px}}
+
+/* ── dokumentene (runde 4) ────────────────────────────────────────────────────────────────────── */
+/* Heroen står venstrestilt i arkenes tekstspalte (780 px, samme venstrekant som teksten i arkene på alle bredder): en midtstilt
+   ingress på fire linjer leste tungt, og overskriften sto på en annen akse enn dokumentet under. */
+.hb.hero-dokument .hero-inn{max-width:calc(780px + 2 * (var(--ark-m) + var(--ark-p)));padding-inline:calc(var(--ark-m) + var(--ark-p));text-align:left}
+.hero-dokument h1,.hero-dokument .ingress{margin-inline:0}
+
+/* ── de eldre kampanjene (runde 4) ────────────────────────────────────────────────────────────── */
+/* Vilkårene står på et hvitt ark på den lyse flaten, som dokumentene (/vilkar-kampanje-q4-26/ o.l.): de var en lang tekst rett på
+   flaten, og på flakslodd-siden fortsatte de uten skille rett under plakaten. Innledningen over (tekst og plakat) står på hvitt når
+   vilkårene har egen seksjon, så to naboer aldri får samme flate. */
+.kampanje-intro .sek-kropp > p,.vilkar-ark > p{text-align:left}
+.vilkar-ark,.vilkar-sek > .sek-inn{background:var(--hvit);border-radius:24px;box-shadow:0 16px 32px -28px rgba(14,37,36,.5);padding:28px 18px}
+.vilkar-ark{margin-top:36px}
+.vilkar-ark > :first-child{margin-top:0}
+.sek.vilkar-sek > .sek-inn{width:calc(100% - 20px);max-width:calc(var(--spalte) + 36px);margin:28px auto 36px}
+.kampanje-intro .sek-kropp > .vilkar-ark{max-width:none}
+.vilkar-ark > * + *{margin-top:16px}
+.vilkar-ark > :is(h2,h3):not(:first-child){margin-top:32px}
+.vilkar-ark > :is(h2,h3) + *{margin-top:10px}
+.vilkar-sek .sek-hode,.vilkar-sek .sek-kropp{max-width:none;margin-inline:0}
+@media (min-width:600px){.vilkar-ark,.vilkar-sek > .sek-inn{border-radius:28px;padding:40px}
+  .sek.vilkar-sek > .sek-inn{width:calc(100% - 48px);max-width:calc(var(--spalte) + 80px);margin:40px auto 48px}}
+@media (min-width:960px){.vilkar-ark,.vilkar-sek > .sek-inn{padding:52px 56px}
+  .sek.vilkar-sek > .sek-inn{max-width:calc(var(--spalte) + 112px);margin:56px auto 72px}
+  /* arket like bredt som de andre arkene (spalta + 2 × 56 px) uten å stikke ut av sin egen boks: spalta vokser, og teksten og plakaten
+     over trekkes inn like mye, så venstrekanten er den samme */
+  .kampanje-intro .sek-kropp:has(> .vilkar-ark){max-width:calc(var(--spalte) + 112px)!important}
+  .kampanje-intro .sek-kropp:has(> .vilkar-ark) > .intro-par{padding-inline:56px}}
+/* flakslodd-siden: overskriften har bare «etter»-delen, og dens 6 px over (avstanden til beløpet) ble luft over kortets innhold
+   (32,6 px over mot 24 under i WebKit) */
+.premie-etter:first-child{margin-top:0}
+
+/* ── forsiden: «Slik tar du en rentesjekk!» (runde 4, koordinator 08.12.2026: «ser ut som en løs etikett») ───────────────── */
+/* Setningen er overskriften til stegene, ikke en fotnote til svaret over: den står i hvitt i overskriftsvekt (H3-trinnet), med mer
+   luft over (der svaret slutter) enn under (der stegene begynner), så den hører til stegene. Teksten er uendret. */
+.sek-steg .sek-kropp > p:first-child:has(+ .trinn){color:#fff;font-size:var(--t-3);font-weight:700;line-height:1.25;margin-top:8px}
+.sek-steg .sek-kropp > p:first-child:has(+ .trinn) + .trinn{margin-top:20px}
+@media (min-width:900px){.sek-steg .sek-kropp > p:first-child:has(+ .trinn){margin-top:20px}
+  .sek-steg .sek-kropp > p:first-child:has(+ .trinn) + .trinn{margin-top:28px}}
+
+/* ── artikkellista og 404 (runde 4): samme grep som /kontaktinfo/. Heroen og innholdet (artiklene, sidene videre) står på én
+   salvieflate, venstrestilt i innholdets spalte, og knappen nederst (artikkellista) på hvitt: før var det tre mintflater oppå
+   hverandre (salvie, lys, salvie) med en midtstilt overskrift over et venstrestilt rutenett. */
+:is(.side-liste,.side-404) .hb .hero-inn{max-width:var(--maks);text-align:left;padding-bottom:8px}
+:is(.side-liste,.side-404) .hb .ingress{margin-inline:0}
+.side-liste .poster-sek,.side-404 .videre-sek{background:var(--salvie)}
+.side-liste .poster-sek > .sek-inn,.side-404 .videre-sek > .sek-inn{padding-top:24px}
+@media (min-width:768px){:is(.side-liste,.side-404) .hb .hero-inn{padding-bottom:8px}
+  .side-liste .poster-sek > .sek-inn,.side-404 .videre-sek > .sek-inn{padding-top:32px}}
+.side-liste .slutt{background:var(--hvit)}
+.side-liste .slutt-kort{background:var(--lys);box-shadow:none}
+@media (min-width:960px){.side-liste .slutt-kort{max-width:var(--maks)}}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o18{--ord:18}.o19{--ord:19}.o22{--ord:22}
