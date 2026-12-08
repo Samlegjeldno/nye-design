@@ -208,32 +208,52 @@
   /* KALK:SLUTT */
   var NB = ' ';
   var kalkKr = function (n) { return (n < 0 ? '−' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NB) + NB + 'kr'; };
+  // runde 14: tallene teller mykt fram til det nye svaret (bare med prefers-reduced-motion: no-preference; teksten står ferdig i HTML-en
+  // fra start). Mens tallene teller, er svaret aria-busy, så en skjermleser leser bare sluttsvaret.
+  var bevegelse = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: no-preference)') : {matches: false};
   d.querySelectorAll('[data-kalk]').forEach(function (k) {
-    var felt = {}, ut = {};
+    var felt = {}, ut = {}, vist = {}, maal = {}, fra = {}, t0 = 0, rid = 0;
     k.querySelectorAll('[data-k]').forEach(function (f) {
       var g = f.querySelector('.kalk-glid');
       var n = f.getAttribute('data-k');
       felt[n] = {inn: f.querySelector('.kalk-inn'), glid: g, min: +g.min, max: +g.max, stil: regel('[data-kalk] [data-k="' + n + '"] .kalk-glid')};
     });
     k.querySelectorAll('[data-ut]').forEach(function (o) { ut[o.getAttribute('data-ut')] = o; });
-    var s1 = k.querySelector('[data-soyle="1"]'), s2 = k.querySelector('[data-soyle="2"]');
+    var res = k.querySelector('.kalk-res'), vis = regel('[data-kalk] .kalk-res');
+    var pluss = k.querySelector('[data-tegn="pluss"]'), minus = k.querySelector('[data-tegn="minus"]');
     var tekst = function (n, v) {
       return n === 'belop' ? String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, NB) : String(Math.round(v * 10) / 10).replace('.', ',');
     };
     var les = function (s) { var x = parseFloat(String(s).replace(/[\s ]/g, '').replace(',', '.')); return isFinite(x) ? x : NaN; };
     var verdi = function (n) { var f = felt[n], x = les(f.inn.value); if (isNaN(x)) x = +f.glid.value; return Math.min(f.max, Math.max(f.min, x)); };
-    var soyle = function (el, m, top) {
-      var h = m > 0 ? Math.max(4, Math.round(130 * m / top)) : 4;
-      el.setAttribute('y', 146 - h); el.setAttribute('height', h);
-    };
     // den fylte delen av glideren (WebKit/Blink; Firefox fyller selv med ::-moz-range-progress)
     var fyll = function (f) { if (f.stil) f.stil.setProperty('--f', ((+f.glid.value - f.min) / (f.max - f.min)).toFixed(4)); };
+    Object.keys(ut).forEach(function (n) { vist[n] = maal[n] = les(ut[n].textContent.replace('kr', '').replace('−', '-')) || 0; });
+    var skriv = function () { Object.keys(ut).forEach(function (n) { ut[n].textContent = kalkKr(Math.round(vist[n])); }); };
+    var tell = function (t) {
+      var x = Math.min(1, (t - t0) / 420), e = 1 - Math.pow(1 - x, 3);
+      Object.keys(ut).forEach(function (n) { vist[n] = fra[n] + (maal[n] - fra[n]) * e; });
+      if (x < 1) { skriv(); rid = requestAnimationFrame(tell); return; }
+      Object.keys(ut).forEach(function (n) { vist[n] = maal[n]; });
+      skriv(); rid = 0; if (res) res.removeAttribute('aria-busy');
+    };
     var regn = function () {
       Object.keys(felt).forEach(function (n) { fyll(felt[n]); });
       var r = kalkRegn(verdi('belop'), verdi('a1'), verdi('a2'), verdi('aar'));
-      ut.m1.textContent = kalkKr(r[0]); ut.m2.textContent = kalkKr(r[1]); ut.mnd.textContent = kalkKr(r[2]); ut.tot.textContent = kalkKr(r[3]);
-      var top = Math.max(r[0], r[1], 1);
-      soyle(s1, r[0], top); soyle(s2, r[1], top);
+      maal = {m1: r[0], m2: r[1], mnd: Math.abs(r[2]), tot: Math.abs(r[3])};
+      if (pluss && minus) { pluss.hidden = r[3] < 0; minus.hidden = r[3] >= 0; }
+      // stavene (samme regnestykke som maler.kalk_vis): lengde som andel av det største månedsbeløpet, og den delen som er felles
+      var top = Math.max(r[0], r[1], 1), lav = Math.max(Math.min(r[0], r[1]), 0);
+      if (vis) {
+        vis.setProperty('--w1', (Math.max(r[0], 0) / top).toFixed(4)); vis.setProperty('--w2', (Math.max(r[1], 0) / top).toFixed(4));
+        vis.setProperty('--c1', r[0] > 0 ? (lav / r[0]).toFixed(4) : '1'); vis.setProperty('--c2', r[1] > 0 ? (lav / r[1]).toFixed(4) : '1');
+        vis.setProperty('--len', String(kalkKr(maal.tot).length));
+      }
+      if (!bevegelse.matches || !window.requestAnimationFrame) { vist = {m1: maal.m1, m2: maal.m2, mnd: maal.mnd, tot: maal.tot}; skriv(); return; }
+      Object.keys(ut).forEach(function (n) { fra[n] = vist[n]; });
+      t0 = window.performance ? performance.now() : Date.now();
+      if (res) res.setAttribute('aria-busy', 'true');
+      if (!rid) rid = requestAnimationFrame(tell);
     };
     Object.keys(felt).forEach(function (n) {
       var f = felt[n];
@@ -247,6 +267,27 @@
       f.inn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); f.inn.blur(); } });
     });
     Object.keys(felt).forEach(function (n) { fyll(felt[n]); });
+  });
+
+  // kartet på /om-oss/ (runde 14): Google Maps settes inn først når leseren trykker «Vis kart» (Google setter informasjonskapsler, så
+  // ingenting lastes fra Google før det). Iframen får kartflatens plass og mål, så ingenting flytter seg; fokus går til kartet.
+  d.querySelectorAll('[data-kart]').forEach(function (k) {
+    var knapp = k.querySelector('[data-kart-vis]'), flate = k.querySelector('.kart-flate');
+    if (!knapp || !flate) return;
+    knapp.addEventListener('click', function () {
+      var f = d.createElement('iframe');
+      f.src = k.getAttribute('data-kart');
+      f.title = k.getAttribute('data-kart-tittel') || '';
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.className = 'kart-ramme';
+      f.setAttribute('allowfullscreen', '');
+      flate.textContent = '';
+      flate.appendChild(f);
+      k.classList.add('kart-vist');
+      knapp.hidden = true;
+      f.focus();
+    });
   });
 
   // nedtellingen til kampanjefristen (samme regnestykke som i dag: tallene står på 00 når fristen er passert)
