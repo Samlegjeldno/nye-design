@@ -270,14 +270,14 @@ p{text-wrap:pretty}
    radius og en myk skygge. Mellomrommet mellom arkene er brettet, så kapitlene skilles av flaten og ikke av en strek, og leseren ser
    hvor et kapittel slutter. Brødteksten står fortsatt på hvitt. Arkene står i tekstspaltas bredde pluss polstringen, med lik luft over
    og under innholdet. */
-.side-artikkel :is(.kapittel,.start-band,.kilde-sek,.forf-sek){background:var(--lys)}
+.side-artikkel :is(.kapittel,.start-band,.kilde-sek,.forf-sek,.faq-sek){background:var(--lys)}
 .side-artikkel,.side-dokument{--ark-p:18px;--ark-m:10px;--ark-y:28px;--ark-r:24px}
-.side-artikkel :is(.kapittel,.start-band,.kilde-sek,.forf-sek) > .sek-inn,
+.side-artikkel :is(.kapittel,.start-band,.kilde-sek,.forf-sek,.faq-sek) > .sek-inn,
 .side-dokument .dokument .juridisk > .sek-inn,.side-dokument .dokument-toc{background:var(--hvit);border-radius:var(--ark-r);
   box-shadow:0 16px 32px -28px rgba(14,37,36,.5);padding:var(--ark-y) var(--ark-p)}
-.side-artikkel :is(.kapittel,.start-band,.kilde-sek,.forf-sek) > .sek-inn{width:calc(100% - 2 * var(--ark-m));
+.side-artikkel :is(.kapittel,.start-band,.kilde-sek,.forf-sek,.faq-sek) > .sek-inn{width:calc(100% - 2 * var(--ark-m));
   max-width:calc(var(--spalte) + 2 * var(--ark-p));margin-inline:auto}
-.side-artikkel :is(.kapittel,.start-band,.kilde-sek,.forf-sek){padding:6px 0}
+.side-artikkel :is(.kapittel,.start-band,.kilde-sek,.forf-sek,.faq-sek){padding:6px 0}
 .side-artikkel .start-band{padding-top:24px}
 .side-artikkel .kilde-sek{padding-bottom:28px}
 .side-artikkel :is(.kapittel,.start-band,.kilde-sek) .sek-kropp > :last-child{margin-bottom:0}
@@ -290,7 +290,7 @@ p{text-wrap:pretty}
 .side-dokument .dokument-toc{margin:0 auto 12px;padding-bottom:calc(var(--ark-y) - 12px)}      /* siste lenke har 12 px trykkflate under teksten */
 .side-dokument :is(.dokument-tekst,.dokument-toc){max-width:calc(780px + 2 * var(--ark-p))}
 @media (min-width:600px){.side-artikkel,.side-dokument{--ark-p:40px;--ark-m:24px;--ark-y:40px;--ark-r:28px}
-  .side-artikkel :is(.kapittel,.start-band,.kilde-sek,.forf-sek){padding:9px 0}
+  .side-artikkel :is(.kapittel,.start-band,.kilde-sek,.forf-sek,.faq-sek){padding:9px 0}
   .side-artikkel .start-band{padding-top:40px}.side-artikkel .kilde-sek{padding-bottom:48px}
   .side-dokument .dokument{padding-top:40px;padding-bottom:48px}.side-dokument .dokument-tekst{gap:18px}.side-dokument .dokument-toc{margin-bottom:18px}}
 @media (min-width:960px){.side-artikkel,.side-dokument{--ark-p:56px;--ark-y:52px}
@@ -701,7 +701,6 @@ body.har-klebrig .toc-dokk-panel{--kleb-h:88px}
 /* forfatterboksen (Bendik 07.12.2026) etter siste kapittel: på den lyse flaten (folk), portrettet i lupen som vinnerne på
    kampanjesidene. Ingen kort rundt: flaten og lupen er grepet. Lupen er hel inne i sin egen boks (glasset øverst til venstre,
    håndtaket ned mot hjørnet), så ingenting stikker utenfor. Tre typetrinn: navnet, stillingen, teksten (lenka står i tekstens trinn). */
-.faq-sek + .forf-sek{background:var(--salvie)}      /* etter spørsmålene (lys) står boksen på salvie, så to like flater aldri møtes */
 .forf{max-width:var(--spalte);margin:0 auto;display:grid;grid-template-columns:var(--fl) minmax(0,1fr);column-gap:22px;align-items:center;--fl:96px}
 .forf-lupe{position:relative;display:block;width:var(--fl);height:var(--fl)}
 .forf-lupe img,.forf-lupe .glass-tegn{position:absolute;left:0;top:0;width:79%;height:79%;border-radius:50%;border:5px solid var(--ring);background:var(--hvit);
@@ -1535,6 +1534,25 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
   .tjener-merke .ikon{width:28px;height:28px}
   .tjener-kort{grid-column:3;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 }
+
+/* ── «Søk nå» i toppen (Bendik 08.12.2026) ─────────────────────────────────────────────────────── */
+/* Samme søknadsknapp som de andre, i mindre størrelse. PC: til høyre for menylenkene. Telefon: mellom logoen og menyknappen, uten pil,
+   og logoen litt mindre på de smaleste skjermene så alt får plass på 320. Når den faste knappen nederst vises (telefon), skjules
+   denne, så det aldri står to søknadsknapper fast på skjermen samtidig: den nederst er større og står der tommelen er. */
+.logo{margin-right:auto}
+.knapp-meny{min-height:44px;padding:0 14px;gap:8px;border-radius:12px;font-size:.9375rem;flex:none;white-space:nowrap;
+  box-shadow:0 10px 18px -12px rgba(180,72,0,.7)}
+.knapp-meny .ikon{display:none}
+@media (max-width:860px){.meny-knapp{order:2}.knapp-meny{order:1}.topp-inn{gap:10px}
+  body.har-klebrig .knapp-meny{visibility:hidden}}
+@media (max-width:374px){.logo img{height:34px}.topp-inn{gap:8px}.knapp-meny{padding:0 12px}}
+@media (min-width:861px){.knapp-meny{margin-left:8px;padding:0 18px;font-size:1rem}.knapp-meny .ikon{display:block;width:18px;height:18px}}
+
+/* spørsmålene på artiklene (fra innholdsgrenen 08.12.2026) er et ark på brettet som kapitlene, med overskriften venstrestilt som i
+   kapitlene; spørsmålene står på den lyse flaten inni arket (hvitt i hvitt ble én flate). Forfatterboksen etter står igjen på brettet. */
+.side-artikkel .faq-sek .sek-hode{text-align:left}
+.side-artikkel .faq-sek .sek-hode .sek-intro{margin-inline:0}
+.side-artikkel .faq-sek .faq details{background:var(--lys)}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o18{--ord:18}.o19{--ord:19}.o22{--ord:22}
