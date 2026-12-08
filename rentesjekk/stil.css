@@ -956,8 +956,6 @@ body.har-klebrig .toc-dokk-panel{--kleb-h:88px}
 .sjekk-tekst{min-width:0}
 .f2 .sjekkpunkter li{background:var(--hvit)}
 .sjekkpunkter strong{display:block}
-.tjener{margin-top:28px;max-width:820px}
-.tjener h3{margin-bottom:8px}
 
 /* bunnen av siden: knappen igjen */
 .slutt{background:var(--salvie)}
@@ -1515,6 +1513,28 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 .side-liste .slutt{background:var(--hvit)}
 .side-liste .slutt-kort{background:var(--lys);box-shadow:none}
 @media (min-width:960px){.side-liste .slutt-kort{max-width:var(--maks)}}
+
+/* ── /kredittkort/: «Slik tjener vi penger» (runde 4, Bendik 08.12.2026: «malplassert og presentert for dårlig») ─────────────── */
+/* Åpenheten om provisjonen står rett etter kortsammenlikningen, der banken velges, ikke etter spørsmålene. Et eget objekt på
+   salvieflaten (seksjonen er lys, kortene hvite): skjoldet som merke, overskriften og avsnittet uendret, og de fire kortene som en
+   rad, så det er tydelig hvilke banker avsnittet gjelder. */
+.tjener{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;row-gap:16px;align-items:start;max-width:var(--spalte);
+  margin:28px auto 0;padding:22px 20px 24px;border-radius:var(--radius);background:var(--salvie);
+  border:1.5px solid var(--salvie-3)}      /* salvie på lys flate er 23 nivåer: kanten i ringens lyse tone gjør arket til et eget objekt */
+.tjener-merke{width:48px;height:48px}
+.tjener-merke .ikon{width:24px;height:24px}
+.tjener-tekst h3{margin:0 0 8px;line-height:1.25}
+.tjener-tekst p{margin:0}
+/* telefon: skjoldet og overskriften på én rad, avsnittet i hele bredden under (i en smal spalte ved siden av skjoldet ble det tolv linjer) */
+@media (max-width:767px){.tjener{row-gap:14px}.tjener-tekst{display:contents}.tjener-tekst h3{align-self:center;margin:0}.tjener-tekst p{grid-column:1 / -1}}
+.tjener-kort{grid-column:1 / -1;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tjener-kort img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 8px 16px -10px rgba(14,37,36,.55)}
+@media (min-width:768px){
+  .tjener{grid-template-columns:56px minmax(0,1fr) 172px;column-gap:24px;padding:32px;align-items:center}
+  .tjener-merke{width:56px;height:56px;align-self:start}
+  .tjener-merke .ikon{width:28px;height:28px}
+  .tjener-kort{grid-column:3;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o18{--ord:18}.o19{--ord:19}.o22{--ord:22}
