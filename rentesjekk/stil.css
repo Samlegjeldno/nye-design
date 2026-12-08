@@ -128,7 +128,12 @@ p{text-wrap:pretty}
   background-repeat:no-repeat}
 /* runde 8: lupen står bare der den får plass ved siden av kortet (fra 1200 px). Under det ble den til løsrevne buestykker
    (to fliser på telefon, en bue bak kortkanten på nettbrett), så flaten er ren der. */
-@media (min-width:1200px){.hero{background-image:var(--lupe-bg);background-size:560px;background-position:calc(50% + 347px) -113px}
+/* runde 4 (designpuss): glasset står helt inne på flaten. Før var toppen av ringen klippet av heroens overkant, så den leste som en
+   åpen bue. Størrelsen er valgt etter den laveste heroen av hver type (artikkel 457 px, salg 583 px), med 36 px luft over ringen og
+   minst 20 px når glasset følger pekeren (±16 px loddrett, se app.js);
+   ringens venstre kant står der den sto (50 % + 102 px), så glasset fortsatt ligger bak kortets øvre høyre hjørne. */
+@media (min-width:1200px){.hero{background-image:var(--lupe-bg);background-size:420px;background-position:calc(50% + 286px) 10px}
+  .hero.hero-salg{background-size:520px;background-position:calc(50% + 330px) 4px}
   /* de korte sidene: teksten står rett på flaten, så glasset står lenger ut til høyre og litt mindre */
   .hero.hb{background-size:480px;background-position:calc(50% + 470px) -150px}}
 /* kampanjene med bildet i lupen under kortet: der er lupen innholdet, så ikke ett glass til i bakgrunnen */
@@ -1172,7 +1177,8 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 
 /* lupen i heroen følger pekeren litt på PC, som om den leter (app.js setter --lx og --ly; uten skript står den der den står) */
 @media (min-width:1200px){
-  .hero.hk{background-position:calc(50% + 347px + var(--lx, 0px)) calc(-113px + var(--ly, 0px))}
+  .hero.hk{background-position:calc(50% + 286px + var(--lx, 0px)) calc(10px + var(--ly, 0px))}
+  .hero.hk.hero-salg{background-position:calc(50% + 330px + var(--lx, 0px)) calc(4px + var(--ly, 0px))}
 }
 /* overgangen bare mens pekeren er i heroen (klassen settes av app.js): ellers gled lupen inn fra hjørnet når vinduet ble bredere */
 @media (min-width:1200px) and (prefers-reduced-motion:no-preference){.hero.hk.leter{transition:background-position 1.1s cubic-bezier(.2,.7,.2,1)}}
@@ -1321,8 +1327,8 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 /* Heroen på forsiden, runde 15 (Bendik 08.12.2026: «bruk også det bildet som bakgrunn i hero med fade på en profesjonell måte»).
    Telefon og nettbrett (under 1024 px): fotoet øverst i heroen i hele bredden, og nederste del fades ut i salvien med en maske (ingen
    slør over ansiktet). Kortet er trukket opp over fadingen, så heroen er én flate; ansiktet står over kortet. Høyden følger bredden,
-   så knappen holder seg i første skjerm. PC (fra 1024 px): fotoet fyller hele heroen og fades inn fra venstre og ut nederst; kortet
-   står til venstre i innholdsbredden, så ansiktet står til høyre for kortet og ser mot det. Teksten står i det hvite kortet. */
+   så knappen holder seg i første skjerm. PC (fra 1024 px): se under (runde 4: kortet midtstilt, fotoet i høyre
+   kant). Teksten står i det hvite kortet. */
 .hk-foto-bilde{display:block;width:100%;height:clamp(150px,42vw,500px);overflow:hidden;
   -webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 100%);mask-image:linear-gradient(180deg,#000 52%,transparent 100%)}
 .hk-foto-bilde img{display:block;width:100%;height:100%;object-fit:cover;object-position:54% 8%}
@@ -1335,16 +1341,21 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 /* telefon: kortet litt tettere, så knappen står i første skjerm også med fotoet over (360×640 og 390×664 synlig) */
 @media (max-width:599px){.hk-foto .hero-kort{padding-top:22px}.hk-foto .hero-kort > .hk-under + .haker{margin-top:14px}
   .hk-foto .hero-kort > .haker + .sok,.hk-foto .hero-kort > .sok-hero{margin-top:18px}}
+/* runde 4 (Bendik 08.12.2026): kortet står midt på siden, som på de andre sidene. Fotoet står da ikke lenger over hele heroen, men i
+   sitt eget format (8:5, hele utsnittet, ingenting beskåret) i høyre kant, med høyden min(heroen, 50vw). Da står ansiktet alltid fra
+   79,7 % av bredden og utover (836/1120 av en bredde på 80 % av 50vw fra høyre), og kortet holdes smalt nok til at det er minst 24 px
+   luft mellom kortkanten og ansiktet: 0,297 × bredden − 24 px er plassen til halve kortet (560 px på 1024, 600 px fra 1100).
+   Venstre del av fotoet (vinduet) fades inn bak kortet; ansiktet står i den dekkende delen. */
 @media (min-width:1024px){
   .hk-foto{min-height:clamp(560px,52vw,760px);justify-content:center}
-  .hk-foto-bilde{position:absolute;inset:0;height:auto;
-    -webkit-mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.55) 34%,#000 52%),linear-gradient(180deg,#000 78%,transparent 100%);
+  .hk-foto-bilde{position:absolute;top:0;right:0;left:auto;bottom:auto;height:min(100%,50vw);width:auto;aspect-ratio:1120 / 700;
+    -webkit-mask-image:linear-gradient(90deg,transparent 10%,rgba(0,0,0,.55) 30%,#000 48%),linear-gradient(180deg,#000 78%,transparent 100%);
     -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.55) 34%,#000 52%),linear-gradient(180deg,#000 78%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 10%,rgba(0,0,0,.55) 30%,#000 48%),linear-gradient(180deg,#000 78%,transparent 100%);
     mask-composite:intersect}
-  .hk-foto-bilde img{object-position:100% 12%}
+  .hk-foto-bilde img{object-position:100% 0%}
   .hk-foto > .hero-inn{margin-top:0;padding-top:56px;padding-bottom:56px!important}
-  .hk-foto .hero-kort{margin-left:0;max-width:600px}
+  .hk-foto .hero-kort{margin-inline:auto;max-width:min(600px,calc(59.4vw - 48px))}
 }
 /* runde 16 (forsiden): «Om tjenesten» står på den lyse flaten, så seksjonene veksler (lys, natt, lys, hvit, lys) i stedet for to hvite
    seksjoner etter hverandre som leses som én lang flate */
@@ -1367,6 +1378,35 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 /* «Rentesjekk i dag.» (runde 15): bildet er tatt ut (kvinnen står i heroen). Avsnittene står i en lesebredde på rundt 62 tegn i kortet,
    kalkulatoren og knappen i hele kortets bredde under. */
 .sek-avslutt.med-kalk .sek-kropp > p{max-width:62ch}
+
+/* ── /nyttar-kampanje/ (runde 4) ─────────────────────────────────────────────────────────────── */
+/* Knappen i heroen bryter på to linjer under 366 px. Midtstilt sto teksten i en boks på hele bredden, med 73 px luft til venstre og
+   18 til høyre for pila. Når den bryter, står teksten til venstre og pila til høyre, så luften er lik på begge sider. */
+@media (max-width:365px){.hero-kampanje .sok-hero .knapp{justify-content:space-between;text-align:left}}   /* målt: bryter under 366 px */
+/* «Slik deltar du»: de tre stegene var en løs liste på hvitt papir. Nå er de ett objekt på salvieflaten (samme farge som heroen
+   over), med skinna i ringens farge. PC: overskriften og vilkårene til venstre, stegene til høyre, så seksjonen ikke står som en smal stripe
+   i en tom flate. Stegene står fortsatt under hverandre, så linjene aldri står ulikt side om side. */
+.trinn-vannrett{background:var(--salvie);border-radius:var(--radius);padding:24px 20px}
+.trinn-vannrett li{padding-bottom:22px}
+.trinn-vannrett li:not(:last-child)::before{background:var(--ring)}
+.trinn-vannrett + p{margin-top:18px}
+@media (min-width:600px){.trinn-vannrett{padding:32px 32px}}
+@media (min-width:960px){
+  .kampanje-sek:has(.trinn-vannrett) > .sek-inn{display:grid;grid-template-columns:minmax(0,288px) minmax(0,1fr);column-gap:40px;align-items:start}   /* i samme spalte som seksjonene under */
+  .kampanje-sek:has(.trinn-vannrett) > .sek-inn{grid-template-rows:auto minmax(0,1fr)}
+  .kampanje-sek:has(.trinn-vannrett) .sek-hode{grid-column:1;grid-row:1;margin:0;padding-top:30px}
+  .kampanje-sek:has(.trinn-vannrett) .sek-kropp{display:contents}
+  .trinn-vannrett{grid-column:2;grid-row:1 / 3}
+  .trinn-vannrett + p{grid-column:1;grid-row:2;align-self:end;margin:0;padding-bottom:36px}   /* vilkårene under overskriften, på linje med siste steg */
+  .trinn-vannrett{padding:36px 36px}
+  .trinn-vannrett li{gap:20px;padding-bottom:30px}
+  .trinn-vannrett .linse{width:52px;height:52px;font-size:1.25rem}
+  .trinn-vannrett li:not(:last-child)::before{left:24.5px;top:60px}
+  .trinn-vannrett .trinn-tekst{font-size:1.1875rem;min-height:52px}}
+
+/* ── /lan/ og /kredittkort/ (runde 4) ─────────────────────────────────────────────────────────── */
+/* de fire kortene på /kredittkort/ sto med 16 px imellom og leste som én lang plate på PC; 24 px skiller dem som fire objekter */
+@media (min-width:600px){.kortliste{gap:24px}}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o18{--ord:18}.o19{--ord:19}.o22{--ord:22}
