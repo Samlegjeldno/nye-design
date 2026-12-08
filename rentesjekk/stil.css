@@ -135,7 +135,9 @@ p{text-wrap:pretty}
 @media (min-width:1200px){.hero{background-image:var(--lupe-bg);background-size:420px;background-position:calc(50% + 286px) 10px}
   .hero.hero-salg{background-size:520px;background-position:calc(50% + 330px) 4px}
   /* de korte sidene: teksten står rett på flaten, så glasset står lenger ut til høyre og litt mindre */
-  .hero.hb{background-size:480px;background-position:calc(50% + 470px) -150px}}
+  /* runde 4: ikke glasset bak de korte sidene. Heroen er 226–285 px høy, så det helt glasset ble en avkuttet bue øverst til høyre
+     («ser tilfeldig ut», Bendik om /kontaktinfo/). Flaten er ren; overskriften bærer heroen. */
+  .hero.hb{background-image:none}}
 /* kampanjene med bildet i lupen under kortet: der er lupen innholdet, så ikke ett glass til i bakgrunnen */
 .hero.hk-med-bilde{background-image:none}
 /* ingen overflow:clip: lupene står innenfor flaten per konstruksjon, og et element som stikker ut skal synes i målingen */
@@ -732,31 +734,51 @@ body.har-klebrig .toc-dokk-panel{--kleb-h:88px}
 .post:hover{box-shadow:0 26px 40px -24px rgba(14,37,36,.55)}
 .post:hover .post-pil{background:var(--ring)}
 
-/* kontakt */
-.kontaktkort{list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:700px){.kontaktkort{grid-template-columns:repeat(2,minmax(0,1fr))}}      /* om oss: fire felt, to og to (runde 14) */
-@media (min-width:1100px){.kontaktkort:not(.kontaktkort-smal){grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* runde 7: ett hvitt panel med fire felt (som løftepanelet), ikke fire bokser */
-.kontaktkort{background:var(--hvit);border:1px solid rgba(14,37,36,.06);border-radius:24px;padding:6px 20px;box-shadow:0 26px 48px -32px rgba(14,37,36,.6);gap:0 24px!important}
-@media (min-width:700px){.kontaktkort{padding:26px 28px;row-gap:24px!important}}
-.kontaktkort li{padding:14px 0;display:flex;flex-direction:column;justify-content:flex-start;gap:6px}
-.f1 .kontaktkort{background:var(--lys);border:0;box-shadow:none}
-.kontaktkort .linse{margin-bottom:6px}
-/* telefon: linsen til venstre og etikett + verdi til høyre, så fire kort ikke blir fire skjermhøyder */
-@media (max-width:699px){
-  .kontaktkort li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;row-gap:2px;align-content:center;padding:14px 0}
-  .kontaktkort .linse{grid-row:1 / span 2;margin:0;align-self:center}
+/* kontakt (runde 4, Bendik 08.12.2026: «på en MYE bedre måte»; maler.kontaktvalg). Telefonen er hovedhandlingen: hele raden er en
+   tel:-lenke på den mørke flaten, nummeret står stort og åpningstiden under. E-post og adresse er hele klikkbare rader med linse og pil.
+   /kontaktinfo/: kartkortet ved siden av fra 960 px. Ingen etikett og verdi i to like grå trinn: etiketten er liten, verdien har vekt. */
+.kv{display:grid;gap:12px}
+.kv-ring{background:var(--natt);color:#fff;border-radius:var(--radius);padding:6px 6px 22px;box-shadow:var(--skygge)}
+.kv-rad{display:grid;grid-template-columns:48px minmax(0,1fr) 24px;column-gap:16px;align-items:center;min-height:76px;padding:12px 18px;
+  border-radius:18px;background:var(--hvit);color:var(--blekk);text-decoration:none;transition:background-color .15s}
+.kv-rad .linse{width:48px;height:48px}
+.kv-rad .linse .ikon{width:22px;height:22px}
+.kv-tekst{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kontakt-etikett{font-size:var(--t-liten);font-weight:600;color:var(--dyp-tekst)}
+.kontakt-verdi{font-weight:700;font-size:1.0625rem;line-height:1.3}
+.kv-pil{display:flex;color:var(--dyp)}
+.kv-pil .ikon{width:22px;height:22px;stroke-width:2.4}
+.kv-rad:hover{background:var(--salvie)}
+.kv-rad:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.kv-pil .ikon{transition:transform .2s}.kv-rad:hover .kv-pil .ikon{transform:translateX(3px)}}
+/* telefonen på natteflaten: lys linse, nummeret i H3-størrelse og hvitt, aldri delt */
+.kv-ring .kv-rad{background:transparent;color:#fff;min-height:88px}
+.kv-ring .kv-rad:hover{background:rgba(255,255,255,.08)}
+.kv-ring .kv-rad:focus-visible{outline-color:#fff}
+.kv-ring .linse{background:var(--salvie-3);color:var(--natt)}
+.kv-ring .kontakt-etikett{color:#CFE3E0}
+.kv-ring .kontakt-verdi{font-size:clamp(1.25rem,.6rem + 3.2vw,2rem);font-weight:750;white-space:nowrap;letter-spacing:-.01em}
+.kv-ring .kv-pil{color:var(--salvie-3)}
+.kv-tid{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;row-gap:2px;align-items:center;margin:0 18px;padding-top:4px}
+.kv-tid-ikon{grid-row:1 / span 2;display:flex;justify-content:center;color:var(--salvie-3)}
+.kv-tid-ikon .ikon{width:24px;height:24px}
+.kv-tid .kontakt-etikett{color:#CFE3E0}
+.kv-ring .kv-tid .kontakt-verdi{color:#fff;font-size:1.0625rem;font-weight:600;white-space:normal;letter-spacing:0}
+.kv-liste{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+/* på hvitt papir (om oss) får radene den lyse flaten */
+.f1 .kv-liste .kv-rad{background:var(--lys)}
+.f1 .kv-liste .kv-rad:hover{background:var(--salvie)}
+@media (max-width:359px){.kv-rad{grid-template-columns:44px minmax(0,1fr) 20px;column-gap:12px;padding-inline:14px}.kv-rad .linse{width:44px;height:44px}
+  .kv-tid{grid-template-columns:44px minmax(0,1fr);column-gap:12px;margin-inline:14px}}
+.kv .kart{box-shadow:var(--skygge)}
+@media (min-width:960px){
+  .kv-med-kart{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:stretch}
+  .kv-med-kart .kv-ring{grid-column:1;grid-row:1}
+  .kv-med-kart .kv-liste{grid-column:1;grid-row:2}
+  .kv-med-kart .kart{grid-column:2;grid-row:1 / 3}
+  .kv-med-kart .kart-flate{aspect-ratio:auto;flex:1 1 0;min-height:200px}
+  /* «Vis kart»: Google-kartet tar plassen til det tegnede, i samme kort (et kart under raden lot høyre spalte stå tom) */
 }
-/* runde 8: kontaktsiden i tekstspaltas bredde (800 px) og akse, 2 × 2 med linsen til venstre som på telefon (fire felt på 1 116 px
-   var en egen innholdsbredde) */
-.kontakt-sek .kontaktkort{max-width:var(--spalte);margin-inline:auto}
-@media (min-width:700px){.kontakt-sek .kontaktkort li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;row-gap:2px;align-content:center}
-  .kontakt-sek .kontaktkort .linse{grid-row:1 / span 2;margin:0;align-self:center}}
-@media (min-width:1100px){.kontakt-sek .kontaktkort:not(.kontaktkort-smal){grid-template-columns:repeat(2,minmax(0,1fr))}}
-.kontakt-etikett{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2)}
-.kontakt-verdi{font-weight:700;font-size:1.0625rem}
-.kontakt-sek .sek-hode{margin-bottom:24px}
-.kontakt-verdi a{display:inline}
 .kontaktboks{margin-top:36px}
 .kontaktboks h3{margin:0 0 14px}
 
@@ -1419,6 +1441,20 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 /* ── /lan/ og /kredittkort/ (runde 4) ─────────────────────────────────────────────────────────── */
 /* de fire kortene på /kredittkort/ sto med 16 px imellom og leste som én lang plate på PC; 24 px skiller dem som fire objekter */
 @media (min-width:600px){.kortliste{gap:24px}}
+
+/* ── /kontaktinfo/ (runde 4, Bendik 08.12.2026: «MYE bedre, litt mer profesjonelt og ryddig») ─────────────────────────────── */
+/* Én kontaktside: heroen og kontaktvalgene står på samme salvieflate i én spalte (1 040 px), venstrestilt, så overskriften, valgene og
+   kartet leses som én ting. Knappen nederst står på hvitt papir (to flater i stedet for tre like mintflater oppå hverandre). */
+.side-kontakt .hb .hero-inn,.side-kontakt .kontakt-sek > .sek-inn{max-width:calc(1040px + 2 * var(--gutter))}
+.side-kontakt .hb .hero-inn{text-align:left;padding-bottom:8px}
+.side-kontakt .hb .ingress{margin-inline:0}
+.side-kontakt .kontakt-sek{background:var(--salvie)}
+.side-kontakt .kontakt-sek > .sek-inn{padding-top:24px}
+.side-kontakt .kontakt-sek .sek-hode{max-width:none;margin:0 0 20px;text-align:left}
+.side-kontakt .slutt{background:var(--hvit)}
+.side-kontakt .slutt-kort{background:var(--lys);box-shadow:none}
+@media (min-width:960px){.side-kontakt .slutt-kort{max-width:1040px}}
+@media (min-width:768px){.side-kontakt .hb .hero-inn{padding-bottom:8px}.side-kontakt .kontakt-sek > .sek-inn{padding-top:32px}}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o18{--ord:18}.o19{--ord:19}.o22{--ord:22}
