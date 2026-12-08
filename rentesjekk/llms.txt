@@ -1,6 +1,6 @@
 # Rentesjekk
 
-> Rentesjekk er en gratis tjeneste fra Zen Finans AS som sjekker om du kan få lavere rente på lånene dine hos 15 banker.
+> Rentesjekk er en gratis tjeneste fra Zen Finans AS som undersøker om samarbeidsbankene våre kan tilby deg lavere rente på lånene dine.
 
 Rentesjekk drives av Zen Finans AS (org.nr. 921 670 605), Innspurten 1B, 0663 Oslo. Telefon +47 40 00 19 56, e-post post@rentesjekk.no.
 
@@ -18,7 +18,7 @@ Rentesjekk drives av Zen Finans AS (org.nr. 921 670 605), Innspurten 1B, 0663 Os
 ## Kampanjen som går nå
 
 - [Vinn inntil 1.000.000 kr til nedbetaling av gjeld](https://rentesjekk.no/nyttar-kampanje/): 31. desember er siste frist for å delta i nyttårstrekningen om å få slettet inntil 1 million kr av din rentebærende forbruks- og kredittkortgjeld.
-- [Vilkår for Kampanje 2026-2027](https://rentesjekk.no/vilkar-kampanje-q4-26/): Zen Finans AS, gjennom tjenesten Rentesjekk.no, arrangerer en kampanje/konkurranse hvor deltakere har muligheten til å få sin rentebærende kredittkort- og forbruksgjeld innfridd.
+- [Vilkår for Kampanje 2026-2027](https://rentesjekk.no/vilkar-kampanje-q4-26/): Zen Finans AS, gjennom tjenesten Rentesjekk.no, arrangerer en kampanje der deltakerne kan få sin rentebærende kredittkort- og forbruksgjeld innfridd.
 
 ## Om oss
 

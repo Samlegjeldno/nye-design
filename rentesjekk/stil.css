@@ -366,33 +366,29 @@ p{text-wrap:pretty}
 .figur img{border-radius:var(--radius)}
 .figur{max-width:520px}
 
-/* løftene, runde 14 (Bendik 08.12.2026: «disse burde også presenteres mye bedre! det blir kanskje litt mye tekst»): fire objekter på
-   salvieflaten, hvite som kortet over dem. Hvert har et fylt natt-merke med et tegnet ikon (et stort tall over teksten gjentok tallet i
-   teksten). Teksten er kortet ned og står på to linjer i alle fire (maler.lofte_to_linjer), så kortene er like høye og radene like. To og to i kortets bredde (under 360 px under hverandre), fire på rad fra 1024 px. Typetrinn: tallet (44/800 natt) og teksten
-   (15–16/600 blekk). */
+/* løftene, runde 15 (Bendik 08.12.2026: «vi trenger ikke bokser til disse … så det blir smashing»): fire ting i én rad rett på
+   salvieflaten, uten kort, streker eller piller. Merket er ankeret: et fylt natt-merke med et tegnet ikon og en hel, lys ring rundt
+   (hvitt på salvien, så merket løftes fra flaten), og teksten midtstilt under, på to linjer i alle fire (maler.lofte_to_linjer). To og to
+   på telefon, fire på rad fra 760 px; under 360 px under hverandre med merket til venstre. Ett typetrinn: teksten (16–18/650 blekk). */
 .lofte-sek{background:transparent;color:var(--blekk)}
-.lofte-sek .sek-inn{padding-top:8px;padding-bottom:40px}
-.lofter{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;margin-inline:auto}
-.lofter li{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:var(--hvit);border-radius:20px;padding:16px 14px;
-  box-shadow:0 12px 24px -20px rgba(14,37,36,.5)}
-.lofte-merke{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--natt);color:#fff}
-.lofte-merke .ikon{width:22px;height:22px;stroke-width:2.2}
-.lofte-tittel{font-size:.9375rem;--fs:.9375rem;font-weight:600;line-height:1.3;letter-spacing:0;color:var(--blekk);margin:0}
+.lofte-sek .sek-inn{padding-top:22px;padding-bottom:40px}
+.lofter{list-style:none;padding:0;display:grid;gap:30px 12px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;margin-inline:auto}
+.lofter li{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.lofte-merke{flex:none;display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin-top:7px;border-radius:50%;background:var(--natt);color:#fff;
+  box-shadow:0 0 0 6px rgba(255,255,255,.62),0 16px 26px -14px rgba(14,37,36,.6)}
+.lofte-merke .ikon{width:26px;height:26px;stroke-width:2.1}
+.lofte-tittel{font-size:1rem;--fs:1rem;font-weight:650;line-height:1.3;letter-spacing:0;color:var(--blekk);margin:0}
 .lofte-tittel > span{display:block}
-/* foretaksopplysningene står i kortets innerkant (kortets polstring); løftene er selv kort og står i kortets ytterkant */
+/* foretaksopplysningene står i kortets innerkant (kortets polstring) */
 .hk-foretak{padding-inline:20px}
-/* under 360 px får ikke to løfter plass ved siden av hverandre på to linjer: da står de under hverandre, merket til venstre og teksten
-   på én linje til høyre */
-@media (max-width:359px){.hk-foretak{padding-inline:6px}.lofter{grid-template-columns:minmax(0,1fr);gap:8px}
-  .lofter li{flex-direction:row;align-items:center;gap:12px;padding:12px}.lofte-tittel > span{display:inline}}
+@media (max-width:359px){.hk-foretak{padding-inline:6px}.lofter{grid-template-columns:minmax(0,1fr);gap:18px;padding-inline:8px}
+  .lofter li{flex-direction:row;text-align:left;gap:16px;padding:7px}.lofte-merke{width:48px;height:48px;margin-top:0}.lofte-merke .ikon{width:22px;height:22px}
+  .lofte-tittel > span{display:inline}}
 @media (min-width:600px){.hk-foretak{padding-inline:40px}}
-@media (min-width:1024px){.lofter-4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
-@media (min-width:960px){.hk-foretak{padding-inline:44px}.lofter{gap:14px}.lofte-tittel{font-size:1.0625rem;--fs:1.0625rem}}
-/* bred PC (fra 1180 px): fire lave kort, merket og teksten (to linjer) side om side midt i kortet, så kortet ikke står med tom høyre del */
-@media (min-width:1024px) and (max-width:1179px){.lofter li{align-items:center;text-align:center}}
-@media (min-width:1180px){.lofter li{flex-direction:row;align-items:center;justify-content:center;gap:14px;padding:20px}
-  .lofte-merke{width:48px;height:48px}.lofte-merke .ikon{width:24px;height:24px}}
-@media (min-width:960px){.lofte-sek .sek-inn{padding-top:12px;padding-bottom:64px}}
+@media (min-width:760px){.lofter-4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px;column-gap:16px}}
+@media (min-width:960px){.hk-foretak{padding-inline:44px}.lofte-merke{width:64px;height:64px;margin-top:8px;box-shadow:0 0 0 7px rgba(255,255,255,.62),0 18px 30px -16px rgba(14,37,36,.6)}
+  .lofte-merke .ikon{width:28px;height:28px}.lofter li{gap:18px}.lofte-tittel{font-size:1.125rem;--fs:1.125rem}}
+@media (min-width:960px){.lofte-sek .sek-inn{padding-top:30px;padding-bottom:64px}}
 
 /* sitatene */
 .sitat-sek{background:var(--lys)}
@@ -403,9 +399,14 @@ p{text-wrap:pretty}
    kort strek i ringfargen. Under 1024 px står de under hverandre (tre spalter på 250 px ga sitater på tre ord per linje). */
 .sitater{list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);max-width:640px;margin-inline:auto}
 @media (min-width:600px){.sitater{gap:20px}}
-/* runde 14 (Bendik 08.12.2026: tekster side om side skal ha like mange linjer): sitatene er kundenes egne ord og kan ikke kortes, så de
-   står under hverandre på alle bredder, i lesespaltas bredde. Naz Ali står fortsatt i midten på natt, et trinn større. */
+/* runde 15 (Bendik 08.12.2026): sitatene står side om side igjen, tre i bredden fra 1180 px. Unntak fra linjeregelen: sitatteksten er
+   kundens ordrette ord og får ha ulik lengde. Alt annet er symmetrisk: kortene er like høye, titlene står på samme linje (én linje i alle
+   tre: tittelen er 16 px der), og navnet og «Trustpilot» står nederst i alle tre (boblen vokser og dytter signaturen ned). Naz Ali står i
+   midten på natt, med sitatet et trinn større. Under 1180 px står de under hverandre (tittelen «Fantastisk oppfølging og proffesjonell»
+   får ikke plass på én linje i en tredjedel av en smalere rad). */
 @media (min-width:1024px){.sitater{max-width:720px;gap:24px}}
+@media (min-width:1180px){.sitater{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;align-items:stretch}
+  .sitater .sitat{padding:30px 28px}.sitater :is(.sitat-tittel,.sitat-hvem){font-size:1rem}}      /* tittel og navn i samme trinn */
 .sitater > li{display:flex}
 .sitat{display:flex;flex-direction:column;gap:22px;width:100%;background:var(--hvit);border-radius:var(--radius);padding:26px 22px;
   box-shadow:0 18px 32px -26px rgba(14,37,36,.5)}
@@ -429,6 +430,38 @@ p{text-wrap:pretty}
 @media (min-width:1024px){.sitater > li:nth-child(2) blockquote{font-size:var(--t-3)}}
 .sitater > li:nth-child(2) .sitat-kilde{color:var(--salvie)}
 .sitater > li:nth-child(2) figcaption::before{background:var(--salvie-3)}
+
+/* Trustpilot-stripa, runde 15 (Bendik 08.12.2026): ekte omtaler fra Trustpilot i en stripe som glir sidelengs av seg selv (app.js),
+   kant til kant. Hodet: logoen, stjernene og scoren med antallet (lenke til profilen). Kortene er like høye; navnet og datoen står
+   nederst i alle. Lange omtaler kortes visuelt (line-clamp), teksten i HTML-en er hel, og «Les hele på Trustpilot» lenker til omtalen.
+   Med prefers-reduced-motion: reduce (og uten skript) står stripa stille og kan rulles med sveip eller piltaster. Typetrinn i kortet:
+   teksten (16/400 blekk), navnet (15/650 blekk), datoen og lenka (15/400 dyp tekst). */
+.tp-sek{background:var(--lys);padding:44px 0 40px;overflow-x:clip}
+.tp-hode{max-width:var(--maks);margin:0 auto 22px;padding:0 var(--gutter);display:flex;justify-content:center}
+.tp-profil{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;min-height:44px;color:var(--blekk);text-decoration:none}
+.tp-profil:hover .tp-hode-tekst{text-decoration:underline;text-decoration-color:var(--dyp)}
+.tp-merker{display:inline-flex;align-items:center;gap:12px}
+.tp-profil .tp-logo{width:98px;height:auto}
+.tp-hode-stjerner{width:112px;height:auto}
+.tp-hode-tekst{font-size:var(--t-liten);font-weight:600;color:var(--blekk)}
+.tp-vindu{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px var(--gutter) 22px;scroll-padding-inline:var(--gutter)}
+.tp-vindu::-webkit-scrollbar{display:none}
+.tp-vindu:focus-visible{outline:3px solid var(--fokus);outline-offset:-3px;border-radius:12px}
+.tp-spor{list-style:none;margin:0;padding:0;display:flex;gap:16px;flex:none}
+.tpk{flex:none;width:clamp(264px,80vw,320px);display:flex;flex-direction:column;gap:12px;background:var(--hvit);border-radius:20px;padding:20px 20px 8px;
+  box-shadow:0 14px 26px -22px rgba(14,37,36,.55)}      /* lenka nederst har 44 px trykkflate: 8 px polstring gir lik luft over og under */
+.tpk-stjerner{width:96px;height:auto}
+.tpk-tekst{margin:0;font-size:1rem;line-height:1.5;color:var(--blekk);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
+.tpk-hvem{margin:auto 0 0;display:flex;flex-direction:column;gap:2px;padding-top:4px}
+.tpk-hvem p{margin:0}
+.tpk-navn{font-size:var(--t-liten);font-weight:650;color:var(--blekk)}
+.tpk-dato{font-size:var(--t-liten);color:var(--dyp-tekst)}
+.tpk-les{margin:0}
+.tpk-les a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t-liten);color:var(--dyp-tekst);text-decoration-color:var(--salvie-3)}
+@media (prefers-reduced-motion:reduce){.tp-vindu{scroll-snap-type:x proximity}.tpk{scroll-snap-align:start}}
+.tp-kopi{display:none}                         /* kopien til sløyfen vises bare når stripa glir (app.js setter .tp-glir) */
+.tp-glir .tp-kopi{display:flex}
+@media (min-width:960px){.tp-sek{padding:64px 0 56px}.tpk{width:340px}}
 
 /* kampanjen: vinnerne og nedtellingen */
 .vinnere{list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}
@@ -1285,19 +1318,39 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
    Fotografi gir livet, ikke effekter: tre av rentesjekk.no sine egne fotografier, hvert med én jobb (maler.py, «Fotografiene»).
    Ingen slør, glød eller masker på bildene; de står i hele farger med husets radius. */
 
-/* Heroen på forsiden, fra 1180 px: fotoet fra WordPress-heroen ligger bak kortet, i en avrundet flate på salvien (salvien er rammen).
-   Kortet står midt på som før. Skalaen regnes ut av flatens bredde P, så ansiktet (sentrum x 920 i utsnittet) alltid står midt i
-   feltet til høyre for kortet og ser mot det: s = (0,75·P + 160) / 920,5, bildebredde = 1120·s. Bildets venstrekant er flatens.
-   Under 1180 px er feltet ved kortet for smalt for ansiktet: heroen står som før, og <source> gir en tom gif (ingenting lastes). */
-.hk-foto-bilde{display:none}
-@media (min-width:1180px){
-  .hero.hk-foto{background-image:none}
-  .hk-foto > .hero-inn{position:relative;z-index:1;padding-top:80px;padding-bottom:80px!important}
-  .hk-foto-bilde{display:block;position:absolute;z-index:0;top:24px;bottom:24px;left:max(var(--gutter),calc(50% - 688px));right:max(var(--gutter),calc(50% - 688px));
-    border-radius:32px;overflow:hidden}      /* uten egen flate: før fotoet er lastet, står kortet på salvien som før */
-  .hk-foto-bilde img{position:absolute;left:0;top:0;width:calc((75% + 160px) * 1.21673);max-width:none;height:auto}
+/* Heroen på forsiden, runde 15 (Bendik 08.12.2026: «bruk også det bildet som bakgrunn i hero med fade på en profesjonell måte»).
+   Telefon og nettbrett (under 1024 px): fotoet øverst i heroen i hele bredden, og nederste del fades ut i salvien med en maske (ingen
+   slør over ansiktet). Kortet er trukket opp over fadingen, så heroen er én flate; ansiktet står over kortet. Høyden følger bredden,
+   så knappen holder seg i første skjerm. PC (fra 1024 px): fotoet fyller hele heroen og fades inn fra venstre og ut nederst; kortet
+   står til venstre i innholdsbredden, så ansiktet står til høyre for kortet og ser mot det. Teksten står i det hvite kortet. */
+.hk-foto-bilde{display:block;width:100%;height:clamp(150px,42vw,500px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 100%);mask-image:linear-gradient(180deg,#000 52%,transparent 100%)}
+.hk-foto-bilde img{display:block;width:100%;height:100%;object-fit:cover;object-position:54% 8%}
+/* runde 16 (koordinator 08.12.2026: «på 390 er fotoet bare en smal stripe»): fra 380 px et tettere utsnitt og et høyere foto, så ansiktet
+   blir større; knappen står fortsatt i første skjerm (390×664 synlig). Under 380 px trenger knappen plassen, og det vide utsnittet står. */
+@media (min-width:380px) and (max-width:1023px){.hk-foto-bilde{height:clamp(176px,calc(76vw - 113px),500px)}.hk-foto-bilde img{object-position:52% 16%}}
+.hero.hk-foto{background-image:none}
+.hk-foto > .hero-inn{position:relative;z-index:1;margin-top:-56px;padding-top:0}
+@media (min-width:600px){.hk-foto > .hero-inn{margin-top:-72px}}
+/* telefon: kortet litt tettere, så knappen står i første skjerm også med fotoet over (360×640 og 390×664 synlig) */
+@media (max-width:599px){.hk-foto .hero-kort{padding-top:22px}.hk-foto .hero-kort > .hk-under + .haker{margin-top:14px}
+  .hk-foto .hero-kort > .haker + .sok,.hk-foto .hero-kort > .sok-hero{margin-top:18px}}
+@media (min-width:1024px){
+  .hk-foto{min-height:clamp(560px,52vw,760px);justify-content:center}
+  .hk-foto-bilde{position:absolute;inset:0;height:auto;
+    -webkit-mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.55) 34%,#000 52%),linear-gradient(180deg,#000 78%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.55) 34%,#000 52%),linear-gradient(180deg,#000 78%,transparent 100%);
+    mask-composite:intersect}
+  .hk-foto-bilde img{object-position:100% 12%}
+  .hk-foto > .hero-inn{margin-top:0;padding-top:56px;padding-bottom:56px!important}
+  .hk-foto .hero-kort{margin-left:0;max-width:600px}
 }
-
+/* runde 16 (forsiden): «Om tjenesten» står på den lyse flaten, så seksjonene veksler (lys, natt, lys, hvit, lys) i stedet for to hvite
+   seksjoner etter hverandre som leses som én lang flate */
+.sek-steg + .les-blokk > .sek-tekst:first-child{background:var(--lys)}
+.sek-steg + .les-blokk > .sek-tekst:first-child + .sek > .sek-inn{padding-top:48px}      /* ny flate: luften over trengs igjen */
+@media (min-width:960px){.sek-steg + .les-blokk > .sek-tekst:first-child + .sek > .sek-inn{padding-top:80px}}
 /* «Om tjenesten»: portrettet til venstre og de tre avsnittene midt for det, i lesespalta (fra 768 px). Under 768 px står portrettet
    over avsnittene: kvadratisk på telefon, 16:10 på 600–767 px (et kvadrat i full bredde ble 720 px høyt der). */
 .om-rad{display:grid;gap:24px}
@@ -1311,18 +1364,9 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 }
 @media (min-width:960px){.om-rad{grid-template-columns:304px minmax(0,1fr);gap:48px;margin-top:8px}}
 
-/* «Rentesjekk i dag.»: fotoet over avsnittene på telefon, i en spalte til høyre for dem fra 768 px (strukket til avsnittenes høyde).
-   Kvinnen ser mot venstre, så spalten står til høyre og blikket går inn i teksten; ansiktet står ved 68 % i utsnittet (object-position). */
-.idag-intro{display:grid;gap:20px}
-.idag-foto{display:block}
-.idag-foto img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:18px}
-.idag-tekst > * + *{margin-top:16px}
-@media (min-width:768px){
-  .idag-intro{grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:32px}
-  .idag-foto{grid-column:2;grid-row:1;position:relative;min-height:240px}
-  .idag-foto img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:68% 0;border-radius:20px}
-  .idag-tekst{grid-column:1;grid-row:1;align-self:center}
-}
+/* «Rentesjekk i dag.» (runde 15): bildet er tatt ut (kvinnen står i heroen). Avsnittene står i en lesebredde på rundt 62 tegn i kortet,
+   kalkulatoren og knappen i hele kortets bredde under. */
+.sek-avslutt.med-kalk .sek-kropp > p{max-width:62ch}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o18{--ord:18}.o19{--ord:19}.o22{--ord:22}

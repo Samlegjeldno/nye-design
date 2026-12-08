@@ -269,6 +269,43 @@
     Object.keys(felt).forEach(function (n) { fyll(felt[n]); });
   });
 
+  // Trustpilot-stripa (runde 15): glir sidelengs av seg selv i en sløyfe (lista står to ganger; når den første er rullet forbi, hopper
+  // posisjonen tilbake like langt, så det ikke synes). Pauser ved hover, ved fokus, ved berøring og når stripa er utenfor skjermen. Med
+  // prefers-reduced-motion: reduce glir den ikke: den kan rulles med sveip eller piltaster, og kopien er skjult (stil.css).
+  d.querySelectorAll('[data-tp-stripe]').forEach(function (v) {
+    var spor = v.querySelector('.tp-spor');
+    var bev = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: no-preference)') : {matches: false};
+    if (!spor || !bev.matches || !window.requestAnimationFrame) return;
+    // kopien til sløyfen lages her (ikke i HTML-en): skjult for skjermlesere og ikke fokuserbar
+    var kopi = spor.cloneNode(true);
+    kopi.classList.add('tp-kopi'); kopi.setAttribute('aria-hidden', 'true'); kopi.inert = true; kopi.setAttribute('inert', '');
+    kopi.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+    spor.parentNode.appendChild(kopi);
+    v.classList.add('tp-glir');
+    var pos = v.scrollLeft, sist = 0, synlig = false, mus = false, fokus = false, beroring = false, rid = 0, satt = -1;
+    var halv = function () { return kopi.offsetLeft - spor.offsetLeft; };
+    var steg = function (t) {
+      var dt = sist ? Math.min(64, t - sist) : 0; sist = t;
+      if (synlig && !mus && !fokus && !beroring) {
+        if (Math.abs(v.scrollLeft - satt) > 2) pos = v.scrollLeft;          // leseren har rullet selv: fortsett derfra
+        pos += dt * 0.035;
+        var h = halv(); if (h > 0 && pos >= h) pos -= h;
+        v.scrollLeft = pos; satt = v.scrollLeft;
+      }
+      rid = requestAnimationFrame(steg);
+    };
+    v.addEventListener('mouseenter', function () { mus = true; });
+    v.addEventListener('mouseleave', function () { mus = false; sist = 0; });
+    v.addEventListener('focusin', function () { fokus = true; });
+    v.addEventListener('focusout', function () { fokus = v.contains(d.activeElement); sist = 0; });
+    v.addEventListener('touchstart', function () { beroring = true; }, {passive: true});
+    v.addEventListener('touchend', function () { setTimeout(function () { beroring = false; sist = 0; }, 2500); }, {passive: true});
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { synlig = e[0].isIntersecting; sist = 0; }).observe(v);
+    } else synlig = true;
+    rid = requestAnimationFrame(steg);
+  });
+
   // kartet på /om-oss/ (runde 14): Google Maps settes inn først når leseren trykker «Vis kart» (Google setter informasjonskapsler, så
   // ingenting lastes fra Google før det). Iframen får kartflatens plass og mål, så ingenting flytter seg; fokus går til kartet.
   d.querySelectorAll('[data-kart]').forEach(function (k) {
