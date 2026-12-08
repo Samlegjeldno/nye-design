@@ -12,6 +12,8 @@ Rentesjekk drives av Zen Finans AS (org.nr. 921 670 605), Innspurten 1B, 0663 Os
 
 ## Artikler
 
+- [Rente på forbrukslån i dag: hva er normalt?](https://rentesjekk.no/rente-pa-forbrukslan/): Median rente på forbrukslån er 12,90 % nominelt og 14,74 % effektivt i Finansportalen. Se hvordan renten endrer seg med beløp og nedbetalingstid.
+- [Slik forhandler du renten på forbrukslån og kredittkort med banken](https://rentesjekk.no/forhandle-rente/): Slik forhandler du renten på forbrukslån og kredittkort: hvor mye lavere rente er verdt, hva det koster å si opp lånet og hva banken må varsle.
 - [Nominell rente er prisen på lånet, effektiv rente er hva det faktisk koster deg](https://rentesjekk.no/nominell-og-effektiv-rente/): Nominell rente er prisen på lånet, effektiv rente er hva det faktisk koster. Se forskjellen på boliglån, forbrukslån og kredittkort med tall fra i dag.
 - [Betaler du for høy rente? Slik sjekker du renten din nå](https://rentesjekk.no/sjekk-om-du-betaler-for-hoy-rente/): Styringsrenten står på 4,50 % etter økningen i september. Slik sjekker du om du betaler for høy rente, og hva du bør gjøre hvis den ligger for høyt.
 
