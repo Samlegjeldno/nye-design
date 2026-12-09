@@ -753,9 +753,9 @@ body.har-klebrig .toc-dokk-panel{--kleb-h:88px}
 .poster{list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 
 .post{position:relative;background:var(--hvit);border-radius:var(--radius);padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--skygge)}
-.post h3{font-size:1.375rem;line-height:1.25;--fs:1.375rem}
-.post h3 a{text-decoration:none;color:var(--blekk)}
-.post h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.post :is(h3,.post-h){font-size:1.375rem;line-height:1.25;--fs:1.375rem}
+.post :is(h3,.post-h) a{text-decoration:none;color:var(--blekk)}
+.post :is(h3,.post-h) a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
 .post-dato{font-size:var(--t-liten);font-weight:600;color:var(--blekk-2)}
 .post-meta{color:var(--blekk-2);flex:1 1 auto}
 .post-pil{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--natt);color:#fff;transition:background-color .15s}
@@ -1560,6 +1560,13 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 :is(.side-liste,.side-404) .hb .hero-inn{max-width:var(--maks);text-align:left;padding-bottom:8px}
 :is(.side-liste,.side-404) .hb .ingress{margin-inline:0}
 .side-liste .poster-sek,.side-404 .videre-sek{background:var(--salvie)}
+/* «Les også» nederst i artiklene (09.12.2026): på natt, fordi naboene over (forfatterboksen eller kildene) og under (sluttseksjonen)
+   er lyse flater i ulike toner fra side til side; en lys flate her smeltet sammen med én av dem. De hvite kortene står som på /artikler/ */
+.les-ogsaa-sek{background:var(--natt)}
+.les-ogsaa-sek .kilde-tittel{color:#fff}
+.les-ogsaa-sek .post-h{font-weight:700}
+/* kortene her har ingen dato: to rader, ikke tre, så pila står midt i kortet og luften over og under er lik */
+@media (min-width:860px){.les-ogsaa-sek .post{padding-block:28px}.les-ogsaa-sek .post-pil{grid-row:1 / span 2}}
 .side-liste .poster-sek > .sek-inn,.side-404 .videre-sek > .sek-inn{padding-top:24px}
 @media (min-width:768px){:is(.side-liste,.side-404) .hb .hero-inn{padding-bottom:8px}
   .side-liste .poster-sek > .sek-inn,.side-404 .videre-sek > .sek-inn{padding-top:32px}}
