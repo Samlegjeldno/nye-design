@@ -1597,8 +1597,37 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 .graf-tekst{margin-top:10px;font-size:var(--t-liten);color:var(--blekk-2)}
 @media (min-width:600px){.graf-flate{padding:20px 22px 14px}}
 .sek-kropp > .graf + *{margin-top:20px}
+/* telefonutgaven (09.12.2026): to tegninger av samme data (lag_graf.py). PC-utgaven har skrift 13 i 480, så aksetekstene er 14 px fra en
+   tegning på rundt 517 px; smalere enn det vises telefonutgaven (skrift 17 i 300: 14,4 px ved 255 px, høyst 20 px ved 360 px). Valget
+   følger plattas egen bredde, ikke vinduets. */
+.graf-flate{container-type:inline-size}
+.graf-smal{display:none}
+.graf-smal svg{max-width:360px}
+@container (max-width:519.98px){.graf-bred{display:none}.graf-smal{display:block}}
 /* tabellceller med en hel setning: bryter mellom ordene (beløpene står med harde mellomrom), høyrestilt som kolonnenavnet over */
 .tabell .celle-tekst{white-space:normal;text-wrap:pretty}
+
+/* ── kampanjearkivet (Bendik 08.12.2026) ─────────────────────────────────────────────────────────── */
+/* Utløpt kampanje: én linje øverst, på natteflaten over heroen, med klokka som merke og lenke til kampanjen som går nå */
+.avsluttet-band{background:var(--natt);color:#fff}
+.avsluttet{max-width:calc(var(--spalte) + 2 * var(--gutter));margin:0 auto;padding:12px var(--gutter);display:flex;align-items:center;gap:12px;
+  font-size:var(--t-liten);font-weight:600;line-height:1.4}
+.avsluttet-merke{display:inline-flex;flex:none;color:var(--salvie-3)}
+.avsluttet-merke .ikon{width:20px;height:20px}
+.avsluttet a{color:#fff;text-decoration-color:var(--salvie-3)}
+.avsluttet a:hover{text-decoration-color:#fff}
+.avsluttet a:focus-visible{outline-color:#fff}
+/* Arkivet på kampanjen som går nå: hver utløpt kampanje som en rad på lys flate med tittel, overskrift og pil (hele raden er lenka) */
+.arkiv{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.arkiv-kort a{display:grid;grid-template-columns:minmax(0,1fr) 44px;column-gap:16px;align-items:center;padding:16px 18px;border-radius:18px;
+  background:var(--lys);color:var(--blekk);text-decoration:none;transition:background-color .15s}
+.arkiv-kort a:hover{background:var(--salvie)}
+.arkiv-tekst{display:flex;flex-direction:column;gap:4px;min-width:0}
+.arkiv-tittel{font-weight:700}
+.arkiv-h1{font-size:var(--t-liten);color:var(--blekk-2)}
+.arkiv-pil{width:44px;height:44px;padding:11px;border-radius:50%;background:var(--natt);color:#fff;stroke-width:2.2}
+.f2 .arkiv-kort a{background:var(--hvit)}
+@media (min-width:600px){.arkiv-kort a{padding:18px 24px}}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o22{--ord:22}

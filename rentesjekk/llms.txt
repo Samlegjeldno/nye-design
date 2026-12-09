@@ -6,9 +6,9 @@ Rentesjekk drives av Zen Finans AS (org.nr. 921 670 605), Innspurten 1B, 0663 Os
 
 ## Tjenesten
 
-- [Sjekk og spar på renten](https://rentesjekk.no/): Lånene dine sjekkes for bedre rente hos opptil 15 banker, helt gratis og uforpliktende. Ta en Rentesjekk nå!
-- [Søk bedre lån](https://rentesjekk.no/lan/): Lånene dine sjekkes for bedre rente hos opptil 15 banker, helt gratis og uforpliktende. Ta en Rentesjekk nå!
-- [Finn kredittkortet som passer deg](https://rentesjekk.no/kredittkort/): Sammenlign kortene fra TF Bank, Morrow Bank, Instabank og Bank Norwegian, og søk hos alle fire med én søknad.
+- [Sjekk og spar på renten](https://rentesjekk.no/): Lånene dine sjekkes for bedre rente hos opptil 15 banker, helt gratis og uforpliktende. Ta en rentesjekk nå.
+- [Søk bedre lån](https://rentesjekk.no/lan/): Søk bedre lån: sammenlikn forbrukslån fra opptil 15 banker. Det er gratis å søke, og du står fritt til å si nei til tilbudene.
+- [Finn kredittkortet som passer deg](https://rentesjekk.no/kredittkort/): Renten og gebyrene på kredittkortene fra TF Bank, Morrow Bank, Instabank og Bank Norwegian, og hva en saldo som blir stående, koster i kroner.
 
 ## Artikler
 
