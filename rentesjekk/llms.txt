@@ -12,7 +12,10 @@ Rentesjekk drives av Zen Finans AS (org.nr. 921 670 605), Innspurten 1B, 0663 Os
 
 ## Artikler
 
+- [Rentemøtene i 2027 og styringsrenten bakover i tid](https://rentesjekk.no/rentemoter-styringsrenten/): Datoene for Norges Banks rentemøter, styringsrenten historisk med graf og tabell, og hva rentebanen sier om når renten kan gå ned.
+- [Rentefri delbetaling: hva koster «0 % rente» egentlig?](https://rentesjekk.no/rentefri-delbetaling/): Rentefri delbetaling er ikke alltid gratis. Se effektiv rente på delbetaling og betalingsutsettelse, og hva det koster når fristen ikke holdes.
 - [Rente på forbrukslån i dag: hva er normalt?](https://rentesjekk.no/rente-pa-forbrukslan/): Median rente på forbrukslån er 12,90 % nominelt og 14,74 % effektivt i Finansportalen. Se hvordan renten endrer seg med beløp og nedbetalingstid.
+- [Hva er rente? Forklart med kroner](https://rentesjekk.no/hva-er-rente/): Rente er prisen for å låne penger. Se hva 60 000 kroner koster i rente som boliglån, forbrukslån og kredittkortgjeld, og hvordan renters rente virker.
 - [Slik forhandler du renten på forbrukslån og kredittkort med banken](https://rentesjekk.no/forhandle-rente/): Slik forhandler du renten på forbrukslån og kredittkort: hvor mye lavere rente er verdt, hva det koster å si opp lånet og hva banken må varsle.
 - [Nominell rente er prisen på lånet, effektiv rente er hva det faktisk koster deg](https://rentesjekk.no/nominell-og-effektiv-rente/): Nominell rente er prisen på lånet, effektiv rente er hva det faktisk koster. Se forskjellen på boliglån, forbrukslån og kredittkort med tall fra i dag.
 - [Betaler du for høy rente? Slik sjekker du renten din nå](https://rentesjekk.no/sjekk-om-du-betaler-for-hoy-rente/): Styringsrenten står på 4,50 % etter økningen i september. Slik sjekker du om du betaler for høy rente, og hva du bør gjøre hvis den ligger for høyt.

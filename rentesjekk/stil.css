@@ -603,7 +603,23 @@ details[open] > summary .faq-ikon{transform:rotate(180deg)}
   .tabell.stabel td{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:4px 0;text-align:left}
   .tabell.stabel td::before{content:attr(data-etikett);font-size:var(--t-liten);font-weight:400;color:var(--blekk-2)}
   .tabell.stabel td .celle{text-align:right}
-  .tabell.stabel td .stolpe{grid-column:1 / -1;margin:6px 0 4px}
+  .tabell.stabel td .stolpe{grid-column:1 / -1;margin:6px 0 4px}  .tabell.stabel tbody th:has(.rad-merke){display:flex;align-items:center}      /* ikonet i radtittelen innenfor radtittelens høyde */
+}
+/* tre kolonner med kronebeløp (maler.tabell: stabel-smal): stables når spalta er smalere enn 420 px */
+@container (max-width:420px){
+  .tabell.stabel-smal table{table-layout:auto;border-spacing:0;margin:0}
+  .tabell.stabel-smal colgroup{display:none}
+  .tabell.stabel-smal caption{display:block;padding:0 0 8px}
+  .tabell.stabel-smal thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tabell.stabel-smal :is(table,tbody,tr,th,td){display:block;width:auto}
+  .tabell.stabel-smal tbody{display:grid;gap:8px}
+  .tabell.stabel-smal tbody tr{background:var(--lys);border-radius:16px;padding:14px 16px}
+  .tabell.stabel-smal tbody :is(th,td){background:none;border-radius:0;padding:0}
+  .tabell.stabel-smal tbody th{margin-bottom:6px}
+  .tabell.stabel-smal td{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:4px 0;text-align:left}
+  .tabell.stabel-smal td::before{content:attr(data-etikett);font-size:var(--t-liten);font-weight:400;color:var(--blekk-2)}
+  .tabell.stabel-smal td .celle{text-align:right}
+  .tabell.stabel-smal td .stolpe{grid-column:1 / -1;margin:6px 0 4px}
 }
 
 /* kildene og innholdslista */
@@ -1570,9 +1586,23 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 /* svarene i spørsmålene på 320–359: et langt ord («kredittopplysningsforetakene») er 235 px og fikk ikke plass med 20 px på hver side */
 @media (max-width:359px){.faq summary{padding-left:14px}.faq-svar{padding-inline:14px}}
 
+/* ── grafen (runde 4, artikkelen om rentemøtene 08.12.2026): SVG-en fra innholdsfila ordrett, tegnet med currentColor. Den står på en
+   lys plate på arket som tabellradene (lys på hvitt, 27 nivåer), i nattfargen, med tittelen i tabelltittelens trinn og teksten under
+   i notens. Teksten i grafen (aksene) er SVG-ens egen (13 px i en tegning på 480 px, skalert med bredden). */
+.graf{margin:0;max-width:820px}
+.graf figcaption{font-size:1rem;font-weight:700;color:var(--blekk);margin-bottom:10px}
+.graf-flate{background:var(--lys);border-radius:16px;padding:14px 10px 8px;color:var(--natt)}
+.graf-flate svg{display:block;width:100%;height:auto;max-width:640px;margin-inline:auto}      /* aksetekstene (13 i 480) blir ikke større enn brødteksten */
+@media (max-width:599px){.graf-flate{padding-inline:4px}}   /* telefon: tegningen så bred som plata tillater, så aksetekstene blir størst mulig */
+.graf-tekst{margin-top:10px;font-size:var(--t-liten);color:var(--blekk-2)}
+@media (min-width:600px){.graf-flate{padding:20px 22px 14px}}
+.sek-kropp > .graf + *{margin-top:20px}
+/* tabellceller med en hel setning: bryter mellom ordene (beløpene står med harde mellomrom), høyrestilt som kolonnenavnet over */
+.tabell .celle-tekst{white-space:normal;text-wrap:pretty}
+
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o22{--ord:22}
 /* kalkulatorens standardsvar som stavlengder (maler.kalk_css) */
 [data-kalk] .kalk-res{--w1:1;--w2:0.8397;--c1:0.8397;--c2:1;--len:9}
 /* stolpene i tabellene (maler.tabell): lengden i prosent av den største prosentverdien i tabellen */
-.st23{--st:0.23}.st24{--st:0.24}.st44{--st:0.44}.st49{--st:0.49}.st50{--st:0.5}.st51{--st:0.51}.st52{--st:0.52}.st53{--st:0.53}.st54{--st:0.54}.st55{--st:0.55}.st56{--st:0.56}.st57{--st:0.57}.st59{--st:0.59}.st62{--st:0.62}.st63{--st:0.63}.st64{--st:0.64}.st66{--st:0.66}.st70{--st:0.7}.st72{--st:0.72}.st73{--st:0.73}.st76{--st:0.76}.st77{--st:0.77}.st78{--st:0.78}.st79{--st:0.79}.st85{--st:0.85}.st90{--st:0.9}.st98{--st:0.98}.st100{--st:1}
+.st2{--st:0.02}.st6{--st:0.06}.st11{--st:0.11}.st17{--st:0.17}.st22{--st:0.22}.st23{--st:0.23}.st24{--st:0.24}.st28{--st:0.28}.st39{--st:0.39}.st44{--st:0.44}.st49{--st:0.49}.st50{--st:0.5}.st51{--st:0.51}.st52{--st:0.52}.st53{--st:0.53}.st54{--st:0.54}.st55{--st:0.55}.st56{--st:0.56}.st57{--st:0.57}.st59{--st:0.59}.st61{--st:0.61}.st62{--st:0.62}.st63{--st:0.63}.st64{--st:0.64}.st66{--st:0.66}.st67{--st:0.67}.st70{--st:0.7}.st72{--st:0.72}.st73{--st:0.73}.st74{--st:0.74}.st76{--st:0.76}.st77{--st:0.77}.st78{--st:0.78}.st79{--st:0.79}.st83{--st:0.83}.st85{--st:0.85}.st87{--st:0.87}.st89{--st:0.89}.st90{--st:0.9}.st92{--st:0.92}.st94{--st:0.94}.st97{--st:0.97}.st98{--st:0.98}.st100{--st:1}
