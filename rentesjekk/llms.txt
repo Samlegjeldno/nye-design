@@ -12,9 +12,11 @@ Rentesjekk drives av Zen Finans AS (org.nr. 921 670 605), Innspurten 1B, 0663 Os
 
 ## Artikler
 
+- [Rentetak: finnes det et tak på renten på lån i Norge?](https://rentesjekk.no/rentetak/): Norge har ikke rentetak på forbrukslån eller kredittkort. Se hvordan rentetaket virker i Sverige og Finland, og hva som har skjedd med forslagene her.
 - [Rentemøtene i 2027 og styringsrenten bakover i tid](https://rentesjekk.no/rentemoter-styringsrenten/): Datoene for Norges Banks rentemøter, styringsrenten historisk med graf og tabell, og hva rentebanen sier om når renten kan gå ned.
 - [Rentefri delbetaling: hva koster «0 % rente» egentlig?](https://rentesjekk.no/rentefri-delbetaling/): Rentefri delbetaling er ikke alltid gratis. Se effektiv rente på delbetaling og betalingsutsettelse, og hva det koster når fristen ikke holdes.
 - [Rente på forbrukslån i dag: hva er normalt?](https://rentesjekk.no/rente-pa-forbrukslan/): Median rente på forbrukslån er 12,90 % nominelt og 14,74 % effektivt i Finansportalen. Se hvordan renten endrer seg med beløp og nedbetalingstid.
+- [Rente på kassekreditt og rammelån: hva du betaler når du bruker av rammen](https://rentesjekk.no/rente-kassekreditt/): Rente på kassekreditt regnes av det du bruker, men gebyrene gjør den effektive renten høyere jo mindre du bruker. Se tall fra Finansportalen og SSB.
 - [Hva er rente? Forklart med kroner](https://rentesjekk.no/hva-er-rente/): Rente er prisen for å låne penger. Se hva 60 000 kroner koster i rente som boliglån, forbrukslån og kredittkortgjeld, og hvordan renters rente virker.
 - [Slik forhandler du renten på forbrukslån og kredittkort med banken](https://rentesjekk.no/forhandle-rente/): Slik forhandler du renten på forbrukslån og kredittkort: hvor mye lavere rente er verdt, hva det koster å si opp lånet og hva banken må varsle.
 - [Nominell rente er prisen på lånet, effektiv rente er hva det faktisk koster deg](https://rentesjekk.no/nominell-og-effektiv-rente/): Nominell rente er prisen på lånet, effektiv rente er hva det faktisk koster. Se forskjellen på boliglån, forbrukslån og kredittkort med tall fra i dag.
@@ -28,5 +30,7 @@ Rentesjekk drives av Zen Finans AS (org.nr. 921 670 605), Innspurten 1B, 0663 Os
 ## Om oss
 
 - [Om oss](https://rentesjekk.no/om-oss/): Rentesjekk drives av Zen Finans AS, et norsk selskap med kontor i Oslo. Zen Finans ble startet i 2018 og er registrert som låneformidler hos Finanstilsynet.
+- [Karwan Poor](https://rentesjekk.no/om-oss/karwan-poor/): Karwan Poor er kunderådgiver for forbrukslån i Zen Finans og har skrevet artiklene på rentesjekk.no. Se bakgrunnen hans og hva han har skrevet.
+- [Slik jobber vi med innholdet på rentesjekk.no](https://rentesjekk.no/slik-jobber-vi/): Hvem som står bak rentesjekk.no, hvordan vi tjener penger, hvilke kilder artiklene bygger på, og hvordan du melder fra om feil.
 - [Kontakt oss](https://rentesjekk.no/kontaktinfo/): Rentesjekk.no er en tjeneste levert av Zen Finans AS.
 - [Personvern- og brukervilkår](https://rentesjekk.no/personvernerklaering-og-vilkar/): Rentesjekk.no er en tjeneste levert av Zen Finans AS. Det er derfor Zen Finans AS sin personvern og brukervilkår som er gjeldende. Dette er som følger:

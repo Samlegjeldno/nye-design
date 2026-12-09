@@ -327,6 +327,9 @@ p{text-wrap:pretty}
    loddrett. PC: linsene på én vannrett skinne (skinna er ett element på lista, fra første til siste linse, bak linsene). */
 .sek-steg{background-color:var(--natt);color:#fff;
   background-repeat:no-repeat}
+/* 09.12.2026: stegene står på natteflaten uansett nummer. Etter omskrivingen av /kredittkort/ fikk seksjonen oddetall (f2), og
+   .sek.f2 (lys) vant over .sek-steg: hvit tekst på lys flate, 1,2 : 1 */
+.sek.sek-steg{background-color:var(--natt)}
 /* runde 8: ingen lupe i stegene og fristen. Nede til høyre krysset ringen steg 4, og i et hjørne der den ikke krysser tekst ble den
    en løsrevet bue uten håndtak. Lupen er heroens merke; her bærer de fire ringene med tallene glasset. */
 .sek-steg h2{color:#fff}
@@ -580,6 +583,8 @@ details[open] > summary .faq-ikon{transform:rotate(180deg)}
     margin-right:10px;vertical-align:middle}
   .rad-merke .ikon{width:18px;height:18px;stroke-width:2}
   .tabell tbody th:has(.rad-merke){display:table-cell}
+  /* en radtittel som bryter, står i sin egen blokk ved merket (hengende innrykk), ikke under det (rentetak, 09.12.2026) */
+  .tabell tbody th:has(.rad-merke) .rad-navn{display:inline-block;width:calc(100% - 42px);vertical-align:middle}
 }
 @media (min-width:600px){.tabell th,.tabell td{padding-inline:18px}.tabell thead :is(th,td){padding-inline:18px}}
 @media (max-width:359px){.tabell th,.tabell td,.tabell thead :is(th,td){padding-inline:10px}}
@@ -954,7 +959,10 @@ body.har-klebrig .toc-dokk-panel{--kleb-h:88px}
 .laneeksempel strong{font-weight:inherit}
 .kk-fakta{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 @media (max-width:599px){.kk-fakta > div{flex-direction:row!important;flex-wrap:wrap;justify-content:space-between!important;align-items:baseline;gap:2px 12px}}
-@media (min-width:600px){.kk-fakta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:600px){.kk-fakta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kk-fakta > div:first-child:nth-last-child(odd){grid-column:1 / -1}
+  .kk-fakta > div:first-child:nth-last-child(odd) dd{font-size:var(--t-3);font-weight:750}}   /* et oddetall fakta (sju etter omskrivingen, 09.12.2026): det første,
+                                                                             effektiv rente, står alene over hele bredden, og de seks under i par */
 /* runde 7: én plate per kort med verdiene i rutenett, ikke én boks per verdi */
 .kk-fakta{background:var(--lys);border-radius:16px;padding:6px 16px;column-gap:20px;row-gap:0}
 .kk-fakta > div{padding:9px 0;display:flex;flex-direction:column;justify-content:flex-start}
@@ -1629,9 +1637,41 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 .f2 .arkiv-kort a{background:var(--hvit)}
 @media (min-width:600px){.arkiv-kort a{padding:18px 24px}}
 
+/* ── korte sider uten skjema (09.12.2026): «Slik jobber vi» og forfattersiden ─────────────────────────────────────── */
+/* Forfattersiden: portrettet i lupen (samme lupe som forfatterboksen) ved navnet. Telefon: lupen over navnet, midtstilt; punktene står
+   venstrestilt i en blokk som er midtstilt, så hakene står på linje. PC: lupen til venstre og teksten venstrestilt ved siden av. */
+.hero-profil .profil{display:grid;justify-items:center;gap:18px}
+.hero-profil .profil-lupe{--fl:132px}
+.hero-profil .forf-punkter{display:inline-grid;text-align:left;margin-top:18px}
+.hero-profil .hero-tekst > p:not(.ingress){font-size:1.0625rem;color:var(--blekk-2)}
+@media (min-width:768px){
+  .hero-profil .hero-inn{text-align:left}
+  .hero-profil .profil{grid-template-columns:var(--fl) minmax(0,1fr);justify-items:start;align-items:start;column-gap:40px;--fl:180px}
+  .hero-profil .profil-lupe{--fl:180px}
+  .hero-profil .ingress{margin-inline:0}
+}
+.lenkeliste .arkiv-tittel{font-weight:600}
+
+/* to kolonner med en hel setning som verdi (maler.tabell: tekst-tabell, 09.12.2026): radtittelen (årstallet) smal, teksten venstrestilt
+   i brødtekstens vekt; under 520 px spalte står hver rad som en plate med årstallet over teksten */
+.tabell.tekst-tabell col.k-navn{width:7.5rem}
+.tabell.tekst-tabell td,.tabell.tekst-tabell thead th:not(:first-child){text-align:left}
+.tabell.tekst-tabell td{font-weight:400;line-height:1.5}
+.tabell.tekst-tabell tbody :is(th,td){vertical-align:top}
+@container (max-width:520px){
+  .tabell.tekst-tabell table{table-layout:auto;border-spacing:0;margin:0}
+  .tabell.tekst-tabell colgroup{display:none}
+  .tabell.tekst-tabell thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tabell.tekst-tabell :is(table,tbody,tr,th,td){display:block;width:auto}
+  .tabell.tekst-tabell tbody{display:grid;gap:8px}
+  .tabell.tekst-tabell tbody tr{background:var(--lys);border-radius:16px;padding:14px 16px}
+  .tabell.tekst-tabell tbody :is(th,td){background:none;border-radius:0;padding:0}
+  .tabell.tekst-tabell tbody th{margin-bottom:4px}
+}
+
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o22{--ord:22}
 /* kalkulatorens standardsvar som stavlengder (maler.kalk_css) */
 [data-kalk] .kalk-res{--w1:1;--w2:0.8397;--c1:0.8397;--c2:1;--len:9}
 /* stolpene i tabellene (maler.tabell): lengden i prosent av den største prosentverdien i tabellen */
-.st2{--st:0.02}.st6{--st:0.06}.st11{--st:0.11}.st17{--st:0.17}.st22{--st:0.22}.st23{--st:0.23}.st24{--st:0.24}.st28{--st:0.28}.st39{--st:0.39}.st44{--st:0.44}.st49{--st:0.49}.st50{--st:0.5}.st51{--st:0.51}.st52{--st:0.52}.st53{--st:0.53}.st54{--st:0.54}.st55{--st:0.55}.st56{--st:0.56}.st57{--st:0.57}.st59{--st:0.59}.st61{--st:0.61}.st62{--st:0.62}.st63{--st:0.63}.st64{--st:0.64}.st66{--st:0.66}.st67{--st:0.67}.st70{--st:0.7}.st72{--st:0.72}.st73{--st:0.73}.st74{--st:0.74}.st76{--st:0.76}.st77{--st:0.77}.st78{--st:0.78}.st79{--st:0.79}.st83{--st:0.83}.st85{--st:0.85}.st87{--st:0.87}.st89{--st:0.89}.st90{--st:0.9}.st92{--st:0.92}.st94{--st:0.94}.st97{--st:0.97}.st98{--st:0.98}.st100{--st:1}
+.st2{--st:0.02}.st6{--st:0.06}.st11{--st:0.11}.st17{--st:0.17}.st22{--st:0.22}.st23{--st:0.23}.st24{--st:0.24}.st28{--st:0.28}.st39{--st:0.39}.st40{--st:0.4}.st44{--st:0.44}.st46{--st:0.46}.st49{--st:0.49}.st50{--st:0.5}.st51{--st:0.51}.st52{--st:0.52}.st53{--st:0.53}.st54{--st:0.54}.st55{--st:0.55}.st56{--st:0.56}.st57{--st:0.57}.st59{--st:0.59}.st61{--st:0.61}.st62{--st:0.62}.st63{--st:0.63}.st64{--st:0.64}.st66{--st:0.66}.st67{--st:0.67}.st70{--st:0.7}.st71{--st:0.71}.st72{--st:0.72}.st73{--st:0.73}.st74{--st:0.74}.st76{--st:0.76}.st77{--st:0.77}.st78{--st:0.78}.st79{--st:0.79}.st83{--st:0.83}.st85{--st:0.85}.st87{--st:0.87}.st89{--st:0.89}.st90{--st:0.9}.st92{--st:0.92}.st94{--st:0.94}.st97{--st:0.97}.st98{--st:0.98}.st100{--st:1}
