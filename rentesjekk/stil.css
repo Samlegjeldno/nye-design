@@ -1002,32 +1002,46 @@ body.har-klebrig .toc-dokk-panel{--kleb-h:88px}
   .slutt-kort > .sok{grid-column:2;margin-top:24px;align-items:flex-start}
   .slutt .sok .knapp{min-width:300px}}
 
-/* bunnen */
+/* bunnen. Bendik 09.12.2026: «få rydda opp footeren også så det blir symmetrisk og fint». Fire celler (logoen, profilene, kontaktfeltene
+   og sidene) i ett rutenett der hver rad har samme høyde (44 px, klikkflatene) og felles venstre- og høyrekant:
+   telefon: én spalte; fra 480: logo og profiler på samme rad; 768–1099: logo | profiler, så sidene og kontaktfeltene i hver sin rad i hele
+   bredden; fra 1100: to rader, logo | sidene og profiler | kontaktfeltene. Sidene står aldri i et rutenett med rest (sju lenker): i én rad
+   eller i én spalte. Låneeksemplene står i én spalte (forbrukslånet er tre ganger så langt som de andre, så to spalter går aldri i takt). */
 .fot{background:var(--blekk);color:#fff}
-.fot-inn{max-width:var(--maks);margin:0 auto;padding:40px var(--gutter) 20px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:860px){.fot-inn{grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1fr);gap:40px}}
+.fot-inn{max-width:var(--maks);margin:0 auto;padding:44px var(--gutter) 0;display:grid;gap:20px;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"logo" "some" "kontakt" "gaa";align-items:center}
 .fot a{color:#fff;text-decoration-color:var(--salvie-3)}
+.fot .logo{grid-area:logo;justify-self:start;margin:0}
 .fot .logo img{height:44px;width:auto}
-.fot-some{list-style:none;padding:0;display:flex;gap:8px;margin-top:16px}
+.fot-some{grid-area:some;list-style:none;padding:0;margin:0;display:flex;gap:8px}
 .fot-some a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12)}
 .fot-some a:hover{background:rgba(255,255,255,.22)}
-.fot-kontakt,.fot-gaa ul{list-style:none;padding:0;display:grid;gap:4px}
-.fot-kontakt li{display:flex;gap:10px;align-items:center;min-height:44px}
+.fot-kontakt{grid-area:kontakt}
+.fot-gaa{grid-area:gaa}
+.fot-kontakt,.fot-gaa ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.fot-kontakt li{display:flex;gap:10px;align-items:center;min-height:44px;white-space:nowrap}
 .fot-kontakt a{display:inline-flex;gap:10px;align-items:center;min-height:44px}
-.fot-kontakt .ikon{color:var(--salvie-3)}
-.fot-gaa a{display:inline-flex;align-items:center;min-height:44px}
-.fot-gaa ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.fot-kontakt .ikon{color:var(--salvie-3);flex:none}
+.fot-gaa a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 .fot :focus-visible{outline-color:var(--oransje)}
-.fot-kopi{max-width:var(--maks);margin:0 auto;padding:6px var(--gutter) 28px;font-size:var(--t-liten);color:rgba(255,255,255,.82)}
-/* Låneeksemplene står i bunnteksten (Bendik 01.12.2026), ikke i heroen eller ved knappene */
-.fot-lan{max-width:var(--maks);margin:20px auto 0;padding:14px var(--gutter) 6px;font-size:.875rem;line-height:1.55;color:rgba(255,255,255,.7)}
-.fot-lan p{margin:0 0 8px;max-width:62ch}
-/* runde 4: hvert eksempel på sin egen linje (de sto som én blokk på 17 linjer), og i to spalter på PC */
-.fot-lan-del{display:block;padding-bottom:14px;break-inside:avoid}
+@media (min-width:480px){
+  .fot-inn{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo some" "kontakt kontakt" "gaa gaa";column-gap:32px}
+  .fot-some{justify-self:end}}
+@media (min-width:768px){
+  .fot-inn{grid-template-areas:"logo some" "gaa gaa" "kontakt kontakt";row-gap:16px}
+  .fot-kontakt,.fot-gaa ul{flex-direction:row;justify-content:space-between;column-gap:24px}}
+@media (min-width:1100px){
+  .fot-inn{grid-template-areas:"logo gaa" "some kontakt";column-gap:64px;row-gap:20px}
+  .fot-some{justify-self:start}}
+/* Låneeksemplene (Bendik 01.12.2026: i bunnteksten). Ett eksempel per avsnitt (runde 4), i én spalte med lesbar linjelengde, i samme
+   typetrinn som linja med selskapet under. Teksten er Kjells og står ordrett. */
+.fot-lan{max-width:var(--maks);margin:36px auto 0;padding:0 var(--gutter);font-size:var(--t-liten);line-height:1.6;color:rgba(255,255,255,.78)}
+.fot-lan p{margin:0;max-width:76ch}
+.fot-lan-del{display:block;padding-bottom:12px}
 .fot-lan-etikett{font-weight:600;color:#fff}
-@media (min-width:960px){.fot-lan p{max-width:1000px;columns:2 24rem;column-gap:56px}}
 .fot-lan strong{font-weight:inherit}
-.fot-lan-tittel{font-size:var(--t-liten);font-weight:600;color:#fff;margin:0 0 6px}
+.fot-lan-tittel{font-size:var(--t-liten);font-weight:600;color:#fff;margin:0 0 8px}
+.fot-kopi{max-width:var(--maks);margin:0 auto;padding:12px var(--gutter) 32px;font-size:var(--t-liten);color:rgba(255,255,255,.78)}
 
 /* 404: veien videre til sidene i bunnmenyen, som plater med linse og pil */
 .videre{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);max-width:560px}
