@@ -4,7 +4,7 @@ const PREFIKS = "/nye-design/personligkonkurs-kopi";
 // Skjemaene på den speilede WordPress-siden. Laget av verktoy/migrering/skjemaer.py: ikke rediger her.
 // Gjør det WordPress (Formidable) gjør etter en innsending: bygger adressen av feltene og sender brukeren videre.
 const OPPSETT = {
- "melding": "Skjemaet er ikke i drift akkurat nå.",
+ "melding": "Skjemaet tar ikke imot henvendelser akkurat nå, så det du skrev ble ikke sendt.",
  "skjema": {}
 };
 
