@@ -1036,7 +1036,7 @@ body.har-klebrig .toc-dokk-panel{--kleb-h:88px}
 /* Låneeksemplene (Bendik 01.12.2026: i bunnteksten). Ett eksempel per avsnitt (runde 4), i én spalte med lesbar linjelengde, i samme
    typetrinn som linja med selskapet under. Teksten er Kjells og står ordrett. */
 .fot-lan{max-width:var(--maks);margin:36px auto 0;padding:0 var(--gutter);font-size:var(--t-liten);line-height:1.6;color:rgba(255,255,255,.78)}
-.fot-lan p{margin:0;max-width:76ch}
+.fot-lan p{margin:0}   /* full bredde, samme høyre kant som lenkene og kontaktfeltene over (Bendik 09.12.2026: ikke tomrom nederst til høyre) */
 .fot-lan-del{display:block;padding-bottom:12px}
 .fot-lan-etikett{font-weight:600;color:#fff}
 .fot-lan strong{font-weight:inherit}
