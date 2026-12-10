@@ -1029,7 +1029,8 @@ body.har-klebrig .toc-dokk-panel{--kleb-h:88px}
   .fot-some{justify-self:end}}
 @media (min-width:768px){
   .fot-inn{grid-template-areas:"logo some" "gaa gaa" "kontakt kontakt";row-gap:16px}
-  .fot-kontakt,.fot-gaa ul{flex-direction:row;justify-content:space-between;column-gap:24px}}
+  .fot-kontakt,.fot-gaa ul{flex-direction:row;justify-content:space-between;column-gap:24px}
+  .fot-gaa ul{column-gap:12px}}   /* «Kredittkortsjekk» (Simen 10.12.2026) gjorde raden 20 px for bred på 768 med 24 px */
 @media (min-width:1100px){
   .fot-inn{grid-template-areas:"logo gaa" "some kontakt";column-gap:64px;row-gap:20px}
   .fot-some{justify-self:start}}
@@ -1153,17 +1154,25 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 .flyt-del > p{display:flex;align-items:center;min-height:60px;font-weight:600;color:var(--blekk)}
 .sek-form .flyt + *{margin-top:30px}
 @media (min-width:600px){.flyt{padding:32px 32px}.sek-gratis .flyt{text-align:left}}
+/* Tegningen fra WordPress (Simen 10.12.2026): over flyten på telefon, til venstre for teksten fra 960 px, som i dag */
+.gratis-tegning{max-width:300px;margin:0 auto 28px}
+.gratis-tegning svg{display:block;width:100%;height:auto}
+.gt-sirkel{fill:var(--salvie-3)}
+.gt-skive{fill:var(--hvit)}
+.gt-bank{fill:none;stroke:var(--salvie-3);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.gt-linje{fill:none;stroke:var(--natt);stroke-width:3.5;stroke-dasharray:14 14}
 @media (min-width:960px){
-  .sek.sek-gratis > .sek-inn{max-width:calc(1040px + 2 * var(--gutter));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
-    grid-template-rows:auto auto 1fr;column-gap:56px;align-items:start}
-  .sek-gratis .sek-hode{grid-column:1;grid-row:1;text-align:left;margin:0}
-  .sek-gratis .sek-hode .svar{margin-inline:0}
+  .sek.sek-gratis > .sek-inn{max-width:calc(1040px + 2 * var(--gutter));display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    grid-template-rows:auto auto auto auto;column-gap:64px;align-items:start}
   .sek-gratis .sek-kropp{display:contents}
-  .sek-gratis .flyt{grid-column:2;grid-row:1 / 4;padding:40px 40px}
-  .sek-gratis .sek-kropp > p{grid-column:1;grid-row:2;text-align:left;margin-top:28px}
-  .sek-gratis .sok{grid-column:1;grid-row:3;align-items:flex-start;margin-top:20px}
+  .sek-gratis .gratis-tegning{grid-column:1;grid-row:1 / 5;align-self:center;max-width:420px;width:100%;margin:0 auto}
+  .sek-gratis .sek-hode{grid-column:2;grid-row:1;text-align:left;margin:0}
+  .sek-gratis .sek-hode .svar{margin-inline:0}
+  .sek-gratis .flyt{grid-column:2;grid-row:2;margin-top:28px;padding:32px 36px}
+  .sek-gratis .sek-kropp > p{grid-column:2;grid-row:3;text-align:left;margin-top:28px}
+  .sek-gratis .sok{grid-column:2;grid-row:4;align-items:flex-start;margin-top:20px}
   .sek-gratis .flyt-del > p{font-size:1.125rem}
-  .sek-gratis .flyt-del:not(:last-child){padding-bottom:36px}
+  .sek-gratis .flyt-del:not(:last-child){padding-bottom:32px}
 }
 
 /* «Rentesjekk i dag.»: det du betaler i dag ved siden av det nye lånet. Telefon: tegningen over overskriften; fra 768 px står den
