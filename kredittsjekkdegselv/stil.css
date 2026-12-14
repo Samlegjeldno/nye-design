@@ -40,22 +40,24 @@ figure{margin:0}
 
 /* ── toppen ─────────────────────────────────────────────────────────────────────────────── */
 /* hvit topp (designrunde 3): logoordet «Kredittsjekk» (#3185FC, logoen endres ikke) står 3,6:1 mot hvitt og bare 2,9:1 mot himmelen */
+/* Som WordPress-toppen (Bendik 14.12.2026: «mer lik slik den er i dag, bare ennå bedre»): logoen til venstre, menyen helt til høyre,
+   de samme fire punktene. Roligere enn før: 16/500 i blekk, siden du er på i merkeblått med en strek under (ingen pille), 44 px klikkflate. */
 .topp{background:var(--papir);position:relative;z-index:30}
-.topp-inn{max-width:var(--bredde);margin:0 auto;padding:12px var(--gutter);min-height:76px;display:flex;align-items:center;gap:18px}
+.topp-inn{max-width:var(--bredde);margin:0 auto;padding:14px var(--gutter);min-height:80px;display:flex;align-items:center;gap:16px}
 .logo{display:flex;align-items:center;min-height:44px;margin-right:auto;flex:none}
-.logo img{width:auto;height:32px}
-.meny ul{display:flex;gap:4px}
-.meny a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:var(--blekk);text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}
-.meny a:hover{background:var(--himmel)}
-.meny a[aria-current]{color:var(--lenke)}
+.logo img{width:auto;height:34px}
+.meny ul{display:flex;gap:2px}
+.meny a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:12px;color:var(--blekk);text-decoration:none;font-weight:500;font-size:16px;
+  white-space:nowrap;text-decoration-thickness:2px;text-underline-offset:10px}
+.meny a:hover{color:var(--merke-dyp);text-decoration-line:underline;text-decoration-color:var(--himmel)}
+.meny a[aria-current]{color:var(--merke-dyp);text-decoration-line:underline;text-decoration-color:var(--merke)}   /* samme vekt, så punktene ikke flytter seg fra side til side */
 .meny .meny-innlogging{display:none}
-.topp .topp-innlogging{display:flex;gap:8px;flex:none}
-.topp .topp-innlogging{display:grid;grid-template-columns:1fr 1fr}
+.topp .topp-innlogging{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
 .topp-innlogging .knapp{min-height:48px;padding:0 18px;border-radius:14px}
 .topp-innlogging .knapp-vipps{box-shadow:none}
 .topp-innlogging .knapp-vipps img{height:22px;width:auto;margin-top:5px}
 .topp-innlogging .knapp-bankid img{height:18px;width:auto}
-.meny-knapp{display:none;width:48px;height:48px;border:0;border-radius:14px;background:var(--himmel);color:var(--blekk);align-items:center;justify-content:center;cursor:pointer;flex:none}
+.meny-knapp{display:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--himmel);color:var(--blekk);align-items:center;justify-content:center;cursor:pointer;flex:none}
 .meny-knapp .ik-lukke{display:none}
 .meny-knapp[aria-expanded=true] .ik-aapne{display:none}
 .meny-knapp[aria-expanded=true] .ik-lukke{display:block}
@@ -64,30 +66,34 @@ figure{margin:0}
 }
 /* PC: toppen følger med når man ruller, og knappeparet i den vises først når heroens knappepar er rullet ut av syne (app.js setter
    .skjul-par mens det står i vinduet), så første skjerm ikke har fire innloggingsknapper. Samme knapper, skjema og data-plassering="header".
-   Designrunde 4: menyen står rett etter logoen og paret ytterst til høyre, så menyen står på samme sted på alle sider (før ble den
-   forskjøvet 320,5 px mens paret var skjult, og flyttet seg sidelengs mellom forsiden og undersidene). Paret skjules bare når skript
-   kjører (@media (scripting:enabled)); uten skript står det (bygget setter .skjul-par i HTML-en, og ingen ville tatt den bort). */
+   Paret står foran menyen (maler.topp), og plassen holdes av også mens det er skjult, så menyen står helt til høyre og på samme sted på
+   alle sider og i alle tilstander (designrunde 4: menyen skal ikke flytte seg sidelengs). Paret skjules bare når skript kjører
+   (@media (scripting:enabled)); uten skript står det (bygget setter .skjul-par i HTML-en, og ingen ville tatt den bort). */
 @media (min-width:1100px){
-  html{scroll-padding-top:100px}
+  html{scroll-padding-top:104px}
   .topp{position:sticky;top:0}
   .topp.flyter{box-shadow:0 12px 26px -20px rgba(12,26,58,.5)}
-  .topp .logo{margin-right:clamp(16px,2.2vw,36px)}
-  .topp .topp-innlogging{margin-left:auto}
+  .topp .meny{margin-left:clamp(8px,1.2vw,18px)}
 }
 @media (min-width:1100px) and (scripting:enabled){.topp.skjul-par .topp-innlogging{opacity:0;visibility:hidden}}
 @media (min-width:1100px) and (prefers-reduced-motion:no-preference){
   .topp{transition:box-shadow .2s}
   .topp-innlogging{transition:opacity .2s,visibility .2s}
 }
+/* telefon: menyknappen helt til høyre, og menyen ruller ned som et ark fra toppen (samme hvite flate, så toppen og menyen er ett ark),
+   med resten av siden dempet bak. Dempingen er arkets skygge, kappet over arkets overkant så toppen ikke dempes. */
 @media (max-width:860px){
+  .topp-inn{min-height:68px;padding-block:10px}
   .meny-knapp{display:flex}
   .logo img{height:28px}
-  .meny{display:none;position:absolute;left:var(--gutter);right:var(--gutter);top:calc(100% - 6px);background:#fff;border-radius:22px;padding:12px;
-    box-shadow:0 24px 48px -24px rgba(12,26,58,.5)}
+  .meny{display:none;position:absolute;left:0;right:0;top:100%;background:var(--papir);border-radius:0 0 24px 24px;padding:4px var(--gutter) 20px;
+    box-shadow:0 0 0 100vmax rgba(12,26,58,.34);clip-path:inset(0 -100vmax -100vmax -100vmax)}
   .meny-knapp[aria-expanded=true] ~ .meny,.topp.aapen .meny{display:block}
   .meny ul{flex-direction:column;gap:2px}
   .meny a{font-size:18px;min-height:52px;padding:0 14px}
-  .meny .meny-innlogging{display:grid;gap:10px;margin-top:10px;padding:4px}
+  .meny a:hover,.meny a[aria-current]{text-decoration-line:none}
+  .meny a[aria-current]{background:var(--himmel)}
+  .meny .meny-innlogging{display:grid;gap:10px;margin-top:14px}
   .meny-innlogging .knapp{width:100%}
 }
 @media (max-width:380px){.logo img{height:24px}}
@@ -709,6 +715,286 @@ body.har-klebrig .fot-kopi{padding-bottom:110px}
   .tabell{padding:14px 12px}.tabell table,.tabell figcaption{font-size:14px}.tabell th,.tabell td{padding-right:10px}
   .kalk-svar{grid-template-columns:minmax(0,1fr)}.kalk-kort output{font-size:26px}.kalk-kort{padding:16px 16px}
 }
+
+/* ═══ DESIGNRUNDE 6 «PLAKATEN» (14.12.2026, Bendik: «siden er alt for kjedelig … helt smashing»). Valgt framfor «Spalten» og «Indeksen». Hvert kapittel åpner med en plakat i full bredde: et kjempetall,
+   H2 i displaystørrelse og svarsetningen, på en av tre flater fra paletten (blekk, merkeblått, himmel) som går på omgang. Teksten under
+   leses rolig på hvitt i én kolonne, uten kort rundt seg (Kjell 11.12.2026). Introen på forsiden er korte plakater i full bredde. Tallet er
+   det samme data-nr som før (aria-hidden), ingen nye ord. Ligger sist, så den vinner over designrunde 5 der de møtes. */
+:root{--b-kol:var(--tekst);--b-luft:clamp(56px,7vw,112px);--b-merke-lys:#8FB3FF;--b-merke-tall:#5C8DF0;--b-himmel-lys:#EEF3FE}
+
+/* ── seksjonene fyller bredden; innholdet står i kolonnen ─────────────────────────────────────── */
+html main > :is(.sek,.sitat-baand):not(.kilde-sek,.forf-sek,.start-band),html .kapitler > .sek{width:100%;margin:0;padding:0}
+html main > .sek:not(.kilde-sek,.forf-sek,.start-band) > .sek-inn,html .kapitler > .sek > .sek-inn{max-width:none;margin:0}
+html main > .sek:not(.kilde-sek,.forf-sek,.start-band) .sek-inn > :not(.sek-hode),
+html .kapitler > .sek .sek-inn > :not(.sek-hode){width:min(100% - 2 * var(--kant),var(--b-kol));margin-inline:auto}
+
+/* ── kapittelplakaten ─────────────────────────────────────────────────────────────────────────── */
+html main > .sek:not(.intro,.kilde-sek,.forf-sek,.start-band) .sek-hode,html .kapitler > .sek .sek-hode{
+  --pk:max(var(--kant),(100% - var(--b-kol)) / 2);
+  position:relative;margin:0;padding:var(--b-luft) var(--pk) clamp(44px,5.4vw,84px);
+  background:var(--blekk);color:#fff}
+html main > .sek:not(.intro,.kilde-sek,.forf-sek,.start-band) .sek-hode + *,html .kapitler > .sek .sek-hode + *{margin-top:clamp(40px,4.6vw,64px)}
+html main > .sek:not(.intro,.kilde-sek,.forf-sek,.start-band),html .kapitler > .sek{padding-bottom:var(--b-luft)}
+/* tre flater på omgang: blekk, merkeblått, himmel */
+html main > .sek:not(.intro,.kilde-sek,.forf-sek,.start-band):nth-child(3n+1) .sek-hode,html .kapitler > .sek:nth-child(3n+2) .sek-hode{background:var(--merke)}
+html main > .sek:not(.intro,.kilde-sek,.forf-sek,.start-band):nth-child(3n+2) .sek-hode,html .kapitler > .sek:nth-child(3n) .sek-hode{background:var(--himmel);color:var(--blekk)}
+html main > .sek .sek-hode :is(h2,h3,h4,.faq-tittel){color:inherit}
+html main > .sek:not(.intro) .sek-hode :is(h2,h3,h4,h5,h6),html main > .sek .sek-hode .faq-tittel,html .kapitler > .sek .sek-hode :is(h3,h4){
+  --fs:clamp(34px,3.4vw + 12px,64px);font-size:var(--fs);line-height:1.04;letter-spacing:-.022em;font-weight:760;max-width:20ch}
+html .kapitler > .sek .sek-hode :is(h3,h4){max-width:18ch}
+html main > .sek .sek-hode .svar{font-size:clamp(19px,.7vw + 14px,24px);line-height:1.5;margin-top:clamp(18px,2vw,26px);max-width:none}
+html main > .sek .sek-hode .svar strong{font-weight:560}
+/* kjempetallet: henger i margen til venstre for kolonnen på PC, over overskriften på telefon */
+html main > .sek .sek-hode .kap-nr{margin:0 0 18px}
+html main > .sek .sek-hode .kap-nr::before{width:auto;height:auto;border-radius:0;background:none;display:block;
+  font-size:clamp(64px,5vw + 30px,148px);font-weight:300;letter-spacing:-.05em;line-height:.78;color:var(--b-merke-tall)}
+html main > .sek:not(.intro,.kilde-sek,.forf-sek,.start-band):nth-child(3n+1) .sek-hode .kap-nr::before{color:var(--b-merke-lys)}
+html main > .sek:not(.intro,.kilde-sek,.forf-sek,.start-band):nth-child(3n+2) .sek-hode .kap-nr::before{color:var(--merke)}
+@media (min-width:1180px){
+  html main > .sek .sek-hode .kap-nr{position:absolute;right:calc(100% - var(--pk) + 40px);top:calc(var(--b-luft) + 4px);margin:0}
+  html main > .sek .sek-hode .kap-nr::before{font-size:clamp(96px,8vw,150px);text-align:right}
+}
+/* lenker og fokus på de mørke flatene */
+html main > .sek .sek-hode a{color:inherit}
+html main > .sek .sek-hode,html .kapitler > .sek .sek-hode{container-type:inline-size}
+html main > .sek .sek-hode .o,html .kapitler > .sek .sek-hode .o{font-size:min(var(--fs),calc(100cqi / (var(--ord) * .54)))!important}   /* plakatens tunge vekt er bredere enn .o regner med */
+html main > .sek .sek-hode :focus-visible{outline-color:currentColor}
+
+/* ── introen på forsiden: korte plakater, overskriften stor og teksten i kolonnen under ───────────── */
+html main > .sek.intro{padding:var(--b-luft) 0;background:#fff}
+html main > .sek.intro .sek-hode{width:min(100% - 2 * var(--kant),var(--b-kol));margin:0 auto 28px}
+html main > .sek.intro .sek-hode :is(h2,h3){--fs:clamp(32px,3.2vw + 14px,64px);font-size:var(--fs);line-height:1.04;letter-spacing:-.022em;font-weight:760;max-width:20ch}
+html main > .sek.intro .intro-tekst{font-size:clamp(17px,.3vw + 16px,19px)}
+/* heroen er blekk, så introen starter på hvitt: hvitt, himmel, merkeblått, hvitt, himmel, (sitatet i blekk), hvitt, himmel */
+html main > .sek.intro:nth-child(3 of .intro){background:var(--merke);color:#fff}
+html main > .sek.intro:is(:nth-child(2 of .intro),:nth-child(5 of .intro),:nth-child(7 of .intro)){background:var(--himmel)}
+html main > .sek.intro:nth-child(3 of .intro) :is(.sek-hode :is(h2,h3),.intro-tekst > p,.intro-tekst > ul > li){color:#fff}
+html main > .sek.intro:nth-child(3 of .intro) a:not(.knapp,.lenkeknapp){color:#fff}
+html main > .sek.intro:nth-child(3 of .intro) :focus-visible{outline-color:#fff}
+html main > .sek.intro:nth-child(3 of .intro) .lenkeknapp{background:#fff;color:var(--blekk)}
+/* knappeplata: himmel på hvitt og på de mørke flatene, hvit på himmelen (aldri boks i boks i samme farge) */
+html main > .sek.intro .cta{margin-top:32px}
+html main > .sek.intro .intro-foto{border-radius:24px;margin:28px 0}
+
+/* ── sitatet: en plakat i blekk, frasen i lys merkeblå ─────────────────────────────────────────── */
+html body main > .sitat-baand.sitat-baand{background:var(--blekk);color:#fff;padding:var(--b-luft) 0}
+html main > .sitat-baand .sitat{width:min(100% - 2 * var(--kant),var(--b-kol));margin:0 auto}   /* samme venstrekant som tekstkolonnen */
+html main > .sitat-baand .sitat blockquote{color:rgba(255,255,255,.8);font-size:clamp(19px,.8vw + 14px,26px);line-height:1.55}
+html main > .sitat-baand .sitat blockquote strong{font-size:inherit;line-height:inherit;letter-spacing:0;color:#fff;font-weight:700;
+  background:linear-gradient(transparent 60%,rgba(36,99,224,.7) 60%,rgba(36,99,224,.7) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone}   /* uthevet som med en tusj, samme størrelse */
+html main > .sitat-baand .sitat-merke{fill:var(--b-merke-tall);width:56px;height:42px;margin:0 0 24px}
+html main > .sitat-baand .sitat figcaption{margin:28px 0 0}
+html main > .sitat-baand .sitat .sitat-navn{color:#fff}
+html main > .sitat-baand .sitat-rolle{color:rgba(255,255,255,.72)}
+
+/* ── guidens start: merkeblå plakat, innholdslista som hvit tavle ───────────────────────────────── */
+html main > .guide-hode{background:var(--merke);color:#fff;margin:0;padding:var(--b-luft) var(--kant)}
+html main > .guide-hode .guide-hode-inn{max-width:var(--bred)}   /* guiden er et eget bånd, like bredt som plakatens ramme */
+html main > .guide-hode :is(h3,h4,.guide-ingress){color:#fff}
+html main > .guide-hode .guide-kicker{color:var(--himmel)!important}
+html main > .guide-hode .guide-tittel{--fs:clamp(40px,4vw + 14px,88px);letter-spacing:-.025em;line-height:1}
+html main > .guide-hode .guide-ingress{color:rgba(255,255,255,.88);max-width:62ch!important}
+html main > .guide-hode .toc{padding:clamp(20px,2.4vw,32px);border-radius:24px}
+html main > .guide-hode .guide-hode-inn{grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,40px)}
+html main > .guide-hode .toc a::before{background:var(--himmel);color:var(--merke-dyp)}
+html main > .kalk-sek.kalk-sek{margin-top:var(--b-luft);margin-bottom:var(--b-luft)}
+
+/* ── innholdet under plakaten ─────────────────────────────────────────────────────────────────── */
+html main > .sek .svar strong{font-weight:560}
+html main > .sek:not(.intro) .sek-inn > p:not(.mellomtittel,.kort-intro){font-size:clamp(17px,.3vw + 16px,19px)}
+/* listene: kvadratene i merkeblått, litt større */
+html main .punkter li{padding-left:30px}
+html main .punkter li::before{left:2px;top:.5em;width:12px;height:12px;border-radius:4px}
+/* stegene, tidslinjen og prosessen: store tall i merkeblått uten flis */
+html main .steg .nr,html main .prosess-steg .nr,html main .tidslinje .nr{background:none;color:var(--merke);font-size:30px;font-weight:300;letter-spacing:-.03em;width:auto;height:auto;justify-content:flex-start;transform:none}
+html main .steg li{grid-template-columns:40px minmax(0,1fr)}
+/* ikonkortene i teksten: ikonet i en merkeblå flis */
+html main .ikonkort:not(.ikonkort-merket) > li > .ikonplate{background:var(--merke);color:#fff;width:48px;height:48px;border-radius:14px}
+/* spørsmålene: hvite på himmel er dagens; her himmel på hvitt med plusset i blekk */
+html main .faq-ikon{background:var(--blekk)}
+
+/* ── telefon ──────────────────────────────────────────────────────────────────────────────────── */
+@media (max-width:720px){
+  :root{--b-luft:48px}
+  html main > .sek:not(.intro,.kilde-sek,.forf-sek,.start-band) .sek-hode,html .kapitler > .sek .sek-hode{padding:44px var(--kant) 36px}
+  html main > .sek:not(.intro) .sek-hode :is(h2,h3,h4,h5,h6),html main > .sek .sek-hode .faq-tittel{--fs:clamp(30px,7.4vw + 4px,38px);max-width:none}
+  html main > .sek .sek-hode .kap-nr::before{font-size:72px}
+  html main > .sek.intro .sek-hode :is(h2,h3){--fs:clamp(28px,6.6vw + 4px,34px)}
+  html main > .guide-hode .guide-tittel{--fs:clamp(36px,9vw,44px)}
+}
+@media (max-width:359px){
+  html main > .sek:not(.intro) .sek-hode :is(h2,h3,h4,h5,h6),html main > .sek .sek-hode .faq-tittel{--fs:26px}
+  html main > .sek.intro .sek-hode :is(h2,h3){--fs:25px}
+}
+
+/* ── heroen: ett kort alene midt på flaten, som WordPress-heroen (Bendik 14.12.2026: «samme layout som … i dag, bare gjør den bedre
+   det kortet som da står alene i midten») ─────────────────────────────────────────────────────────────────────────────────────────────
+   Flaten er merkeblå med lukkede ringer som stråler ut bak kortet (pynt i bakgrunnen, ingen grafikk ved siden av). Kortet er blekk med
+   dybde: kjempetittel i hvitt, undertittelen i lys merkeblå, hakene i en rett liste midt i, Vipps fylt og først, BankID i hvit ramme,
+   kildene og innloggingen i hvitt. Alt midtstilt. Samme elementer i samme rekkefølge som før. */
+:root{--b-hake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.6 3.6L17.5 8.7'/%3E%3C/svg%3E")}
+html .hero.hero-forside{position:relative;overflow:clip visible;
+  background:radial-gradient(56% 64% at 50% 34%,#3A76EA,rgba(58,118,234,0) 72%),var(--merke);
+  padding:clamp(0px,3.4vw - 20px,24px) calc(var(--gutter) - 48px) 0}
+html .hero.hero-forside .hero-inn{max-width:var(--bredde);padding:48px}   /* plass til de to ringene rundt kortet */
+html .hero.hero-forside .hero-kort{position:relative;max-width:900px;margin:0 auto;text-align:center;color:#fff;border-radius:34px;
+  padding:clamp(30px,4vw,60px) clamp(22px,5vw,72px) clamp(26px,3.4vw,48px);
+  background:radial-gradient(90% 60% at 50% 0%,rgba(36,99,224,.42),rgba(36,99,224,0) 70%),var(--blekk);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 0 0 22px rgba(255,255,255,.07),0 0 0 48px rgba(255,255,255,.04),
+    0 50px 90px -40px rgba(6,14,34,.75),0 18px 36px -24px rgba(6,14,34,.6)}   /* to lukkede ringer rundt kortet, som et ekko */
+html .hero-forside h1{--fs:clamp(44px,4.6vw + 22px,100px);color:#fff;line-height:.98;letter-spacing:-.025em;font-weight:780}
+html .hero-forside .hero-under{--fs:clamp(20px,1vw + 14px,29px);color:var(--b-merke-lys);font-weight:560;margin-top:12px}
+html .hero-forside .hero-haker{margin:22px auto 0;width:fit-content;max-width:100%;flex-direction:column;align-items:flex-start;gap:8px}
+html .hero-forside .hero-haker li{color:#fff;font-size:17px;font-weight:600}
+html .hero-forside .hero-haker .hake{width:24px;height:24px;padding:5px;border-radius:50%;background:var(--merke);color:#fff;stroke-width:2.8}
+html .hero-forside .innlogging{justify-content:center;margin-top:26px}
+html .hero-forside .innlogging .knapp{width:min(300px,calc(50% - 6px));min-height:62px}
+html .hero-forside .knapp-vipps{box-shadow:0 18px 36px -16px rgba(255,91,36,.85)}
+html .hero-forside .knapp-bankid{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+html .hero-forside .knapp-bankid:hover{background:rgba(255,255,255,.08)}
+html .hero-forside .knapp-bankid img,html .hero-forside .merker img{filter:brightness(0) invert(1)}
+html .hero-forside .merker img{opacity:.8}
+html .hero-forside .hero-logoer{justify-content:center;gap:12px clamp(32px,5vw,64px);margin-top:24px}
+html .hero-forside .logogruppe{align-items:center}
+html .hero-forside .logogruppe p,html .hero-forside .samtykke{color:rgba(255,255,255,.72)}
+html .hero-forside .samtykke{margin:18px auto 0;max-width:600px}
+html .hero-forside .samtykke a{color:#fff}
+html .hero-forside :focus-visible{outline-color:#fff}
+/* «Hvorfor Vipps?» rett under kortet, på den merkeblå flaten */
+html .hero-forside + .hero-fot{background:var(--merke);padding:clamp(40px,4vw,64px) var(--gutter) clamp(36px,3.6vw,56px)}
+html .hero-forside + .hero-fot .hero-vipps{color:rgba(255,255,255,.84)}
+html .hero-forside + .hero-fot .hero-vipps :is(h3,h4,h5,h6){color:#fff}
+html .hero-forside:has(+ .hero-fot){padding-bottom:clamp(18px,2vw,28px)}
+@media (max-width:720px){
+  html .hero.hero-forside{padding:6px calc(var(--gutter) - 6px) 4px}
+  html .hero.hero-forside .hero-inn{padding:6px}
+  html .hero.hero-forside .hero-kort{border-radius:28px;padding:26px 18px 22px;
+    box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 0 0 6px rgba(255,255,255,.08),0 30px 60px -30px rgba(6,14,34,.7)}
+  html .hero-forside + .hero-fot{padding-top:24px}
+  html .hero-forside h1{--fs:clamp(40px,11.4vw,48px)}
+  html .hero-forside .hero-under{--fs:18px;margin-top:8px}
+  html .hero-forside .hero-haker{margin-top:16px;gap:6px}
+  html .hero-forside .hero-haker li{font-size:15px}
+  html .hero-forside .hero-haker .hake{width:22px;height:22px;padding:4.5px}
+  html .hero-forside .innlogging{margin-top:20px}
+  html .hero-forside .innlogging .knapp{width:100%;min-height:58px}
+  html .hero-forside .hero-logoer{flex-direction:column;align-items:center;gap:12px;margin-top:18px}
+  html .hero-forside + .hero-fot .hero-vipps{font-size:14px}
+}
+@media (max-width:359px){html .hero.hero-forside .hero-kort{padding:22px 14px 18px}}
+
+/* ── innloggingsboksen i teksten: en blekk-plate med seglet i hjørnet ───────────────────────────
+   Tittelen stor og hvit, knappene med hele navnet sitt («Logg inn med» står i knappen fra før, nå synlig), Vipps fylt og BankID i hvit
+   ramme. Kildene (Creditsafe, Gjeldsregisteret) står igjen i hvitt; BankID- og Vipps-merket i raden gjentok knappene rett over og er
+   skjult for øyet (clip, alt-teksten står). */
+html main .cta{background:radial-gradient(80% 120% at 50% 0%,rgba(36,99,224,.38),rgba(36,99,224,0) 70%),var(--blekk);color:#fff;border-radius:26px;
+  grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:20px;padding:clamp(24px,3.2vw,36px);margin:40px 0}
+html main .cta .cta-tekst{color:#fff;font-size:clamp(21px,.8vw + 15px,26px);font-weight:760;letter-spacing:-.015em;max-width:none!important;text-wrap:balance}
+html main .cta .innlogging{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:560px}
+html main .cta .knapp{min-height:58px;padding:0 18px;border-radius:15px;font-size:17px;gap:8px}
+html main .cta .knapp > span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+html main .cta .knapp-vipps{border:0;box-shadow:0 14px 28px -14px rgba(255,91,36,.9)}
+html main .cta .knapp-vipps img{height:22px;margin-top:4px}
+html main .cta .knapp-bankid{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+html main .cta .knapp-bankid img{height:18px;filter:brightness(0) invert(1)}
+html main .cta .merker.merker-rolig{justify-content:center;margin:0;gap:28px;--lh:20px}
+html main .cta .merker img{filter:brightness(0) invert(1);opacity:.7}
+html main .cta .merker li:has(:is(.logo-bankid,.logo-bankid-stor,.logo-vipps)){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);min-height:0}
+html main .cta :focus-visible{outline-color:#fff}
+@container (max-width:470px){html main .cta .innlogging{grid-template-columns:minmax(0,1fr)}}
+
+/* ── lenkeknappen: en rolig sekundærknapp i himmel (hvit på himmelen), pila i merkeblått; aldri sterkere enn Vipps ─────────────── */
+html main .lenkeknapp{background:var(--himmel);color:var(--blekk);box-shadow:none;min-height:50px;padding:0 20px;border-radius:14px;font-weight:700;gap:12px}
+html main .lenkeknapp .ikon{color:var(--merke)}
+html main .lenkeknapp:hover{background:var(--blekk);color:#fff}
+html main .lenkeknapp:hover .ikon{color:#fff}
+html main > .sek.intro:is(:nth-child(2 of .intro),:nth-child(5 of .intro),:nth-child(7 of .intro)) .lenkeknapp:not(:hover){background:#fff}
+html main .lenkeknapp .ikon{transition:translate .2s}
+html main .lenkeknapp:hover .ikon{translate:3px 0}
+
+
+/* ── pusserunden (Bendik 14.12.2026: «ALT MÅ VÆRE SYMMETRISK OG FINT MED SPACING OSV») ───────────────────────────────────────────── */
+/* innholdslistene i to spalter: rutenett som fylles nedover (1–10 i den første, resten i den andre), og alle rader like høye (1fr),
+   så ingen nabo lager hull; tallet står midt på første tekstlinje. Antall rader = halvparten av punktene, rundet opp. */
+@media (min-width:760px){
+  html main :is(.guide-hode,.start-band) .toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;column-gap:clamp(24px,3vw,48px)}
+  html main :is(.guide-hode,.start-band) .toc li{display:grid}
+  html main :is(.guide-hode,.start-band) .toc a{align-items:start;padding:8px 0;line-height:1.35}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(3)){grid-template-rows:repeat(2,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(4)){grid-template-rows:repeat(2,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(5)){grid-template-rows:repeat(3,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(6)){grid-template-rows:repeat(3,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(7)){grid-template-rows:repeat(4,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(8)){grid-template-rows:repeat(4,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(9)){grid-template-rows:repeat(5,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(10)){grid-template-rows:repeat(5,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(11)){grid-template-rows:repeat(6,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(12)){grid-template-rows:repeat(6,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(13)){grid-template-rows:repeat(7,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(14)){grid-template-rows:repeat(7,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(15)){grid-template-rows:repeat(8,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(16)){grid-template-rows:repeat(8,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(17)){grid-template-rows:repeat(9,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(18)){grid-template-rows:repeat(9,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(19)){grid-template-rows:repeat(10,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(20)){grid-template-rows:repeat(10,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(21)){grid-template-rows:repeat(11,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(22)){grid-template-rows:repeat(11,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(23)){grid-template-rows:repeat(12,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(24)){grid-template-rows:repeat(12,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(25)){grid-template-rows:repeat(13,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(26)){grid-template-rows:repeat(13,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(27)){grid-template-rows:repeat(14,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(28)){grid-template-rows:repeat(14,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(29)){grid-template-rows:repeat(15,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(30)){grid-template-rows:repeat(15,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(31)){grid-template-rows:repeat(16,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(32)){grid-template-rows:repeat(16,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(33)){grid-template-rows:repeat(17,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(34)){grid-template-rows:repeat(17,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(35)){grid-template-rows:repeat(18,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(36)){grid-template-rows:repeat(18,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(37)){grid-template-rows:repeat(19,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(38)){grid-template-rows:repeat(19,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(39)){grid-template-rows:repeat(20,1fr)}
+html main :is(.guide-hode,.start-band) .toc ol:has(> li:first-child:nth-last-child(40)){grid-template-rows:repeat(20,1fr)}
+}
+html main .toc a{align-items:start;line-height:1.35}
+html main .toc a::before{margin-top:calc((1.35em - 30px) / 2 + 2px)}   /* +2 px: midt på x-høyden, ikke på linjeboksen */
+/* sammenlikningstabellen: like brede kolonner, markeringen av vår kolonne dekker den fra topp til bunn med lik polstring */
+@media (min-width:721px){   /* under 721 px stables tabellen (rad for rad), og der gjelder ikke kolonnebreddene */
+  html main .tabell:has(.anbefalt) table{table-layout:fixed}
+  html main .tabell:has(.anbefalt) :is(thead,tbody) > tr > :first-child{width:26%}
+  html main .tabell:has(.anbefalt) tbody th{font-size:16px}
+  html main .tabell:has(.anbefalt) thead th{font-size:14px;line-height:1.35}
+}
+html main .tabell:has(.anbefalt) thead :is(th,td){vertical-align:top;padding-top:12px;padding-bottom:12px}
+html main .tabell:has(.anbefalt) :is(th,td).anbefalt{padding-left:14px;padding-right:14px}
+html main .tabell:has(.anbefalt) tbody tr:last-child :is(th,td){padding-bottom:12px}
+html main .tabell:has(.anbefalt) tbody tr:last-child .anbefalt{border-radius:0 0 12px 12px}
+/* faktorkortene: etikettene på samme linje på tvers av kortene (subgrid), lik polstring */
+@media (min-width:760px){
+  html main .faktorer{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+  html main .faktorer > .faktor:not(.avgjorende){display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
+  html main .faktorer > .faktor:not(.avgjorende) > .kort-tittel{margin:6px 0 0}
+}
+html main .faktor{padding:24px}
+html main .faktor .faktor-rad{margin-top:16px}
+/* seksjonene etter kapitlene: samme luft (--b-luft) mellom alt, kildene og forfatteren i samme kolonne som teksten */
+html body main > :is(.kilde-sek,.forf-sek){margin-top:0;margin-bottom:var(--b-luft)}
+html body main > .forf-sek:has(+ .slutt){margin-bottom:var(--b-luft)}
+html main > .sek .faq{width:min(100% - 2 * var(--kant),var(--b-kol))}
+/* forfatterboksen: lik polstring rundt, teksten helt ut, kontaktlenkene med luft og trykkflate */
+html main .forf{padding:clamp(24px,3vw,36px)}
+html main .forf :is(p,.forf-bio p){max-width:none}
+html main .forf-topp{margin-bottom:20px}
+html main .forf-kontakt{margin-top:18px;line-height:1.5}
+html main .forf-kontakt a{display:inline-block}
+html main .forf-kontakt br{display:none}
+html main .forf-kontakt{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+/* lenkeknappen: raden er like høy som knappen (ingen grunnlinjeluft under) */
+html main .lenkeknapp-rad{display:flex}
+@container (max-width:470px){html main .cta .innlogging{grid-template-columns:minmax(0,1fr)}}
 
 /* fokuspunkt per bilde (ansiktene, regnet av bygg.py) */
 .fk-044618fe{object-position:51% 41%}.fk-0587b014{object-position:50% 50%}.fk-1b8a4e90{object-position:50% 50%}.fk-4bd56a02{object-position:50% 50%}.fk-50118bd2{object-position:63% 47%}.fk-63adf990{object-position:50% 50%}.fk-929d97bb{object-position:50% 50%}.fk-94afd605{object-position:50% 50%}.fk-d3a2c591{object-position:50% 50%}.fk-da180d84{object-position:37% 19%}.fk-e39855af{object-position:50% 50%}.fk-f92fb6e8{object-position:50% 50%}.fk-fde38340{object-position:50% 50%}
