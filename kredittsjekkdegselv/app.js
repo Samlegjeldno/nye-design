@@ -29,7 +29,7 @@
     var pc = window.matchMedia('(min-width: 1100px)');
     var flyt = function () { topp.classList.toggle('flyter', pc.matches && window.scrollY > 4); };
     window.addEventListener('scroll', flyt, {passive: true}); flyt();
-    var par = topp.querySelector('.topp-innlogging');
+    var par = topp.querySelector('.topp-sok');
     if (heroPar && par && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (oppf) {
         oppf.forEach(function (o) { topp.classList.toggle('skjul-par', o.isIntersecting); });
@@ -144,9 +144,13 @@
   panel.appendChild(kilde.querySelector('ol').cloneNode(true));
   d.body.appendChild(bar);
   var knapp = bar.querySelector('.kapbar-knapp'), nrEl = bar.querySelector('.kapbar-nr'), titEl = bar.querySelector('.kapbar-tittel'),
-      fyll = bar.querySelector('.kapbar-fremdrift span'), panelLenker = Array.prototype.slice.call(panel.querySelectorAll('a'));
+      panelLenker = Array.prototype.slice.call(panel.querySelectorAll('a'));
   var topp = d.querySelector('.topp'), slutt = d.querySelector('main .slutt') || d.querySelector('.fot');
   var aktiv = -1, venter = false;
+  // posisjonen og fremdriften settes i et eget stilark, ikke som inline stil i markupen (riggen: ingen style-attributter)
+  var ark = d.createElement('style'); d.head.appendChild(ark);
+  ark.sheet.insertRule('.kapbar{}', 0); ark.sheet.insertRule('.kapbar-fremdrift > span{}', 1);
+  var regBar = ark.sheet.cssRules[0].style, regFyll = ark.sheet.cssRules[1].style;
   function lukk() { bar.classList.remove('aapen'); knapp.setAttribute('aria-expanded', 'false'); }
   knapp.addEventListener('click', function () {
     var a = !bar.classList.contains('aapen'); bar.classList.toggle('aapen', a); knapp.setAttribute('aria-expanded', a ? 'true' : 'false');
@@ -156,7 +160,7 @@
   function oppdater() {
     venter = false;
     var tt = (topp && getComputedStyle(topp).position === 'sticky') ? Math.max(0, topp.getBoundingClientRect().bottom) : 0;
-    bar.style.top = tt + 'px';
+    regBar.setProperty('top', tt + 'px');
     var bunnBar = tt + bar.offsetHeight;
     var linje = window.innerHeight * 0.35, hode = function (s) { return (s.querySelector('.sek-hode h2, .sek-hode h3, .sek-hode .faq-tittel') || s).getBoundingClientRect().top; };
     // runde 9: linja kommer først når overskriften i første kapittel har passert, og bytter kapittel når overskriften passerer 35 % ned
@@ -173,7 +177,7 @@
     }
     var f = seks[0].getBoundingClientRect().top, s = (slutt ? slutt.getBoundingClientRect().top : d.body.getBoundingClientRect().bottom);
     var p = Math.max(0, Math.min(1, (bunnBar - f) / Math.max(1, s - f)));
-    fyll.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    regFyll.setProperty('transform', 'scaleX(' + p.toFixed(4) + ')');
   }
   function planlegg() { if (!venter) { venter = true; requestAnimationFrame(oppdater); } }
   window.addEventListener('scroll', planlegg, {passive: true});
