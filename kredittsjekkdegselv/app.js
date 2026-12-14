@@ -119,3 +119,66 @@
     });
   }
 })();
+
+/* Innholdslista i høyre spalte på PC (designrunde 7, energirunden): fra 1100 px står den samme lista klebrig til høyre for teksten når
+   lista i teksten er rullet forbi, med kapitlet man er i markert. Den skyves opp før sluttkortet (dekker aldri det eller bunnen), og viker
+   mens en bred tabell eller et bredt kort passerer under den. Bare på sider med innholdsliste; under 1100 px skjer ingenting. */
+(function () {
+  var d = document, kilde = d.querySelector('main .guide-hode .toc, main .start-band .toc');
+  if (!kilde || !('IntersectionObserver' in window) || !window.matchMedia) return;
+  var mq = window.matchMedia('(min-width:1100px)');
+  var lenker = Array.prototype.slice.call(kilde.querySelectorAll('a[href^="#"]'));
+  var seksjoner = lenker.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
+  if (seksjoner.some(function (s) { return !s; })) return;
+  var rail = d.createElement('nav');
+  rail.className = 'rail';
+  rail.setAttribute('aria-hidden', 'true');           // en kopi av lista i teksten; skjermlesere og tastatur bruker den
+  var kopi = kilde.cloneNode(true);
+  kopi.removeAttribute('aria-labelledby');
+  Array.prototype.forEach.call(kopi.querySelectorAll('[id]'), function (e) { e.removeAttribute('id'); });
+  Array.prototype.forEach.call(kopi.querySelectorAll('a'), function (a) { a.setAttribute('tabindex', '-1'); });
+  rail.appendChild(kopi);
+  d.body.appendChild(rail);
+  var railLenker = Array.prototype.slice.call(kopi.querySelectorAll('a[href^="#"]'));
+  var slutt = d.querySelector('main .slutt') || d.querySelector('.fot');
+  var brede = Array.prototype.slice.call(d.querySelectorAll('main :is(.tabell,.faktorer,.ikonkort-merket,.tolister,.graf,.tallkort,.kalk-sek > .sek-inn,.intro-foto)'));
+  var aktiv = -1, synlige = {}, venter = false, TOPP = 120;
+  function marker(i) {
+    if (i === aktiv) return; aktiv = i;
+    railLenker.forEach(function (a, k) { a.classList.toggle('naa', k === i); });
+    var a = railLenker[i], liste = kopi.querySelector('ol');
+    if (a && liste.scrollHeight > liste.clientHeight + 1) liste.scrollTop = Math.max(0, a.offsetTop - liste.clientHeight / 2);
+  }
+  var io = new IntersectionObserver(function (oppf) {
+    oppf.forEach(function (o) { synlige[seksjoner.indexOf(o.target)] = o.isIntersecting; });
+    var i = -1; for (var k = 0; k < seksjoner.length; k++) if (synlige[k]) { i = k; break; }
+    if (i < 0) {                                       // ingen seksjon krysser lesebåndet: den siste som har passert toppen
+      for (k = 0; k < seksjoner.length; k++) if (seksjoner[k].getBoundingClientRect().top < window.innerHeight * 0.35) i = k;
+    }
+    if (i >= 0) marker(i);
+  }, {rootMargin: '-34% 0px -60% 0px'});
+  seksjoner.forEach(function (s) { io.observe(s); });
+  function plasser() {
+    venter = false;
+    if (!mq.matches) { rail.classList.remove('synlig'); return; }
+    var kol = seksjoner[0].querySelector('.sek-inn') || seksjoner[0];
+    var x = kol.getBoundingClientRect().left;
+    rail.style.left = Math.round(x + 640 + 80) + 'px';
+    var etterLista = kilde.getBoundingClientRect().bottom < TOPP;
+    var h = rail.offsetHeight, bunn = slutt ? slutt.getBoundingClientRect().top - 32 : Infinity;
+    var skyv = Math.min(0, bunn - (TOPP + h));
+    rail.style.transform = 'translateY(' + Math.round(skyv) + 'px)';
+    var r0 = TOPP + skyv, r1 = r0 + h, under = false;
+    for (var k = 0; k < brede.length; k++) {
+      var b = brede[k].getBoundingClientRect();
+      if (b.width > 680 && b.bottom > r0 - 16 && b.top < r1 + 16) { under = true; break; }
+    }
+    rail.classList.toggle('synlig', etterLista && r1 > TOPP + 40);
+    rail.classList.toggle('viker', under);
+  }
+  function planlegg() { if (!venter) { venter = true; requestAnimationFrame(plasser); } }
+  window.addEventListener('scroll', planlegg, {passive: true});
+  window.addEventListener('resize', planlegg);
+  if (mq.addEventListener) mq.addEventListener('change', planlegg);
+  plasser();
+})();
