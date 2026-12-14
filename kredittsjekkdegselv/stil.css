@@ -168,20 +168,26 @@ figure{margin:0}
 .hero-forside .innlogging{justify-content:center}
 .hero-forside .innlogging .knapp{width:min(312px,calc(50% - 6px))}
 .hero-forside .samtykke{max-width:600px;margin:16px auto 0}
-.hero-forside .hero-haker{gap:8px 28px;margin-top:18px}
-.hero-forside .hero-haker li{gap:7px;font-weight:600}
+/* forsiden som WordPress-heroen (Bendik 14.12.2026): ett kort uten bilde. De tre hakene i en liste med hakene i samme loddlinje, tynn
+   hake i merkefargen (ingen fylt sirkel), så knappene. Rett under knappene logoradene: kildene og innloggingen side om side på PC
+   (begge tekstene på én linje), under hverandre på telefon. Så «Hvorfor Vipps?» og samtykket i samme finskrift (14/400 blekk-2). */
+.hero-forside .hero-haker{flex-direction:column;align-items:flex-start;width:fit-content;max-width:100%;margin:20px auto 0;gap:6px}
+.hero-forside .hero-haker li{gap:8px;font-weight:600}
 .hero-forside .hero-haker .hake{width:20px;height:20px;padding:0;border-radius:0;background:none;color:var(--merke);stroke-width:2.6}
-/* får de to ikke plass på én rad (de trenger 652 px), står de under hverandre med hakene i samme loddlinje, i stedet for to midtstilte rader */
-@container (max-width:659px){.hero-forside .hero-haker{flex-direction:column;align-items:flex-start;width:fit-content;max-width:100%;margin-inline:auto;gap:6px}}
-/* kildene: samme finskrift som samtykket over (14/400), så bunnen av kortet er én rolig sone; tekst og logoer på én rad fra 720 px */
-.hero-kilder{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 20px;margin-top:16px}
-.hero-kilder p{font-size:14px;line-height:1.45;color:var(--blekk-2);margin:0;text-wrap:balance}
-.hero-kilder .merker-kilder{--lh:21px}
-/* bildet står i samme kolonne som kortet (designrunde 4: kortet var 820 og bildet 1180 px, kantene fluktet ikke), og utsnittet starter
-   rett over håret, så ansiktene står i den delen som når første skjerm (de tre ansiktene ligger mellom 31 og 77 % av høyden i fila) */
-.hero-forside{padding-bottom:0;background:linear-gradient(var(--himmel) calc(100% - var(--hav)),var(--papir) 0)}   /* bildet står på sømmen: himmelen slutter midt i det */
-.hero-foto{max-width:var(--kort);margin:clamp(12px,1.4vw,20px) auto 0;border-radius:var(--r-kort);overflow:hidden}
-.hero-foto img{width:100%;height:auto;aspect-ratio:864/380;object-fit:cover;object-position:50% 47%}
+.hero-logoer{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px clamp(32px,6cqi,56px);margin-top:18px}
+.logogruppe{display:flex;flex-direction:column;align-items:center}
+.logogruppe p{font-size:14px;line-height:1.45;color:var(--blekk-2);margin:0}
+.hero-logoer .merker{--lh:21px}
+/* «Hvorfor Vipps?» rett under kortet, på himmelen (maler.hvorfor_vipps: utenfor heroen, avsnittet sier «raskt») */
+.hero-forside:has(+ .hero-fot){padding-bottom:clamp(16px,1.8vw,24px)}
+.hero-forside .hero-kort{position:relative;z-index:1}   /* skyggen males over himmelen i seksjonen under, ellers kappes den i sømmen */
+.hero-fot{background:var(--himmel);padding:0 var(--gutter) clamp(40px,5vw,64px)}
+.hero-vipps{max-width:560px;margin:0 auto;font-size:15px;line-height:1.5;color:var(--blekk-2);text-align:center;text-wrap:balance}
+.hero-vipps :is(h3,h4,h5,h6),.hero-vipps p{display:inline;margin:0;font-size:inherit;line-height:inherit}
+.hero-vipps :is(h3,h4,h5,h6){font-weight:700;color:var(--blekk);letter-spacing:0}
+/* bildet av rådgiverne i seksjonen «Hvem er vi …» (sto under hero-kortet til 14.12.2026); utsnittet starter rett over håret */
+.intro-foto{margin:0 0 1em;border-radius:var(--r-plate);overflow:hidden}
+.intro-foto img{width:100%;height:auto;aspect-ratio:864/380;object-fit:cover;object-position:50% 47%}
 
 /* artiklene: kortet til venstre, bildet til høyre (to spalter fra 1024 px) */
 .hero-artikkel .hero-inn{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
@@ -303,22 +309,6 @@ main > :is(.sek,.tillit,.sitat-baand,.guide-hode,.kalk-sek,.rapport-tall,.kapitl
 .sitat-baand .sitat .sitat-navn{color:var(--blekk);font-weight:700}
 .sitat-baand .sitat-rolle{color:var(--blekk-2)}
 
-/* forsidens plate under bildet (Bendik 14.12.2026: logoene var «presentert rotete»): én himmelplate i bildets bredde, 20 px under det
-   (samme mellomrom som mellom kortet og bildet), alt midtstilt som kortet over. To rader: innloggingen med BankID og Vipps på én linje,
-   og «Hvorfor Vipps?» som innfelt overskrift i avsnittet. To typekombinasjoner: 16/700 blekk (innloggingen og «Hvorfor Vipps?») og
-   16/400 blekk-2. Ingen ikonplater, ingen spalter, kildene står i heroen, og «En tjeneste levert av Zen Finans AS.» er tatt ut
-   (maler.FJERNET: heroen sier det). */
-.tillit{background:var(--himmel);container-type:inline-size;text-align:center}
-:is(main,.kapitler) > .tillit{width:min(100% - 2 * var(--gutter),var(--kort));margin-top:clamp(12px,1.4vw,20px);
-  padding:clamp(22px,2.8vw,32px) clamp(20px,4vw,48px);border-radius:var(--r-kort)}   /* samme bredde, radius og mellomrom som bildet over */
-.tillit p,.tillit :is(h3,h4,h5,h6){font-size:16px;line-height:1.55}
-.tillit-inn{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 22px}
-.tillit-inn p{margin:0;font-weight:700;color:var(--blekk)}
-.tillit .merker-tillit{--lh:clamp(19px,6.4cqi,24px)}
-.tillit-vipps{max-width:620px;margin:12px auto 0;font-size:16px;line-height:1.55;color:var(--blekk-2);text-wrap:balance}
-.tillit-vipps :is(h3,h4,h5,h6),.tillit-vipps p{display:inline;margin:0}
-.tillit-vipps :is(h3,h4,h5,h6){font-weight:700;color:var(--blekk);letter-spacing:0}
-@media (max-width:720px){.tillit-vipps{max-width:30em}}
 .ikonplate{display:inline-flex;width:52px;height:52px;border-radius:16px;background:var(--merke);color:#fff;align-items:center;justify-content:center;flex:none}
 .ikonplate .ikon{width:26px;height:26px}
 
@@ -671,8 +661,7 @@ body.har-klebrig .fot-kopi{padding-bottom:110px}
   .bevis{font-size:15px;margin-bottom:12px}
   .hero-forside .bevis{display:flex;justify-content:center;align-items:center;gap:7px;text-align:left;margin-bottom:10px}
   .hero-forside .bevis .hake{width:24px;height:24px;padding:4.5px}
-  .hero-foto{border-radius:24px}
-  .hero-foto img{aspect-ratio:4/3}
+  .intro-foto img{aspect-ratio:4/3}
   .hero-bilde{border-radius:24px}
   .hero-artikkel .innlogging .knapp{flex:1 1 100%}
   .tabell .stolpe{max-width:none}
@@ -684,7 +673,7 @@ body.har-klebrig .fot-kopi{padding-bottom:110px}
    midtstilt som én enhet. Før sto haken på linje én og linje to var bredere (kritikken 03.12.2026). 12,7 em = 190,5 px: plass til den
    lengste linja med 2 px å gå på (13 em ga enheten 3 px skjevt), ikke til «Over en million kredittsjekker» (206 px). Haken over teksten ble prøvd og kostet 28 px foran knappene. */
 @media (max-width:400px){.hero-forside .bevis span{max-width:12.7em}}
-@media (max-width:720px){.hero-forside .hero-haker{margin-top:16px;gap:6px}.hero-forside .hero-haker li{font-size:clamp(13.5px,calc((100cqi - 26px) / 19.6),15px)}
+@media (max-width:720px){.hero-forside .hero-haker{margin-top:16px;gap:5px}.hero-forside .hero-haker li{font-size:clamp(13.5px,calc((100cqi - 26px) / 19.6),15px)}
   .hero-forside .hero-haker li span{max-width:none;text-wrap:pretty}.hero-forside .hero-haker .hake{width:19px;height:19px}}
 /* stegene og tidslinjen på smal telefon: nummeret over teksten, så lange ord («kredittopplysningsforetakene») får hele bredden
    (i to spalter var tekstspalta 178 px på 320 px skjerm, og ordet gikk ut av kortet) */
