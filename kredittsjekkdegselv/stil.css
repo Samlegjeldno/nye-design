@@ -1640,6 +1640,211 @@ html main > .sek.intro-sammenlikn .intro-tekst > p:not(:first-child)::before{pos
   html main > .sek.intro-sammenlikn .intro-tekst > p:not(:first-child)::before{width:40px;height:40px;border-radius:12px;background-size:22px}
 }
 
+/* ═══ RUNDE 9 (blind kritikk: første skjerm 6, resten 4) ══════════════════════════════════════════════════════════════════════════ */
+:root{--t-band:clamp(34px,2.4vw + 20px,56px)}   /* båndoverskriftene: under H1 (85) og over H2 (46) */
+
+/* 7 hierarkiet: 85 px bare i heroens H1; båndoverskriftene 56 px med løsere sperring */
+html body :is(.slutt-tittel,.guide-tittel):not(#x),html main > .sek.intro-utsagn .sek-hode :is(h2,h3){--fs:var(--t-band);font-size:var(--fs);letter-spacing:-.02em;line-height:1.05}
+html main > .sek.intro-utsagn .sek-hode :is(h2,h3){max-width:24ch}
+html main .guide-ingress{line-height:1.65}
+html .hero h1{line-height:1.08}
+html .hero .ingress{line-height:1.65}
+
+/* 1 guiden på PC: tallet hengende i venstre marg ved H2, hvert tredje kapittel i et tonet bånd, lister/steg/tabeller i 860 */
+@media (min-width:1100px){
+  html main .sek-hode:has(> .kap-nr){position:relative}
+  html main .sek-hode > .kap-nr{position:absolute;right:calc(100% + 28px);top:0;margin:0}
+  html main .sek-hode > .kap-nr::before{font-size:var(--t-xl);font-weight:var(--v1);color:var(--merke);line-height:1.08;letter-spacing:-.02em}
+}
+html main > .sek:not(.intro):not(.kilde-sek):not(.forf-sek):not(.start-band):nth-child(3n){background:var(--himmel);padding-top:var(--luft);padding-bottom:var(--luft)}
+html main > .sek:not(.intro):not(.kilde-sek):not(.forf-sek):not(.start-band):nth-child(3n) + .sek{padding-top:var(--luft)}
+html main > .sek:nth-child(3n):not(.intro) :is(.cta:not(.cta-mork),.tabell,.faq details,.skalaliste,.tolister > div,.sjekkliste,.faktor:not(.avgjorende),.ikonkort-merket li,.toc){background:#fff}
+html main .sek-inn > :is(.punkter,.steg,.prosess,.tidslinje,.tabell,.ikonkort,.sjekkliste,.skalaliste,.tolister,.faktorer){max-width:var(--innhold)}
+@media (min-width:960px){
+  html main .sek-inn > .punkter:has(> li:nth-child(4)){display:block;columns:2;column-gap:48px}
+  html main .sek-inn > .punkter:has(> li:nth-child(4)) > li{break-inside:avoid;margin-bottom:10px}
+  html main .sek-inn > .ikonkort:not(.ikonkort-merket):has(> li:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:24px}
+}
+/* mobil: tallet på egen linje over H2 (ikke foran), og ingen balansering av linjene */
+@media (max-width:1099px){
+  html main .sek-hode > .kap-nr{float:none;display:block;margin:0 0 6px}
+  html main .sek-hode > .kap-nr::before{font-size:var(--t-s);font-weight:var(--v3);color:var(--merke-dyp);letter-spacing:.04em}
+}
+html main .sek-hode :is(h2,h3){text-wrap:wrap}
+
+/* 9 svarsetningen: 19 px halvfet med en blå strek til venstre, så den leses som svaret */
+html main .sek-hode > .svar{font-size:var(--t-m);line-height:1.55;border-left:3px solid var(--merke);padding-left:18px;margin-top:18px}
+html main .sek-hode > .svar strong{font-weight:var(--v2)}
+html main .sek-hode:has(> .kap-nr) > .svar{font-size:var(--t-m)}
+
+/* 2 introen: ingen halvtomme høyrekolonner */
+/* «Gratis hjelp …»: teksten i lesekolonnen, innloggingen som kompakt stripe under (tittel og knapper samlet midt på) */
+@media (min-width:960px){
+  html main > .sek.intro.intro-delt > .sek-inn{display:block;max-width:var(--innhold)}
+  html main > .sek.intro.intro-delt .intro-tekst{display:block}
+  html main > .sek.intro.intro-delt .sek-inn > :not(#x),html main > .sek.intro.intro-delt .intro-tekst > :not(#x){margin-inline:auto;max-width:var(--tekst)}
+  html main > .sek.intro.intro-delt .intro-tekst > .cta{max-width:var(--innhold)!important;margin-top:36px;align-self:auto;padding:28px;box-shadow:none;border-radius:var(--r-stor)}
+}
+/* innloggingsstripa (bredde 860): tittelen og knappene som én samlet gruppe midt på, ingen hull imellom */
+/* innloggingsboksene i teksten: i komponentbredden, tittelen over og knappene samlet midt under (aldri et hull mellom tittel og knapper) */
+html main .sek-inn > .cta,html main .sek .intro-tekst > .cta{max-width:var(--innhold)!important}
+html main .sek .cta{grid-template-columns:minmax(0,1fr)!important;justify-items:center;text-align:center}
+html main .sek .cta .innlogging{width:min(100%,570px)}
+html main .sek .cta .merker{justify-content:center!important}
+/* «Hvilke opplysninger …»: venstre spalte overskrift og tre avsnitt; høyre spalte scorekortet (toppstilt med overskriften),
+   de to korte avsnittene og innloggingen, så spaltene blir omtrent like høye */
+html main > .sek.intro-skala .intro-side{display:flex;flex-direction:column;gap:24px;margin-top:28px}
+html main > .sek.intro-skala .intro-side > p{margin:0;color:var(--blekk-2)}
+html main > .sek.intro-skala .intro-side > .cta{margin:0}
+@media (min-width:960px){
+  html main > .sek.intro-skala > .sek-inn{align-items:start;grid-template-rows:auto 1fr}
+  html main > .sek.intro.intro-skala .intro-tekst{display:block;grid-column:1;grid-row:2}
+  html main > .sek.intro-skala .sek-hode{grid-column:1;grid-row:1}
+  html main > .sek.intro-skala .intro-side{grid-column:2;grid-row:1 / span 2;margin-top:0}
+  html main > .sek.intro-skala .intro-side > .intro-objekt.skala{max-width:none;margin:0}
+  html main > .sek.intro-skala .intro-side > .cta .innlogging{width:100%;grid-template-columns:minmax(0,1fr)!important}
+}
+/* «Hvem er vi …»: bildet i venstre spalte i hele høyden, ingressen og resten av teksten i høyre */
+@media (min-width:960px){
+  html main > .sek.intro-bilde .sek-hode{grid-column:1 / -1}
+  html main > .sek.intro-bilde .intro-tekst > p:first-child{grid-column:2;grid-row:2;font-size:var(--t-l);margin-bottom:20px}
+  html main > .sek.intro-bilde .intro-tekst > .intro-foto{grid-column:1;grid-row:2 / span 4}
+  html main > .sek.intro-bilde .intro-tekst > p:not(:first-child){grid-column:2}
+}
+
+/* 3 heroen: kildelogoene i egne farger og litt større */
+html .hero-forside .hero-kilder .merker img{filter:none;opacity:1}
+html .hero-forside .hero-kilder .merker{--lh:28px}
+
+/* 5 bunnen: logoen midt på som én enhet, og større (den lille linja under er en del av logoen) */
+html .fot-merke .logo{margin:0 auto 16px;justify-content:center}
+html .fot-merke .logo img{height:36px}
+
+/* 6 bredder: kapittellinja i komponentbredden; kalkulatorens felt fyller boksen, «Se effekten» fylt */
+.kapbar-inn{max-width:calc(var(--innhold) + 2 * var(--gutter))}
+html main .kalk-kropp{max-width:none}
+html main .kalk .kalk-knapp{background:var(--blekk);color:#fff;box-shadow:none}
+html main .kalk .kalk-knapp:hover{background:var(--merke-dyp)}
+
+/* 8 lange avsnitt venstrestilt i en midtstilt spalte; overskriftene kan stå midt på */
+html main > .sek.intro-utsagn .intro-tekst > p,html main > .sek.intro-tillit .intro-tekst > p{text-align:left;max-width:600px;margin-inline:auto}
+html main > .guide-hode .guide-ingress{text-align:left;font-size:var(--t-m);max-width:600px!important;margin-inline:auto}
+
+/* 10 faktorkortene: ett kort per rad i hele bredden (ingen tekster side om side med ulikt antall linjer), lik polstring i det mørke */
+html main .faktorer{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:12px;max-width:var(--tekst)!important}
+html main .faktorer > .faktor,html main .faktorer > .faktor.avgjorende{display:block!important;grid-row:auto!important;grid-column:auto!important;padding:24px 28px!important}
+html main .faktorer > .faktor > *{padding:0!important;margin-left:0!important}
+html main .faktor p{max-width:none!important}
+html main .faktor .faktor-rad{margin-top:12px}
+html main .faktor-merke{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-s);letter-spacing:.04em;color:var(--blekk-2)}
+html main .faktor-merke::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--merke)}
+html main .faktor.avgjorende .faktor-merke{color:rgba(255,255,255,.75)}
+html main .faktor.avgjorende .faktor-merke::before{background:#8FB3FF}
+
+/* 11 kapittellinja slankere */
+.kapbar-inn{min-height:44px}
+.kapbar-knapp{min-height:34px;padding:0 12px}
+.kapbar-fremdrift{height:2px}
+html{scroll-padding-top:68px}
+@media (min-width:1100px){html{scroll-padding-top:140px}}
+
+/* 12 innloggingsboksene varierer: lys stripe annenhver gang, mørk boks annenhver gang (samme knapper og plassering) */
+html main > .sek:not(.intro):nth-child(odd of .sek:not(.intro):has(.cta)) .cta{background:var(--blekk);color:#fff}
+html main > .sek:not(.intro):nth-child(odd of .sek:not(.intro):has(.cta)) .cta .cta-tekst{color:#fff}
+html main > .sek:not(.intro):nth-child(odd of .sek:not(.intro):has(.cta)) .cta .knapp-bankid{box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+html main > .sek:not(.intro):nth-child(odd of .sek:not(.intro):has(.cta)) .cta .merker img{filter:brightness(0) invert(1);opacity:.75}
+/* tabellene: flate eller tonet kant, aldri hvitt på hvitt */
+html main .tabell{background:var(--himmel)}
+html main > .sek:nth-child(3n):not(.intro) .tabell{background:#fff;box-shadow:inset 0 0 0 1px rgba(36,99,224,.18)}
+/* kildelinja under en tabell i samme form som tabellens egen */
+html main .sek-inn > p.tabell-kilde{font-size:var(--t-s);color:var(--blekk-2);margin-top:-12px}
+/* tabellen på telefon: kompakt, etikett og verdi på samme linje */
+@media (max-width:720px){
+  html main .tabell.stabel td{display:grid!important;grid-template-columns:minmax(min-content,2fr) minmax(0,3fr);gap:12px;align-items:baseline;padding:4px 0}
+  html main .tabell.stabel td .celle{justify-self:start;text-align:left;overflow-wrap:anywhere}
+  html main .tabell.stabel td:has(.ja,.nei){grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  html main .tabell.stabel td:has(.ja,.nei) .celle{justify-self:end}
+  html main .tabell.stabel:has(.anbefalt) td:not(:has(.ja,.nei)){display:block!important}
+  html main .tabell.stabel:has(.anbefalt) td:not(:has(.ja,.nei))::before{margin-bottom:2px}
+  html main .tabell.stabel td::before{display:block;margin:0}
+  html main .tabell.stabel tbody tr{padding:8px 0}
+  html main .tabell.stabel tbody th{padding:6px 0 2px}
+}
+
+/* MINDRE */
+html main > .sitat-baand .sitat blockquote strong{background:none;padding:0;border-radius:0}
+html main > .sek.intro-sammenlikn .intro-tekst > p:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A56C8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3.5h7l4 4v13H7z'/%3E%3Cpath d='M14 3.5v4h4M10 12h5M10 15.5h5'/%3E%3C/svg%3E")}
+@media (max-width:720px){
+  html main .ikonkort:not(.ikonkort-merket) > li{grid-template-columns:32px minmax(0,1fr)!important;column-gap:12px}
+  html main .ikonkort:not(.ikonkort-merket) > li > .ikonplate{width:32px;height:32px;border-radius:10px}
+  html main .ikonkort:not(.ikonkort-merket) > li > .ikonplate .ikon{width:18px;height:18px}
+  html main .steg li,html main .prosess-steg li,html main .tidslinje li{grid-template-columns:1.5em minmax(0,1fr)!important;column-gap:10px}
+}
+.logo img{height:38px}
+@media (max-width:860px){.logo img{height:32px}}
+@media (max-width:380px){.logo img{height:28px}}
+.klebrig{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border-radius:20px 20px 0 0;box-shadow:0 -12px 32px -18px rgba(12,26,58,.45)}
+html main > .sek:not(.intro):nth-child(odd of .sek:not(.intro):has(.cta)) .cta{background:var(--blekk)!important}   /* den mørke varianten vinner også i et tonet bånd */
+
+/* ── runde 9, pussen etter første helsidegjennomgang ───────────────────────────────────────────────────────────────────────── */
+/* innloggingsboksene i kapitlene veksler: annenhver mørk og lys, talt blant kapitlene som har en (ikke etter seksjonens plass) */
+
+/* «Gratis hjelp …»: stripa i komponentbredden, som i kapitlene (lesekolonnen rundt avsnittene, ikke rundt stripa) */
+@media (min-width:960px){
+  html main > .sek.intro.intro-delt .sek-inn > .intro-tekst:not(#x){max-width:var(--innhold)}
+  html main > .sek.intro.intro-delt .intro-tekst > .cta:not(#x){max-width:var(--innhold)}
+  html main > .sek.intro.intro-delt .intro-tekst > .cta .innlogging:not(#x){width:min(100%,570px);grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+html main .lead{line-height:1.65}
+
+/* faktorkortene: samme luft mellom radene i det mørke kortet som i de lyse */
+html main .faktorer > .faktor > .kort-tittel{margin-top:6px!important}
+html main .faktorer > .faktor > .faktor-rad{margin-top:14px!important}
+
+/* kildelinja under en tabell: inne i tabellens egen plate, i samme form som tabellens kildelinje */
+html main .tabell .tabell-kilde{font-size:var(--t-s);line-height:1.5;color:var(--blekk-2);margin:6px 0 0;max-width:none}
+html main .tabell .tabell-kilde em{font-style:normal}
+@media (max-width:720px){html main .tabell .tabell-kilde{color:var(--blekk)}}
+
+/* tekst og liste side om side på PC (bare der maler.py har regnet ut at spaltene blir omtrent like høye) */
+html main > .sek.sidestilt .sek-inn > :is(.sek-tekst,.sek-side):not(#x){max-width:var(--tekst)}
+html main > .sek.sidestilt .sek-side > :is(.ikonkort,.punkter,.kort-intro,.mellomtittel){max-width:none}
+html main > .sek.sidestilt .sek-tekst > p:last-child{margin-bottom:0}
+@media (min-width:1100px){
+  html main > .sek.sidestilt > .sek-inn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);grid-template-rows:auto 1fr;column-gap:48px;max-width:var(--innhold);margin-inline:auto}
+  html main > .sek.sidestilt .sek-inn > :not(#x){max-width:none;margin-inline:0}
+  html main > .sek.sidestilt .sek-hode{grid-column:1;grid-row:1}
+  html main > .sek.sidestilt .sek-hode > :is(h2,h3,.svar){max-width:none}
+  html main > .sek.sidestilt .sek-inn > .sek-tekst{grid-column:1;grid-row:2;margin:0}
+  html main > .sek.sidestilt .sek-inn > .sek-side{grid-column:2;grid-row:1 / span 2;align-self:center;margin:0}
+  html main > .sek.sidestilt .sek-side > :is(.ikonkort,.punkter){display:grid;grid-template-columns:minmax(0,1fr)!important;gap:20px;columns:auto;margin:0}
+  html main > .sek.sidestilt .sek-side > :is(.kort-intro,.mellomtittel){margin:0 0 16px}
+}
+
+/* prosessen («Hele prosessen …»): en tonet plate i komponentbredden med store nummersirkler; teksten i lesbar bredde */
+html main .sek-inn > .prosess:not(#x){max-width:var(--innhold);background:var(--himmel);border-radius:var(--r-stor);padding:40px 44px}
+html main > .sek:nth-child(3n):not(.intro) .sek-inn > .prosess{background:#fff}
+html main .prosess > h3{max-width:none;margin:0 0 24px}
+html main .prosess-steg{margin:0}
+html main .prosess-steg li{grid-template-columns:44px minmax(0,1fr)!important;column-gap:20px!important;align-items:start!important;padding-bottom:26px}
+html main .prosess-steg li:last-child{padding-bottom:0}
+html main .prosess-steg .nr{grid-row:1 / span 2!important;display:flex!important;align-items:center;justify-content:center;width:44px!important;height:44px!important;border-radius:50%!important;
+  background:var(--merke)!important;color:#fff!important;font-size:17px;font-weight:var(--v3);line-height:1;margin:0!important}
+html main .prosess-steg li > .kort-tittel{margin:10px 0 4px}
+html main .prosess-steg li > p:not(.kort-tittel){max-width:640px}
+@media (max-width:720px){
+  html main .sek-inn > .prosess:not(#x){padding:24px 18px;border-radius:var(--r)}
+  html main .prosess-steg li{grid-template-columns:36px minmax(0,1fr)!important;column-gap:14px!important}
+  html main .prosess-steg .nr{width:36px!important;height:36px!important}
+  html main .prosess-steg li > .kort-tittel{margin-top:6px}
+}
+/* 360-telefoner: ingressen med brødtekstens linjehøyde skjøv knappene i artikkelheroen under folden på de lengste ingressene */
+@media (max-width:380px){
+  html .hero:not(.hero-forside) .hero-kort .ingress{font-size:18px;margin-top:12px}
+  html .hero:not(.hero-forside) .hero-kort .hero-valg{margin-top:18px}
+}
+
 /* fokuspunkt per bilde (ansiktene, regnet av bygg.py) */
 .fk-044618fe{object-position:51% 41%}.fk-0587b014{object-position:50% 50%}.fk-1b8a4e90{object-position:50% 50%}.fk-4bd56a02{object-position:50% 50%}.fk-50118bd2{object-position:63% 47%}.fk-63adf990{object-position:50% 50%}.fk-929d97bb{object-position:50% 50%}.fk-94afd605{object-position:50% 50%}.fk-d3a2c591{object-position:50% 50%}.fk-da180d84{object-position:37% 19%}.fk-e39855af{object-position:50% 50%}.fk-f92fb6e8{object-position:50% 50%}.fk-fde38340{object-position:50% 50%}
 /* lengste ord i overskriftene (bygg.py) */

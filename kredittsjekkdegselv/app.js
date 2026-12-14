@@ -158,11 +158,13 @@
     var tt = (topp && getComputedStyle(topp).position === 'sticky') ? Math.max(0, topp.getBoundingClientRect().bottom) : 0;
     bar.style.top = tt + 'px';
     var bunnBar = tt + bar.offsetHeight;
-    var vis = kilde.getBoundingClientRect().bottom < tt && (!slutt || slutt.getBoundingClientRect().top > bunnBar + 40);
+    var linje = window.innerHeight * 0.35, hode = function (s) { return (s.querySelector('.sek-hode h2, .sek-hode h3, .sek-hode .faq-tittel') || s).getBoundingClientRect().top; };
+    // runde 9: linja kommer først når overskriften i første kapittel har passert, og bytter kapittel når overskriften passerer 35 % ned
+    var vis = hode(seks[0]) <= linje && (!slutt || slutt.getBoundingClientRect().top > bunnBar + 40);
     bar.classList.toggle('synlig', vis);
     if (!vis) { lukk(); return; }
     var i = 0;
-    for (var k = 0; k < seks.length; k++) if (seks[k].getBoundingClientRect().top <= bunnBar + 32) i = k;
+    for (var k = 0; k < seks.length; k++) if (hode(seks[k]) <= linje) i = k;
     if (i !== aktiv) {
       aktiv = i;
       nrEl.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
