@@ -121,21 +121,6 @@
 })();
 
 
-/* Heroens knapp (designrunde 8): «Kredittsjekk deg selv» viser valget Vipps/BankID på stedet, og fokus går til Vipps. Uten skript er
-   valget synlig fra start (stil.css), så ingen står fast. Knappene i valget er de samme skjemaknappene som før. */
-(function () {
-  var cta = document.querySelector('[data-hero-cta]');
-  if (!cta) return;
-  var valg = document.getElementById(cta.getAttribute('aria-controls'));
-  if (!valg) return;
-  cta.addEventListener('click', function () {
-    valg.classList.add('aapen');
-    cta.setAttribute('aria-expanded', 'true');
-    cta.classList.add('borte');
-    var forste = valg.querySelector('button');
-    if (forste) forste.focus({preventScroll: true});
-  });
-})();
 
 /* Kapittellinja (designrunde 8, erstatter høyrespalten): når innholdslista i teksten er rullet forbi, står en smal linje øverst med
    tallet og tittelen på kapitlet man leser og en fremdriftslinje. «Innhold» åpner hele lista i et panel. Samme på alle bredder; den

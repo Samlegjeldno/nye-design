@@ -1297,13 +1297,7 @@ html .hero-forside .hero-kilder p{color:var(--blekk-2);font-size:var(--t-s)}
 html .hero-forside .hero-kilder .merker{--lh:24px;flex-wrap:nowrap;justify-content:center;gap:28px}
 html .hero-forside .hero-haker{margin:28px auto 0}
 html .hero-forside .hk-handling{margin-top:32px}
-/* knappen: fylt merkeblå (oransje er Vipps sin), like høy som heroknappene ellers */
-.knapp-cta{display:none}
-html.js .knapp-cta{display:inline-flex;background:var(--merke);color:#fff;min-height:60px;padding:0 40px;border-radius:var(--r-knapp);
-  font-size:var(--t-m);font-weight:var(--v3);box-shadow:0 16px 30px -18px rgba(36,99,224,.9)}
-html.js .knapp-cta:hover{background:var(--merke-dyp)}
-html.js .knapp-cta.borte{display:none}
-html.js .hero-valg:not(.aapen){display:none}
+/* knappeparet (runde 8c): Vipps og BankID synlige i kortet, side om side på PC og stablet på telefon */
 html .hero-valg{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
 html .hero-valg-tittel{margin:0;font-size:var(--t-s);font-weight:var(--v2);color:var(--blekk-2)}
 html .hero-forside .hero-valg .innlogging{margin-top:0;justify-content:center}
@@ -1312,8 +1306,7 @@ html .hero-forside .samtykke{max-width:704px;margin:22px auto 0;text-wrap:balanc
 /* artiklene: knappen og valget i kortet, venstrestilt som teksten der */
 html .hero-artikkel .hero-valg{align-items:stretch}
 html .hero-artikkel .hero-valg .innlogging{margin-top:0}
-html .hero-artikkel .hk-cta,html .hero-artikkel .knapp-cta{align-self:flex-start}
-html .hero-artikkel .hero-kort > .knapp-cta,html .hero-artikkel .hero-kort > .hero-valg{margin-top:24px}
+html .hero-artikkel .hero-kort > .hero-valg{margin-top:24px}
 /* heroene uten bilde (om oss, kontakt, personvern, 404): smalt kort midt på, som forsiden */
 html .hero-artikkel.uten-bilde:not(.hero-liste) .hero-kort{max-width:800px;margin-inline:auto;text-align:center;align-items:center}
 html .hero-artikkel.uten-bilde:not(.hero-liste) .byline{justify-content:center}
@@ -1397,7 +1390,9 @@ html .hero-artikkel.uten-bilde:not(.hero-liste) .byline{width:100%}   /* forfatt
   html .hero-forside .hero-kilder .merker{--lh:20px}
   html .hero-forside .hero-haker{margin-top:16px}
   html .hero-forside .hk-handling{margin-top:18px}
-  html.js .knapp-cta{min-height:56px}
+  html .hero-forside .hero-valg{gap:8px}
+  html .hero-forside .hero-valg .innlogging{gap:10px}
+  html .hero-forside .hero-valg .knapp{min-height:54px}
 }
 /* portrettets hvite ring innenfor sin egen boks (kant, ikke skygge), og lik luft over tittelen og under finskriften i forsidekortet */
 html main .forf-bilde{box-shadow:0 22px 40px -22px rgba(12,26,58,.5);border:6px solid #fff}
@@ -1429,6 +1424,221 @@ html .fot-gruppe{display:flex;flex-direction:column;align-items:center}
 html .fot-gruppe ul{display:flex;flex-wrap:wrap;justify-content:center;column-gap:32px;row-gap:0}
 html .fot-kopi{text-align:center}
 html main :is(.guide-hode,.start-band) .toc:not(.toc-to) li:last-child,html .kapbar-panel li:last-child{justify-self:auto!important}   /* i én spalte står også siste punkt på linje med resten */
+/* runde 8c: på de minste telefonene (til 380 px) får undertittelen og kildeteksten plass på én linje (13 px innrykk), og linja over
+   knappene står bare for skjermlesere, så begge knappene står over folden på 360 × 640 også med en stripe på 50 px */
+@media (max-width:380px){
+  html .hero-forside .hero-kort{padding:22px 13px 12px}
+  html .hero-forside .hero-valg-tittel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  html .hero-forside .hero-kilder,html .hero-forside .hero-haker{margin-top:14px}
+  html .hero-forside .hk-handling{margin-top:16px}
+}
+/* artiklenes hero på PC: kortet litt bredere enn bildet, så Vipps og BankID står side om side (to knapper med navnet i trenger 570 px) */
+@media (min-width:1024px){html .hero-artikkel:not(.uten-bilde):not(.hero-rapport) .hero-inn{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}}
+@container (min-width:570px){html .hero-artikkel .innlogging{grid-template-columns:repeat(2,minmax(0,1fr))!important}html .hero-artikkel .innlogging .knapp{padding:0 12px}}
+
+/* ── runde 8d: forfatterkortet ───────────────────────────────────────────────────────────────────────────────────────────────────
+   Mørkt kort (blekk) med portrettet i full høyde til venstre, navnet stort, bioen, merkene ved avsnittet som nevner Creditsafe og
+   Gjeldsregisteret, siste setning som sitat og kontakten som to brikker. På telefon: portrettet øverst i full bredde, resten under.
+   Tre typekombinasjoner: navnet (XL/750), sitatet (L/750) og alt annet (19/400). */
+html main .forf-sek .sek-inn > .forf{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:stretch;gap:0;max-width:var(--innhold);
+  padding:0;background:var(--blekk);color:#fff;border-radius:var(--r-stor);overflow:hidden;box-shadow:0 30px 60px -36px rgba(12,26,58,.6)}
+html main .forf .forf-portrett{margin:0;padding:14px 0 14px 14px;min-height:100%}
+html main .forf .forf-bilde{display:block;width:100%;height:100%;min-height:320px;border:0;border-radius:20px;object-fit:cover;object-position:50% 22%;box-shadow:none}
+html main .forf .forf-tekst{padding:44px 48px 44px 44px;display:flex;flex-direction:column;align-items:flex-start}
+html main .forf .forf-navn{font-size:var(--t-xl);font-weight:var(--v3);line-height:1.05;letter-spacing:-.02em;color:#fff;margin:0}
+html main .forf .forf-bio{order:0;margin:20px 0 0;max-width:none;width:100%}
+html main .forf .forf-bio p{font-size:var(--t-m);font-weight:var(--v1);color:rgba(255,255,255,.82);margin:0 0 14px;max-width:62ch}
+html main .forf .forf-bio p:last-of-type{margin-bottom:0}
+html main .forf .merker.forf-merker{--lh:22px;display:flex;justify-content:flex-start;gap:24px;margin:16px 0 0}
+html main .forf .forf-merker img{filter:brightness(0) invert(1);opacity:.8}
+html main .forf .forf-sitat{position:relative;margin:28px 0 0;padding:0 0 0 44px;font-size:var(--t-l);font-weight:var(--v3);line-height:1.35;color:#fff}
+html main .forf .forf-sitat::before{content:"\201C";position:absolute;left:0;top:-.12em;font-size:3em;line-height:1;color:var(--merke);font-weight:var(--v3)}
+html main .forf .forf-kontakt{order:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px 12px;margin:28px 0 0;text-align:left;
+  font-size:var(--t-m);font-weight:var(--v1);color:rgba(255,255,255,.82)}
+html main .forf .forf-kontakt-tittel{margin-right:4px}
+html main .forf .forf-brikke{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:var(--r-knapp);
+  background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:var(--v1)}
+html main .forf .forf-brikke .ikon{width:20px;height:20px;color:#8FB3FF}
+html main .forf .forf-brikke:hover{background:rgba(255,255,255,.18)}
+html main .forf :focus-visible{outline-color:#fff}
+@media (max-width:859px){
+  html main .forf-sek .sek-inn > .forf{grid-template-columns:minmax(0,1fr)}
+  html main .forf .forf-portrett{padding:12px 12px 0}
+  html main .forf .forf-bilde{height:auto;min-height:0;aspect-ratio:4/3;object-position:50% 25%}
+  html main .forf .forf-tekst{padding:26px 20px 28px}
+  html main .forf .forf-sitat{padding-left:36px}
+}
+/* portrettfila er et rundt bilde på hvitt, så portrettet er en stor sirkel med merkeblå ring ved siden av navnet (ikke et rektangel i
+   full høyde, der hvite hjørner ville vist); bioen, sitatet og kontakten under i hele kortets bredde, så ingen spalte står halvtom */
+html main .forf-sek .sek-inn > .forf{grid-template-columns:176px minmax(0,1fr);column-gap:32px;row-gap:0;align-items:center;padding:44px 48px 44px}
+html main .forf .forf-portrett{grid-column:1;grid-row:1;padding:4px;margin:0;min-height:0}
+html main .forf .forf-bilde{width:168px;height:168px;min-height:0;border-radius:50%;object-position:50% 50%;box-shadow:0 0 0 4px var(--merke)}
+html main .forf .forf-tekst{display:contents}
+html main .forf .forf-navn{grid-column:2;grid-row:1;align-self:center}
+html main .forf .forf-bio,html main .forf .forf-sitat,html main .forf .forf-kontakt{grid-column:1 / -1}
+html main .forf .forf-bio{margin-top:32px}
+html main .forf .forf-bio p{max-width:none}
+html main .forf .forf-kontakt{width:100%}
+@media (max-width:859px){
+  html main .forf-sek .sek-inn > .forf{grid-template-columns:minmax(0,1fr);padding:28px 20px 30px;justify-items:center}
+  html main .forf .forf-portrett{grid-column:1;grid-row:1;padding:4px}
+  html main .forf .forf-bilde{width:148px;height:148px;aspect-ratio:auto}
+  html main .forf .forf-navn{grid-column:1;grid-row:2;margin-top:16px;text-align:center}
+  html main .forf .forf-bio,html main .forf .forf-sitat,html main .forf .forf-kontakt{justify-self:stretch}
+  html main .forf .forf-bio{margin-top:20px}
+}
+
+/* ═══ RUNDE 8e: introen på forsiden med en egen form per seksjon (Bendik: «mer variasjon! det skal være gøy å bla gjennom») ═════════
+   Rytmen nedover: tekst og innloggingskort side om side (hvit) → ett stort utsagn (merkeblått) → to registre som møtes i ett punkt (hvit)
+   → kredittscoren fra 1 til 100 ved siden av teksten (himmel) → bildet stort ved teksten (hvit) → sitatet (blekk) → sammenlikning i to
+   kort (hvit) → tillitspanel med lås og innloggingsmerkene (himmel). Mettet farge tre ganger på forsiden: utsagnet, sitatet og guiden. */
+/* flatene og luften: bånd har luft på begge sider, og seksjonen etter et bånd får luft over seg */
+html main > .sek.intro:is(.intro-utsagn,.intro-skala,.intro-tillit){padding-top:var(--luft);padding-bottom:var(--luft)}
+html main > .sek.intro:is(.intro-utsagn,.intro-skala,.intro-tillit) + .sek{padding-top:var(--luft)}
+html main > .sek.intro.intro-utsagn{background:var(--merke);color:#fff}
+html main > .sek.intro:is(.intro-skala,.intro-tillit){background:var(--himmel)}
+html main > .sek.intro:is(.intro-skala,.intro-tillit) .cta{background:#fff}
+html main > .sek.intro .cta{margin:0}
+
+/* felles for de delte seksjonene (PC): rammebredde, to spalter, innholdet midt i høyden */
+@media (min-width:960px){
+  html main > .sek.intro:is(.intro-delt,.intro-registre,.intro-skala,.intro-bilde) > .sek-inn{display:grid;max-width:var(--ramme);column-gap:64px;align-items:center}
+  html main > .sek.intro:is(.intro-delt,.intro-registre,.intro-skala,.intro-bilde) .sek-inn > :not(#x),
+  html main > .sek.intro:is(.intro-delt,.intro-registre,.intro-skala,.intro-bilde) .intro-tekst > :not(#x){margin-inline:0;max-width:none}
+  html main > .sek.intro:is(.intro-delt,.intro-skala,.intro-bilde) .intro-tekst{display:contents}
+}
+
+/* 1 «Gratis hjelp …»: teksten til venstre, innloggingskortet til høyre */
+@media (min-width:960px){
+  html main > .sek.intro-delt > .sek-inn{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  html main > .sek.intro-delt .sek-hode{grid-column:1;grid-row:1}
+  html main > .sek.intro-delt .intro-tekst > p{grid-column:1}
+  html main > .sek.intro-delt .intro-tekst > .cta{grid-column:2;grid-row:1 / span 4;align-self:center;padding:36px 32px;border-radius:var(--r-stor);
+    box-shadow:0 30px 60px -36px rgba(12,26,58,.45)}
+}
+html main > .sek.intro-delt .cta .cta-tekst{font-size:var(--t-l)}
+
+/* 2 «Hos oss finner du …»: ett stort utsagn midt på merkeblått */
+html main > .sek.intro-utsagn > .sek-inn{text-align:center}
+html main > .sek.intro-utsagn .sek-hode{max-width:none}
+html main > .sek.intro-utsagn .sek-hode :is(h2,h3){--fs:var(--t-xxl);font-size:var(--fs);line-height:1;color:#fff;max-width:14ch;margin-inline:auto;letter-spacing:-.03em}
+html main > .sek.intro-utsagn .intro-tekst > p{color:rgba(255,255,255,.9)}
+html main > .sek.intro-utsagn .lenkeknapp-rad{justify-content:center}
+html main > .sek.intro-utsagn .lenkeknapp:not(:hover){background:#fff;color:var(--blekk)}
+html main > .sek.intro-utsagn .lenkeknapp:hover{background:var(--blekk);color:#fff}
+html main > .sek.intro-utsagn a:not(.lenkeknapp){color:#fff}
+html main > .sek.intro-utsagn :focus-visible{outline-color:#fff}
+
+/* 3 «Få oversikt …»: to registre (Creditsafe og Gjeldsregisteret) som møtes i ett punkt, til venstre for teksten */
+@media (min-width:960px){
+  html main > .sek.intro-registre > .sek-inn{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  html main > .sek.intro-registre .intro-objekt{grid-column:1;grid-row:1 / span 2}
+  html main > .sek.intro-registre .sek-hode{grid-column:2;grid-row:1}
+  html main > .sek.intro-registre .intro-tekst{grid-column:2;grid-row:2}
+}
+html main .reg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;align-items:center;background:var(--himmel);border-radius:var(--r-stor);
+  padding:28px;max-width:520px;width:100%;margin:32px auto 0;height:248px}
+html main .reg-fliser{display:flex;flex-direction:column;justify-content:space-around;height:100%}
+html main .reg-flis{display:flex;align-items:center;justify-content:center;height:72px;background:#fff;border-radius:18px;box-shadow:0 14px 28px -20px rgba(12,26,58,.45)}
+html main .reg-flis img{height:26px;width:auto}
+html main .reg-linjer{width:100%;height:100%;overflow:visible}
+html main .reg-linjer path{fill:none;stroke:var(--merke);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+html main .reg-punkt{display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:var(--merke);color:#fff;
+  box-shadow:0 0 0 8px rgba(36,99,224,.18)}
+html main .reg-punkt .ikon{width:36px;height:36px;stroke-width:2.6}
+@media (min-width:960px){html main .reg{margin:0}}
+
+/* 4 «Hvilke opplysninger …»: teksten til venstre, kredittscoren fra 1 til 100 til høyre, innloggingskortet i full bredde under */
+@media (min-width:960px){
+  html main > .sek.intro-skala > .sek-inn{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  html main > .sek.intro-skala .sek-hode{grid-column:1;grid-row:1}
+  html main > .sek.intro-skala .intro-tekst > p{grid-column:1}
+  html main > .sek.intro-skala .intro-objekt{grid-column:2;grid-row:1 / span 6}
+  html main > .sek.intro-skala .intro-tekst > .cta{grid-column:1 / -1;margin-top:24px}
+}
+html main .skala{display:flex;flex-direction:column;gap:22px;background:#fff;border-radius:var(--r-stor);padding:36px 32px;width:100%;max-width:520px;
+  margin:32px auto 0;box-shadow:0 30px 60px -36px rgba(12,26,58,.4)}
+html main .skala-logo img{height:28px;width:auto}
+html main .skala-bar{position:relative;display:block;height:18px;border-radius:9px;background:linear-gradient(90deg,#AFC5F3,var(--merke) 60%,var(--merke-dyp))}
+html main .skala-pek{position:absolute;left:78%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 6px var(--merke-dyp),0 10px 20px -8px rgba(12,26,58,.5)}
+html main .skala-ender{display:flex;justify-content:space-between}
+html main .skala-ender span::before{content:attr(data-tall);font-size:var(--t-xl);font-weight:var(--v3);color:var(--blekk);font-variant-numeric:lining-nums tabular-nums;line-height:1}
+@media (min-width:960px){html main .skala{margin:0}}
+
+/* 5 «Hvem er vi …»: første avsnitt under overskriften, så bildet stort til venstre for resten av teksten */
+@media (min-width:960px){
+  html main > .sek.intro-bilde > .sek-inn{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
+  html main > .sek.intro-bilde .sek-hode{grid-column:1 / -1}
+  html main > .sek.intro-bilde .intro-tekst > p:first-child{grid-column:1 / -1;max-width:var(--tekst)!important;font-size:var(--t-l);margin-bottom:28px}
+  html main > .sek.intro-bilde .intro-tekst > .intro-foto{grid-column:1;grid-row:3 / span 3;margin:0;height:100%}
+  html main > .sek.intro-bilde .intro-tekst > .intro-foto img{height:100%;aspect-ratio:auto;min-height:360px}
+  html main > .sek.intro-bilde .intro-tekst > p:not(:first-child){grid-column:2;align-self:start}
+}
+html main > .sek.intro-bilde .intro-foto{border-radius:var(--r-stor);box-shadow:0 30px 60px -36px rgba(12,26,58,.45)}
+
+/* 7 «Hvorfor sjekke her …»: overskriften og første setning midt på, så de to måtene side om side: hver for seg, og her i én innlogging */
+html main > .sek.intro-sammenlikn > .sek-inn{text-align:center}
+html main > .sek.intro-sammenlikn .intro-tekst > p:first-child{font-size:var(--t-l);font-weight:var(--v3);color:var(--blekk);margin-bottom:32px}
+html main > .sek.intro-sammenlikn .intro-tekst{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:var(--innhold)}
+html main > .sek.intro-sammenlikn .intro-tekst > p:not(:first-child){position:relative;margin:0;padding:96px 32px 32px;border-radius:var(--r-stor);text-align:left;max-width:none}
+html main > .sek.intro-sammenlikn .intro-tekst > p:nth-child(2){background:var(--himmel);color:var(--blekk)}
+html main > .sek.intro-sammenlikn .intro-tekst > p:nth-child(3){background:var(--merke);color:#fff}
+html main > .sek.intro-sammenlikn .intro-tekst > p:not(:first-child)::before{content:"";position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:14px;
+  background:#fff center / 26px no-repeat}
+html main > .sek.intro-sammenlikn .intro-tekst > p:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A56C8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='7' height='14' rx='1.6'/%3E%3Crect x='14' y='5' width='7' height='14' rx='1.6'/%3E%3C/svg%3E")}
+html main > .sek.intro-sammenlikn .intro-tekst > p:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A56C8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.6 3.6L17.5 8.7'/%3E%3C/svg%3E")}
+@media (min-width:760px){
+  html main > .sek.intro-sammenlikn .intro-tekst{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  html main > .sek.intro-sammenlikn .intro-tekst > p:first-child{grid-column:1 / -1}
+}
+
+/* 8 «Personvern …»: et tillitspanel midt på med låsen og innloggingsmerkene over overskriften */
+html main > .sek.intro-tillit > .sek-inn{display:flex;flex-direction:column;align-items:center;text-align:center}
+html main > .sek.intro-tillit .intro-objekt{order:-1;display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:24px}
+html main .tillit-laas{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:26px;background:var(--merke);color:#fff;
+  box-shadow:0 20px 40px -20px rgba(36,99,224,.9)}
+html main .tillit-laas .ikon{width:40px;height:40px;stroke-width:1.8}
+html main .merker.tillit-merker{--lh:22px;gap:24px;justify-content:center}
+html main > .sek.intro-tillit .lenkeknapp:not(:hover){background:#fff}
+
+/* rolige bevegelser når objektene ruller inn (bare der nettleseren kan, og ikke for dem som har slått av bevegelse; teksten står stille) */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    html main .intro-objekt,html main > .sek.intro-bilde .intro-foto,html main > .sek.intro-delt .cta{animation:intro-inn linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  }
+}
+@keyframes intro-inn{from{transform:translateY(32px) scale(.97)}to{transform:none}}
+/* rettelser etter første skjermbilde av 8e */
+@media (min-width:960px){
+  html main > .sek.intro.intro-delt .intro-tekst > .cta{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  html main > .sek.intro.intro-delt .intro-tekst > .cta .innlogging{width:100%;grid-template-columns:minmax(0,1fr)}
+  html main > .sek.intro.intro-delt .intro-tekst > .cta .merker{justify-content:center}
+}
+html main > .sek.intro-tillit .sek-hode{width:100%}
+/* sammenlikningen: de to måtene under hverandre som to rader (ikonet til venstre, teksten til høyre), så ingen tekster side om side får ulikt antall linjer */
+html main > .sek.intro-sammenlikn .intro-tekst{grid-template-columns:minmax(0,1fr)!important;max-width:var(--tekst)}
+html main > .sek.intro-sammenlikn .intro-tekst > p:not(:first-child){padding:26px 28px 26px 96px;min-height:100px;display:flex;align-items:center}
+html main > .sek.intro-sammenlikn .intro-tekst > p:not(:first-child)::before{left:28px;top:50%;margin-top:-24px}
+@media (max-width:480px){html main > .sek.intro-sammenlikn .intro-tekst > p:not(:first-child){padding:84px 22px 24px;display:block}
+  html main > .sek.intro-sammenlikn .intro-tekst > p:not(:first-child)::before{left:22px;top:22px;margin-top:0}}
+/* innloggingskortet i «Gratis hjelp …» er like høyt som teksten ved siden av (innholdet midt i), så det ikke står luft over og under det */
+@media (min-width:960px){html main > .sek.intro.intro-delt .intro-tekst > .cta{align-self:stretch;align-content:center}}
+/* rettelser fra riggen (8e): knotten og ringen på skalaen innenfor sin egen boks, diagrammet uten fast høyde, og ikonet i
+   sammenlikningskortene som en del av innholdet (lik polstring rundt) */
+html main .skala-bar{height:46px;border-radius:0;background:linear-gradient(90deg,#AFC5F3,var(--merke) 60%,var(--merke-dyp)) center / 100% 18px no-repeat;
+  -webkit-mask:none;border-radius:9px}
+html main .skala-pek{width:34px;height:34px;margin:-17px 0 0 -17px;box-shadow:0 0 0 6px var(--merke-dyp)}
+html main .reg{height:auto}
+html main .reg-fliser{height:208px}
+html main .reg-linjer{height:208px}
+html main > .sek.intro-sammenlikn .intro-tekst > p:not(:first-child){display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:20px;align-items:center;
+  padding:26px 28px;min-height:0}
+html main > .sek.intro-sammenlikn .intro-tekst > p:not(:first-child)::before{position:static;margin:0;left:auto;top:auto}
+@media (max-width:480px){
+  html main > .sek.intro-sammenlikn .intro-tekst > p:not(:first-child){grid-template-columns:40px minmax(0,1fr);column-gap:16px;padding:22px 20px}
+  html main > .sek.intro-sammenlikn .intro-tekst > p:not(:first-child)::before{width:40px;height:40px;border-radius:12px;background-size:22px}
+}
 
 /* fokuspunkt per bilde (ansiktene, regnet av bygg.py) */
 .fk-044618fe{object-position:51% 41%}.fk-0587b014{object-position:50% 50%}.fk-1b8a4e90{object-position:50% 50%}.fk-4bd56a02{object-position:50% 50%}.fk-50118bd2{object-position:63% 47%}.fk-63adf990{object-position:50% 50%}.fk-929d97bb{object-position:50% 50%}.fk-94afd605{object-position:50% 50%}.fk-d3a2c591{object-position:50% 50%}.fk-da180d84{object-position:37% 19%}.fk-e39855af{object-position:50% 50%}.fk-f92fb6e8{object-position:50% 50%}.fk-fde38340{object-position:50% 50%}
