@@ -105,9 +105,11 @@ figure{margin:0}
 .knapp-vipps{background:var(--vipps);color:#fff;box-shadow:0 12px 24px -14px rgba(255,91,36,.9)}
 .knapp-vipps:hover{background:var(--vipps-hover)}
 .knapp-vipps img{height:24px;width:auto;margin-top:5px}
-.knapp-bankid{background:#fff;color:var(--bankid);border:2px solid var(--bankid)}
-.knapp-bankid:hover{background:#F4EFF7}
-.knapp-bankid img{height:20px;width:auto}
+/* BankID fylt i BankIDs lilla med hvit tekst og hvit logo, som på WordPress-siden (Bendik 14.12.2026); hvit på #39134C er 15:1. Vipps og
+   BankID er et likeverdig par: samme høyde (rammen er i samme farge som flaten) og samme bredde der de står side om side. */
+.knapp-bankid{background:var(--bankid);color:#fff;border:2px solid var(--bankid)}
+.knapp-bankid:hover{background:#2A0E39;border-color:#2A0E39}
+.knapp-bankid img{height:20px;width:auto;filter:brightness(0) invert(1)}
 .knapp:focus-visible{outline-offset:4px}
 .knapp:active{transform:translateY(1px)}
 @media (max-width:400px){.knapp{padding:0 14px;gap:7px}}
@@ -115,22 +117,17 @@ figure{margin:0}
 .klebrig{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
   background:#fff;box-shadow:0 -12px 30px -16px rgba(12,26,58,.45)}
 .klebrig[hidden]{display:none}
-.klebrig .knapp-vipps{flex:1 1 auto;min-height:56px;padding:0 16px}
-.klebrig .kun-merke{flex:none;min-height:56px;padding:0 18px}
-.klebrig .kun-merke img{height:18px}
+.klebrig .knapp{flex:1 1 0;min-width:0;min-height:56px;padding:0 12px}   /* like brede (designrunde 6): Vipps og BankID som et par */
+.klebrig .knapp-vipps span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* navnet står i knappen */
+.klebrig .knapp-vipps{border:2px solid transparent}   /* samme ramme som BankID (usynlig), så de blir like brede */
+.klebrig .knapp-vipps img{height:24px}
+.klebrig .kun-merke img{height:20px}
 @media (min-width:861px){.klebrig{display:none!important}}
 /* FEIL rettet (designrunde 3): på 320–390 px gikk «Logg inn med» og Vipps-logoen i den klebrige knappen ut over knappens kanter
    (390 px: teksten 6 px utenfor til venstre, logoen 6 px til høyre; riggen måler ved toppen av siden, der knappen er skjult). Skriften
    står på 19 px (hvit på Vipps-oransje holder bare som stor tekst), så BankID-merket og polstringen krymper; under 380 px står
    «Logg inn med» bare for skjermlesere (knappens navn er det samme), og Vipps-logoen alene bærer knappen, som BankID ved siden av. */
-@media (max-width:420px){
-  .klebrig .knapp-vipps{padding:0 8px;gap:7px}.klebrig .knapp-vipps img{height:21px}
-  .klebrig .kun-merke{padding:0 12px}.klebrig .kun-merke img{height:15px}
-}
-@media (max-width:379px){
-  .klebrig .knapp-vipps span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .klebrig .knapp-vipps img{height:24px}
-}
+
 
 .samtykke{font-size:14px;line-height:1.45;color:var(--blekk-2);margin:14px 0 0}   /* finskrift ved knappene (designrunde 4: 14/1,45; 15/1,7 i runde 2) */
 .samtykke a{color:var(--blekk);white-space:nowrap}
@@ -738,7 +735,7 @@ html main > .sek:not(.intro,.kilde-sek,.forf-sek,.start-band),html .kapitler > .
 /* tre flater på omgang: blekk, merkeblått, himmel */
 html main > .sek:not(.intro,.kilde-sek,.forf-sek,.start-band):nth-child(3n+1) .sek-hode,html .kapitler > .sek:nth-child(3n+2) .sek-hode{background:var(--merke)}
 html main > .sek:not(.intro,.kilde-sek,.forf-sek,.start-band):nth-child(3n+2) .sek-hode,html .kapitler > .sek:nth-child(3n) .sek-hode{background:var(--himmel);color:var(--blekk)}
-html main > .sek .sek-hode :is(h2,h3,h4,.faq-tittel){color:inherit}
+html main > .sek .sek-hode :is(h2,h3,h4,.faq-tittel),html .kapitler > .sek .sek-hode :is(h2,h3,h4,h5,h6,.kap-etikett){color:inherit}
 html main > .sek:not(.intro) .sek-hode :is(h2,h3,h4,h5,h6),html main > .sek .sek-hode .faq-tittel,html .kapitler > .sek .sek-hode :is(h3,h4){
   --fs:clamp(34px,3.4vw + 12px,64px);font-size:var(--fs);line-height:1.04;letter-spacing:-.022em;font-weight:760;max-width:20ch}
 html .kapitler > .sek .sek-hode :is(h3,h4){max-width:18ch}
@@ -791,7 +788,7 @@ html main > .sitat-baand .sitat-rolle{color:rgba(255,255,255,.72)}
 html main > .guide-hode{background:var(--merke);color:#fff;margin:0;padding:var(--b-luft) var(--kant)}
 html main > .guide-hode .guide-hode-inn{max-width:var(--bred)}   /* guiden er et eget bånd, like bredt som plakatens ramme */
 html main > .guide-hode :is(h3,h4,.guide-ingress){color:#fff}
-html main > .guide-hode .guide-kicker{color:var(--himmel)!important}
+html main > .guide-hode .guide-kicker{color:#fff!important}   /* himmel på merkeblått er 4,3:1 */
 html main > .guide-hode .guide-tittel{--fs:clamp(40px,4vw + 14px,88px);letter-spacing:-.025em;line-height:1}
 html main > .guide-hode .guide-ingress{color:rgba(255,255,255,.88);max-width:62ch!important}
 html main > .guide-hode .toc{padding:clamp(20px,2.4vw,32px);border-radius:24px}
@@ -827,50 +824,35 @@ html main .faq-ikon{background:var(--blekk)}
   html main > .sek.intro .sek-hode :is(h2,h3){--fs:25px}
 }
 
-/* ── heroen: ett kort alene midt på flaten, som WordPress-heroen (Bendik 14.12.2026: «samme layout som … i dag, bare gjør den bedre
-   det kortet som da står alene i midten») ─────────────────────────────────────────────────────────────────────────────────────────────
-   Flaten er merkeblå med lukkede ringer som stråler ut bak kortet (pynt i bakgrunnen, ingen grafikk ved siden av). Kortet er blekk med
-   dybde: kjempetittel i hvitt, undertittelen i lys merkeblå, hakene i en rett liste midt i, Vipps fylt og først, BankID i hvit ramme,
-   kildene og innloggingen i hvitt. Alt midtstilt. Samme elementer i samme rekkefølge som før. */
-:root{--b-hake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.6 3.6L17.5 8.7'/%3E%3C/svg%3E")}
-html .hero.hero-forside{position:relative;overflow:clip visible;
-  background:radial-gradient(56% 64% at 50% 34%,#3A76EA,rgba(58,118,234,0) 72%),var(--merke);
-  padding:clamp(0px,3.4vw - 20px,24px) calc(var(--gutter) - 48px) 0}
+/* ── heroen: ett kort alene midt på flaten, som WordPress-heroen, og alltid lyst (Bendik 14.12.2026: «samme layout som … i dag, bare
+   gjør den bedre det kortet som da står alene i midten» og «alltid lyse farger i hero») ───────────────────────────────────────────────
+   Flaten er himmel, kortet hvitt med dybde og to lukkede ringer rundt seg i hvitt, som et ekko. Kjempetittel i blekk, undertittelen i
+   mørk merkeblå, hakene i merkeblå sirkler, Vipps fylt og først, BankID med mørk ramme, logoene i én mørk tone. Alt midtstilt, samme
+   elementer i samme rekkefølge. */
+html .hero.hero-forside{position:relative;overflow:clip visible;background:var(--himmel);
+  padding:clamp(0px,3.4vw - 20px,24px) calc(var(--gutter) - 48px)}
 html .hero.hero-forside .hero-inn{max-width:var(--bredde);padding:48px}   /* plass til de to ringene rundt kortet */
-html .hero.hero-forside .hero-kort{position:relative;max-width:900px;margin:0 auto;text-align:center;color:#fff;border-radius:34px;
+html .hero.hero-forside .hero-kort{position:relative;max-width:900px;margin:0 auto;text-align:center;color:var(--blekk);border-radius:34px;
   padding:clamp(30px,4vw,60px) clamp(22px,5vw,72px) clamp(26px,3.4vw,48px);
-  background:radial-gradient(90% 60% at 50% 0%,rgba(36,99,224,.42),rgba(36,99,224,0) 70%),var(--blekk);
-  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 0 0 22px rgba(255,255,255,.07),0 0 0 48px rgba(255,255,255,.04),
-    0 50px 90px -40px rgba(6,14,34,.75),0 18px 36px -24px rgba(6,14,34,.6)}   /* to lukkede ringer rundt kortet, som et ekko */
-html .hero-forside h1{--fs:clamp(44px,4.6vw + 22px,100px);color:#fff;line-height:.98;letter-spacing:-.025em;font-weight:780}
-html .hero-forside .hero-under{--fs:clamp(20px,1vw + 14px,29px);color:var(--b-merke-lys);font-weight:560;margin-top:12px}
+  background:radial-gradient(90% 55% at 50% 0%,var(--b-himmel-lys),rgba(238,243,254,0) 72%),#fff;
+  box-shadow:0 0 0 22px rgba(255,255,255,.6),0 0 0 48px rgba(255,255,255,.3),
+    0 50px 90px -40px rgba(12,26,58,.34),0 18px 36px -24px rgba(12,26,58,.22)}   /* to lukkede ringer i hvitt rundt kortet, som et ekko */
+html .hero-forside h1{--fs:clamp(44px,4.6vw + 22px,100px);color:var(--blekk);line-height:.98;letter-spacing:-.025em;font-weight:780}
+html .hero-forside .hero-under{--fs:clamp(20px,1vw + 14px,29px);color:var(--merke-dyp);font-weight:560;margin-top:12px}
 html .hero-forside .hero-haker{margin:22px auto 0;width:fit-content;max-width:100%;flex-direction:column;align-items:flex-start;gap:8px}
-html .hero-forside .hero-haker li{color:#fff;font-size:17px;font-weight:600}
+html .hero-forside .hero-haker li{color:var(--blekk);font-size:17px;font-weight:600}
 html .hero-forside .hero-haker .hake{width:24px;height:24px;padding:5px;border-radius:50%;background:var(--merke);color:#fff;stroke-width:2.8}
 html .hero-forside .innlogging{justify-content:center;margin-top:26px}
 html .hero-forside .innlogging .knapp{width:min(300px,calc(50% - 6px));min-height:62px}
-html .hero-forside .knapp-vipps{box-shadow:0 18px 36px -16px rgba(255,91,36,.85)}
-html .hero-forside .knapp-bankid{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
-html .hero-forside .knapp-bankid:hover{background:rgba(255,255,255,.08)}
-html .hero-forside .knapp-bankid img,html .hero-forside .merker img{filter:brightness(0) invert(1)}
-html .hero-forside .merker img{opacity:.8}
+html .hero-forside .knapp-vipps{box-shadow:0 18px 36px -16px rgba(255,91,36,.75)}
 html .hero-forside .hero-logoer{justify-content:center;gap:12px clamp(32px,5vw,64px);margin-top:24px}
 html .hero-forside .logogruppe{align-items:center}
-html .hero-forside .logogruppe p,html .hero-forside .samtykke{color:rgba(255,255,255,.72)}
 html .hero-forside .samtykke{margin:18px auto 0;max-width:600px}
-html .hero-forside .samtykke a{color:#fff}
-html .hero-forside :focus-visible{outline-color:#fff}
-/* «Hvorfor Vipps?» rett under kortet, på den merkeblå flaten */
-html .hero-forside + .hero-fot{background:var(--merke);padding:clamp(40px,4vw,64px) var(--gutter) clamp(36px,3.6vw,56px)}
-html .hero-forside + .hero-fot .hero-vipps{color:rgba(255,255,255,.84)}
-html .hero-forside + .hero-fot .hero-vipps :is(h3,h4,h5,h6){color:#fff}
-html .hero-forside:has(+ .hero-fot){padding-bottom:clamp(18px,2vw,28px)}
 @media (max-width:720px){
-  html .hero.hero-forside{padding:6px calc(var(--gutter) - 6px) 4px}
+  html .hero.hero-forside{padding:6px calc(var(--gutter) - 6px)}
   html .hero.hero-forside .hero-inn{padding:6px}
   html .hero.hero-forside .hero-kort{border-radius:28px;padding:26px 18px 22px;
-    box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 0 0 6px rgba(255,255,255,.08),0 30px 60px -30px rgba(6,14,34,.7)}
-  html .hero-forside + .hero-fot{padding-top:24px}
+    box-shadow:0 0 0 6px rgba(255,255,255,.6),0 30px 60px -30px rgba(12,26,58,.34)}
   html .hero-forside h1{--fs:clamp(40px,11.4vw,48px)}
   html .hero-forside .hero-under{--fs:18px;margin-top:8px}
   html .hero-forside .hero-haker{margin-top:16px;gap:6px}
@@ -879,7 +861,6 @@ html .hero-forside:has(+ .hero-fot){padding-bottom:clamp(18px,2vw,28px)}
   html .hero-forside .innlogging{margin-top:20px}
   html .hero-forside .innlogging .knapp{width:100%;min-height:58px}
   html .hero-forside .hero-logoer{flex-direction:column;align-items:center;gap:12px;margin-top:18px}
-  html .hero-forside + .hero-fot .hero-vipps{font-size:14px}
 }
 @media (max-width:359px){html .hero.hero-forside .hero-kort{padding:22px 14px 18px}}
 
@@ -891,11 +872,11 @@ html main .cta{background:radial-gradient(80% 120% at 50% 0%,rgba(36,99,224,.38)
   grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:20px;padding:clamp(24px,3.2vw,36px);margin:40px 0}
 html main .cta .cta-tekst{color:#fff;font-size:clamp(21px,.8vw + 15px,26px);font-weight:760;letter-spacing:-.015em;max-width:none!important;text-wrap:balance}
 html main .cta .innlogging{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:560px}
-html main .cta .knapp{min-height:58px;padding:0 18px;border-radius:15px;font-size:17px;gap:8px}
+html main .cta .knapp{min-height:58px;padding:0 18px;border-radius:15px;font-size:19px;gap:8px}   /* 19 px: hvit på Vipps-oransje holder bare som stor tekst */
 html main .cta .knapp > span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
 html main .cta .knapp-vipps{border:0;box-shadow:0 14px 28px -14px rgba(255,91,36,.9)}
 html main .cta .knapp-vipps img{height:22px;margin-top:4px}
-html main .cta .knapp-bankid{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+html main .cta .knapp-bankid{border-color:rgba(255,255,255,.7)}   /* lilla på blekk trenger en lys kant for å skilles fra plata */
 html main .cta .knapp-bankid img{height:18px;filter:brightness(0) invert(1)}
 html main .cta .merker.merker-rolig{justify-content:center;margin:0;gap:28px;--lh:20px}
 html main .cta .merker img{filter:brightness(0) invert(1);opacity:.7}
@@ -1000,34 +981,23 @@ html main .forf-kontakt{display:flex;flex-direction:column;align-items:flex-star
 html main .lenkeknapp-rad{display:flex}
 @container (max-width:470px){html main .cta .innlogging{grid-template-columns:minmax(0,1fr)}}
 
-/* ── heroene på de andre sidene i plakatens stil (artiklene, rapportene, om oss, kontakt, personvern, bloggen og 404) ──────────────────
-   Samme merkeblå flate og samme blekk-kort som forsiden, samme knapper. Bildet står ved siden av kortet på PC, like høyt og med samme
-   hjørner og dybde, og under kortet på telefon. Lik luft over og under. */
-html .hero:not(.hero-forside){background:radial-gradient(56% 64% at 50% 34%,#3A76EA,rgba(58,118,234,0) 72%),var(--merke);
-  padding:clamp(14px,3vw,48px) var(--gutter)}
-html .hero:not(.hero-forside) .hero-kort{color:#fff;border-radius:34px;
-  background:radial-gradient(90% 60% at 50% 0%,rgba(36,99,224,.42),rgba(36,99,224,0) 70%),var(--blekk);
-  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 40px 80px -40px rgba(6,14,34,.75),0 14px 30px -22px rgba(6,14,34,.6)}
-html .hero:not(.hero-forside) .hero-bilde{border-radius:34px;box-shadow:0 40px 80px -40px rgba(6,14,34,.75),0 14px 30px -22px rgba(6,14,34,.6)}
-html .hero:not(.hero-forside) h1{color:#fff}
-html .hero:not(.hero-forside) :is(.ingress,.byline,.samtykke){color:rgba(255,255,255,.78)}
-html .hero:not(.hero-forside) .bl-navn{color:#fff}
-html .hero:not(.hero-forside) a{color:#fff}
-html .hero:not(.hero-forside) :focus-visible{outline-color:#fff}
-html .hero:not(.hero-forside) .knapp-vipps{box-shadow:0 16px 32px -16px rgba(255,91,36,.85)}
-html .hero:not(.hero-forside) .knapp-bankid{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
-html .hero:not(.hero-forside) .knapp-bankid:hover{background:rgba(255,255,255,.08)}
-html .hero:not(.hero-forside) .knapp-bankid img{filter:brightness(0) invert(1)}
-html .hero:not(.hero-forside) .kontaktliste .ikon{background:rgba(255,255,255,.1);color:#fff}
-/* sidene der heroen står i et himmelbånd (kontakt, personvern, bloggen, 404): båndet under heroen får plakatens flate der det ligger
-   inntil kortet (kontaktskjemaet), ellers står det som før */
-html .hero-kontakt + .kontakt-sek{background:var(--merke);margin-top:0}
+/* ── heroene på de andre sidene (artiklene, rapportene, om oss, kontakt, personvern, bloggen og 404): som forsiden, lyst ───────────────
+   Himmel flate, hvitt kort med samme hjørner og dybde, teksten i blekk og de samme knappene. Bildet står ved siden av kortet på PC, like
+   høyt og med samme hjørner og skygge, og under kortet på telefon. Lik luft over og under. */
+html .hero:not(.hero-forside){background:var(--himmel);padding:clamp(14px,3vw,48px) var(--gutter)}
+html .hero:not(.hero-forside) .hero-kort{border-radius:34px;background:radial-gradient(90% 55% at 50% 0%,var(--b-himmel-lys),rgba(238,243,254,0) 72%),#fff;
+  box-shadow:0 40px 80px -40px rgba(12,26,58,.34),0 14px 30px -22px rgba(12,26,58,.22)}
+html .hero:not(.hero-forside) .hero-bilde{border-radius:34px;box-shadow:0 40px 80px -40px rgba(12,26,58,.34),0 14px 30px -22px rgba(12,26,58,.22)}
+html .hero:not(.hero-forside) .knapp-vipps{box-shadow:0 16px 32px -16px rgba(255,91,36,.75)}
+html .hero-kontakt + .kontakt-sek{margin-top:0}
 html .hero.hero-kontakt{padding-bottom:22px}   /* skjemakortet står like langt under kortet som bildet står fra kortet på artiklene */
 @media (max-width:720px){
   html .hero:not(.hero-forside){padding:12px var(--gutter)}
   html .hero:not(.hero-forside) .hero-kort{border-radius:28px}
   html .hero:not(.hero-forside) .hero-bilde{border-radius:28px}
 }
+/* overgangen fra den lyse heroen: et kapittel rett under heroen åpner alltid i blekk, aldri i himmel (da flyter de i ett, f.eks. på om oss) */
+html main > .hero + .sek:not(.intro,.start-band,.kilde-sek,.forf-sek) .sek-hode{background:var(--blekk);color:#fff}
 /* artiklenes innholdsliste: et oddetall punkter står i én spalte, så ingen står alene nederst */
 @media (min-width:760px){
   html main .start-band .toc ol:has(> li:last-child:nth-child(odd)){grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none}
