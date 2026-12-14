@@ -24,7 +24,7 @@
 
   // toppen på PC (fra 1100 px, stil.css): den følger med når man ruller (.flyter gir skyggen), og knappeparet i den skjules mens
   // heroens knappepar står i vinduet (.skjul-par), så første skjerm har ett knappepar, ikke to. Sider uten knapper i heroen: paret står.
-  var topp = d.querySelector('.topp'), heroPar = d.querySelector('main .hero .innlogging');
+  var topp = d.querySelector('.topp'), heroPar = d.querySelector('main .hero .innlogging') ? d.querySelector('main .hero .hero-kort') : null;   // designrunde 8: heroen har én knapp som viser paret, så kortet er målet
   if (topp) {
     var pc = window.matchMedia('(min-width: 1100px)');
     var flyt = function () { topp.classList.toggle('flyter', pc.matches && window.scrollY > 4); };
@@ -120,65 +120,76 @@
   }
 })();
 
-/* Innholdslista i høyre spalte på PC (designrunde 7, energirunden): fra 1100 px står den samme lista klebrig til høyre for teksten når
-   lista i teksten er rullet forbi, med kapitlet man er i markert. Den skyves opp før sluttkortet (dekker aldri det eller bunnen), og viker
-   mens en bred tabell eller et bredt kort passerer under den. Bare på sider med innholdsliste; under 1100 px skjer ingenting. */
+
+/* Heroens knapp (designrunde 8): «Kredittsjekk deg selv» viser valget Vipps/BankID på stedet, og fokus går til Vipps. Uten skript er
+   valget synlig fra start (stil.css), så ingen står fast. Knappene i valget er de samme skjemaknappene som før. */
+(function () {
+  var cta = document.querySelector('[data-hero-cta]');
+  if (!cta) return;
+  var valg = document.getElementById(cta.getAttribute('aria-controls'));
+  if (!valg) return;
+  cta.addEventListener('click', function () {
+    valg.classList.add('aapen');
+    cta.setAttribute('aria-expanded', 'true');
+    cta.classList.add('borte');
+    var forste = valg.querySelector('button');
+    if (forste) forste.focus({preventScroll: true});
+  });
+})();
+
+/* Kapittellinja (designrunde 8, erstatter høyrespalten): når innholdslista i teksten er rullet forbi, står en smal linje øverst med
+   tallet og tittelen på kapitlet man leser og en fremdriftslinje. «Innhold» åpner hele lista i et panel. Samme på alle bredder; den
+   forsvinner før sluttkortet. Bygges av lista som alt står på siden (ingen nye ord). */
 (function () {
   var d = document, kilde = d.querySelector('main .guide-hode .toc, main .start-band .toc');
-  if (!kilde || !('IntersectionObserver' in window) || !window.matchMedia) return;
-  var mq = window.matchMedia('(min-width:1100px)');
+  if (!kilde) return;
   var lenker = Array.prototype.slice.call(kilde.querySelectorAll('a[href^="#"]'));
-  var seksjoner = lenker.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
-  if (seksjoner.some(function (s) { return !s; })) return;
-  var rail = d.createElement('nav');
-  rail.className = 'rail';
-  rail.setAttribute('aria-hidden', 'true');           // en kopi av lista i teksten; skjermlesere og tastatur bruker den
-  var kopi = kilde.cloneNode(true);
-  kopi.removeAttribute('aria-labelledby');
-  Array.prototype.forEach.call(kopi.querySelectorAll('[id]'), function (e) { e.removeAttribute('id'); });
-  Array.prototype.forEach.call(kopi.querySelectorAll('a'), function (a) { a.setAttribute('tabindex', '-1'); });
-  rail.appendChild(kopi);
-  d.body.appendChild(rail);
-  var railLenker = Array.prototype.slice.call(kopi.querySelectorAll('a[href^="#"]'));
-  var slutt = d.querySelector('main .slutt') || d.querySelector('.fot');
-  var brede = Array.prototype.slice.call(d.querySelectorAll('main :is(.tabell,.faktorer,.ikonkort-merket,.tolister,.graf,.tallkort,.kalk-sek > .sek-inn,.intro-foto)'));
-  var aktiv = -1, synlige = {}, venter = false, TOPP = 120;
-  function marker(i) {
-    if (i === aktiv) return; aktiv = i;
-    railLenker.forEach(function (a, k) { a.classList.toggle('naa', k === i); });
-    var a = railLenker[i], liste = kopi.querySelector('ol');
-    if (a && liste.scrollHeight > liste.clientHeight + 1) liste.scrollTop = Math.max(0, a.offsetTop - liste.clientHeight / 2);
-  }
-  var io = new IntersectionObserver(function (oppf) {
-    oppf.forEach(function (o) { synlige[seksjoner.indexOf(o.target)] = o.isIntersecting; });
-    var i = -1; for (var k = 0; k < seksjoner.length; k++) if (synlige[k]) { i = k; break; }
-    if (i < 0) {                                       // ingen seksjon krysser lesebåndet: den siste som har passert toppen
-      for (k = 0; k < seksjoner.length; k++) if (seksjoner[k].getBoundingClientRect().top < window.innerHeight * 0.35) i = k;
-    }
-    if (i >= 0) marker(i);
-  }, {rootMargin: '-34% 0px -60% 0px'});
-  seksjoner.forEach(function (s) { io.observe(s); });
-  function plasser() {
+  var seks = lenker.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
+  if (!lenker.length || seks.some(function (s) { return !s; })) return;
+  var navn = ((kilde.querySelector('.toc-tittel') || {}).textContent || '').trim();
+  var bar = d.createElement('div');
+  bar.className = 'kapbar';
+  bar.innerHTML = '<div class="kapbar-inn"><span class="kapbar-nr" aria-hidden="true"></span><span class="kapbar-tittel" aria-hidden="true"></span>' +
+    '<button type="button" class="kapbar-knapp" aria-expanded="false" aria-controls="kapbar-panel"><span></span>' +
+    '<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button></div>' +
+    '<span class="kapbar-fremdrift" aria-hidden="true"><span></span></span><nav class="kapbar-panel toc" id="kapbar-panel"></nav>';
+  bar.querySelector('.kapbar-knapp span').textContent = navn;
+  var panel = bar.querySelector('.kapbar-panel');
+  if (navn) panel.setAttribute('aria-label', navn);
+  panel.appendChild(kilde.querySelector('ol').cloneNode(true));
+  d.body.appendChild(bar);
+  var knapp = bar.querySelector('.kapbar-knapp'), nrEl = bar.querySelector('.kapbar-nr'), titEl = bar.querySelector('.kapbar-tittel'),
+      fyll = bar.querySelector('.kapbar-fremdrift span'), panelLenker = Array.prototype.slice.call(panel.querySelectorAll('a'));
+  var topp = d.querySelector('.topp'), slutt = d.querySelector('main .slutt') || d.querySelector('.fot');
+  var aktiv = -1, venter = false;
+  function lukk() { bar.classList.remove('aapen'); knapp.setAttribute('aria-expanded', 'false'); }
+  knapp.addEventListener('click', function () {
+    var a = !bar.classList.contains('aapen'); bar.classList.toggle('aapen', a); knapp.setAttribute('aria-expanded', a ? 'true' : 'false');
+  });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) lukk(); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('aapen')) { lukk(); knapp.focus(); } });
+  function oppdater() {
     venter = false;
-    if (!mq.matches) { rail.classList.remove('synlig'); return; }
-    var kol = seksjoner[0].querySelector('.sek-inn') || seksjoner[0];
-    var x = kol.getBoundingClientRect().left;
-    rail.style.left = Math.round(x + 640 + 80) + 'px';
-    var etterLista = kilde.getBoundingClientRect().bottom < TOPP;
-    var h = rail.offsetHeight, bunn = slutt ? slutt.getBoundingClientRect().top - 32 : Infinity;
-    var skyv = Math.min(0, bunn - (TOPP + h));
-    rail.style.transform = 'translateY(' + Math.round(skyv) + 'px)';
-    var r0 = TOPP + skyv, r1 = r0 + h, under = false;
-    for (var k = 0; k < brede.length; k++) {
-      var b = brede[k].getBoundingClientRect();
-      if (b.width > 680 && b.bottom > r0 - 16 && b.top < r1 + 16) { under = true; break; }
+    var tt = (topp && getComputedStyle(topp).position === 'sticky') ? Math.max(0, topp.getBoundingClientRect().bottom) : 0;
+    bar.style.top = tt + 'px';
+    var bunnBar = tt + bar.offsetHeight;
+    var vis = kilde.getBoundingClientRect().bottom < tt && (!slutt || slutt.getBoundingClientRect().top > bunnBar + 40);
+    bar.classList.toggle('synlig', vis);
+    if (!vis) { lukk(); return; }
+    var i = 0;
+    for (var k = 0; k < seks.length; k++) if (seks[k].getBoundingClientRect().top <= bunnBar + 32) i = k;
+    if (i !== aktiv) {
+      aktiv = i;
+      nrEl.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
+      titEl.textContent = lenker[i].textContent.trim();
+      panelLenker.forEach(function (a, k) { a.classList.toggle('naa', k === i); if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     }
-    rail.classList.toggle('synlig', etterLista && r1 > TOPP + 40);
-    rail.classList.toggle('viker', under);
+    var f = seks[0].getBoundingClientRect().top, s = (slutt ? slutt.getBoundingClientRect().top : d.body.getBoundingClientRect().bottom);
+    var p = Math.max(0, Math.min(1, (bunnBar - f) / Math.max(1, s - f)));
+    fyll.style.transform = 'scaleX(' + p.toFixed(4) + ')';
   }
-  function planlegg() { if (!venter) { venter = true; requestAnimationFrame(plasser); } }
+  function planlegg() { if (!venter) { venter = true; requestAnimationFrame(oppdater); } }
   window.addEventListener('scroll', planlegg, {passive: true});
   window.addEventListener('resize', planlegg);
-  if (mq.addEventListener) mq.addEventListener('change', planlegg);
-  plasser();
+  oppdater();
 })();
