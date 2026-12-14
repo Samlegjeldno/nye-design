@@ -36,7 +36,7 @@ figure{margin:0}
 .hopp:focus{top:12px}
 /* lange ord i store overskrifter: skriften krymper på smal skjerm i stedet for at ordet deles (byggets .o og --ord) */
 .o{font-size:min(var(--fs,22px),calc(100cqi / (var(--ord) * .5)))!important}
-.hero-kort,.sek-inn,.slutt-kort,.kalk-hode,.post-tekst,.skjemakort,.guide-tekst,.tillit-del > div,.dokument-tekst{container-type:inline-size}
+.hero-kort,.sek-inn,.slutt-kort,.kalk-hode,.post-tekst,.skjemakort,.guide-tekst,.dokument-tekst{container-type:inline-size}
 
 /* ── toppen ─────────────────────────────────────────────────────────────────────────────── */
 /* hvit topp (designrunde 3): logoordet «Kredittsjekk» (#3185FC, logoen endres ikke) står 3,6:1 mot hvitt og bare 2,9:1 mot himmelen */
@@ -129,17 +129,22 @@ figure{margin:0}
 .samtykke{font-size:14px;line-height:1.45;color:var(--blekk-2);margin:14px 0 0}   /* finskrift ved knappene (designrunde 4: 14/1,45; 15/1,7 i runde 2) */
 .samtykke a{color:var(--blekk);white-space:nowrap}
 .samtykke a:focus-visible{outline-width:2px;outline-offset:2px}
-.merker{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
-.merker img{width:auto}
-img.logo-bankid,img.logo-bankid-stor{height:20px;width:auto}img.logo-vipps{height:22px;width:auto}
-img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px;width:auto}
-/* logoene under et knappepar (maler.merkerad «merker-rolig»): én tone og like brede celler, så raden er rolig og ikke gjentar
-   knappene rett over i fire merkefarger. Fire i én rad, to og to på telefon (aldri tre og én). */
-/* Spaltene er så brede som logoene og raden er midtstilt (i et kort med knappene i to spalter: fra kant til kant), så luften til venstre
-   og høyre er lik (like brede celler ga 9 px skjevhet, fordi BankID-logoen er smalere enn Gjeldsregisteret-logoen; riggens symmetri). */
-.merker.merker-rolig{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:14px clamp(22px,4vw,44px);align-items:stretch;margin-top:24px}
-.merker-rolig li{display:flex;align-items:center;justify-content:center;min-height:40px}
-.merker-rolig img{filter:brightness(0);opacity:.6}   /* samme tone for alle fire (gråtone ga fire ulike grå, og blekt på himmelen) */
+/* alle logoradene (maler.merkerad), én definisjon (Bendik 14.12.2026: logoene var «presentert rotete»). Én tone: svart på 72 %, mørk skifer
+   på himmelen og samme grå som finskriften på hvitt. Høyden er satt etter målt blekkflate og tetthet, ikke lik høyde, så de står optisk like
+   store. Grunnmålet --lh er Vipps (0,92: tung strek); BankID er bredere og tettere (0,84 for PNG-en, 0,87 for SVG-en, som har mer luft
+   over og under), Creditsafe har 11,5 % luft under ordet i fila (1,04), Gjeldsregisteret er skrå og luftig, og ordbildet står bare i
+   nedre halvdel (1,3, løftet 6 % så ordet står på linje med naboen). Cellene er like høye, så raden har én midtlinje. Hvert sted setter
+   bare --lh og oppsettet, aldri høyden på en enkelt logo. */
+.merker{--lh:22px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px clamp(20px,3vw,30px)}
+.merker li{display:flex;align-items:center;justify-content:center;min-height:calc(var(--lh) * 1.5)}
+.merker img{width:auto;filter:brightness(0);opacity:.72}
+.merker img.logo-bankid-stor{height:calc(var(--lh) * .84)}.merker img.logo-bankid{height:calc(var(--lh) * .87)}
+.merker img.logo-vipps{height:calc(var(--lh) * .92)}
+.merker img.logo-creditsafe{height:calc(var(--lh) * 1.04);clip-path:inset(0 0 9% 0)}   /* strøpikslene under «fe» i fila */
+.merker img.logo-gjeldsregisteret{height:calc(var(--lh) * 1.3);translate:0 -6%}
+/* under et knappepar (maler.merkerad «merker-rolig»): fire i én rad, to og to på telefon (aldri tre og én). Spaltene er så brede som
+   logoene og raden er midtstilt, så luften til venstre og høyre er lik (riggens symmetri). */
+.merker.merker-rolig{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:14px clamp(22px,4vw,44px);margin-top:24px}
 @media (max-width:520px){.merker.merker-rolig{grid-template-columns:repeat(2,auto);justify-content:space-evenly;gap:14px 20px}}
 
 /* ── heroen: kortet ─────────────────────────────────────────────────────────────────────────── */
@@ -163,6 +168,15 @@ img.logo-creditsafe{height:22px;width:auto}img.logo-gjeldsregisteret{height:32px
 .hero-forside .innlogging{justify-content:center}
 .hero-forside .innlogging .knapp{width:min(312px,calc(50% - 6px))}
 .hero-forside .samtykke{max-width:600px;margin:16px auto 0}
+.hero-forside .hero-haker{gap:8px 28px;margin-top:18px}
+.hero-forside .hero-haker li{gap:7px;font-weight:600}
+.hero-forside .hero-haker .hake{width:20px;height:20px;padding:0;border-radius:0;background:none;color:var(--merke);stroke-width:2.6}
+/* får de to ikke plass på én rad (de trenger 652 px), står de under hverandre med hakene i samme loddlinje, i stedet for to midtstilte rader */
+@container (max-width:659px){.hero-forside .hero-haker{flex-direction:column;align-items:flex-start;width:fit-content;max-width:100%;margin-inline:auto;gap:6px}}
+/* kildene: samme finskrift som samtykket over (14/400), så bunnen av kortet er én rolig sone; tekst og logoer på én rad fra 720 px */
+.hero-kilder{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 20px;margin-top:16px}
+.hero-kilder p{font-size:14px;line-height:1.45;color:var(--blekk-2);margin:0;text-wrap:balance}
+.hero-kilder .merker-kilder{--lh:21px}
 /* bildet står i samme kolonne som kortet (designrunde 4: kortet var 820 og bildet 1180 px, kantene fluktet ikke), og utsnittet starter
    rett over håret, så ansiktene står i den delen som når første skjerm (de tre ansiktene ligger mellom 31 og 77 % av høyden i fila) */
 .hero-forside{padding-bottom:0;background:linear-gradient(var(--himmel) calc(100% - var(--hav)),var(--papir) 0)}   /* bildet står på sømmen: himmelen slutter midt i det */
@@ -267,10 +281,7 @@ main > :is(.sek,.tillit,.sitat-baand,.guide-hode,.kalk-sek,.rapport-tall,.kapitl
 .cta .knapp > span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cta .knapp-vipps img{height:22px;margin-top:3px}.cta .knapp-bankid img{height:20px}   /* merkene står på samme linje (riggens symmetri: høyst 2 px) */
 .cta .merker.merker-rolig{grid-column:1/-1;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:clamp(12px,5cqi,30px);margin:4px 0 2px}
-.cta .merker-rolig li{min-height:0}
-.cta .merker-rolig{--lh:clamp(10px,3.9cqi,16px)}
-.cta .merker-rolig img.logo-bankid{height:calc(var(--lh) * .95)}.cta .merker-rolig img.logo-vipps{height:var(--lh)}
-.cta .merker-rolig img.logo-creditsafe{height:var(--lh)}.cta .merker-rolig img.logo-gjeldsregisteret{height:calc(var(--lh) * 1.45)}
+.cta .merker-rolig{--lh:clamp(11px,4.2cqi,17px)}
 @container (max-width:560px){
   .cta{grid-template-columns:minmax(0,1fr);gap:12px}
   .cta .innlogging{grid-template-columns:1fr 1fr}
@@ -292,21 +303,22 @@ main > :is(.sek,.tillit,.sitat-baand,.guide-hode,.kalk-sek,.rapport-tall,.kapitl
 .sitat-baand .sitat .sitat-navn{color:var(--blekk);font-weight:700}
 .sitat-baand .sitat-rolle{color:var(--blekk-2)}
 
-/* forsidens kort under heroen: hvorfor Vipps, og hvem som leverer (logoene i én rolig tone, som under knappene) */
-.tillit{background:none}
-:is(main,.kapitler) > .tillit{width:min(100% - 2 * var(--kant),var(--kort))}   /* samme bredde som bildet over */
-.tillit-kilder{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;margin-top:clamp(28px,3vw,36px);text-align:center}
-.tillit-kilder p{font-size:var(--t-liten);font-weight:600;color:var(--blekk-2);margin:0}
-.tillit-kilder .merker{gap:10px 22px}
-.tillit-kilder .merker img{filter:brightness(0);opacity:.6}
-.tillit-inn{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:900px){.tillit-inn{grid-template-columns:1fr 1fr;gap:40px}}
-.tillit-del{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:start}
-.tillit-del :is(h3,h4,h5,h6){--fs:19px;font-size:var(--fs);margin:6px 0 6px}
-.tillit-del p{color:var(--blekk-2);margin-bottom:6px}
-.tillit-del .tillit-tittel{color:var(--blekk);font-weight:720;font-size:19px;line-height:1.25;margin:6px 0 6px;text-wrap:balance}   /* samme form som «Hvorfor Vipps?» ved siden av */
-.tillit-del .merker{margin-top:12px;gap:10px 22px}
-.tillit-del .merker img{filter:brightness(0);opacity:.6}
+/* forsidens plate under bildet (Bendik 14.12.2026: logoene var «presentert rotete»): én himmelplate i bildets bredde, 20 px under det
+   (samme mellomrom som mellom kortet og bildet), alt midtstilt som kortet over. To rader: innloggingen med BankID og Vipps på én linje,
+   og «Hvorfor Vipps?» som innfelt overskrift i avsnittet. To typekombinasjoner: 16/700 blekk (innloggingen og «Hvorfor Vipps?») og
+   16/400 blekk-2. Ingen ikonplater, ingen spalter, kildene står i heroen, og «En tjeneste levert av Zen Finans AS.» er tatt ut
+   (maler.FJERNET: heroen sier det). */
+.tillit{background:var(--himmel);container-type:inline-size;text-align:center}
+:is(main,.kapitler) > .tillit{width:min(100% - 2 * var(--gutter),var(--kort));margin-top:clamp(12px,1.4vw,20px);
+  padding:clamp(22px,2.8vw,32px) clamp(20px,4vw,48px);border-radius:var(--r-kort)}   /* samme bredde, radius og mellomrom som bildet over */
+.tillit p,.tillit :is(h3,h4,h5,h6){font-size:16px;line-height:1.55}
+.tillit-inn{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 22px}
+.tillit-inn p{margin:0;font-weight:700;color:var(--blekk)}
+.tillit .merker-tillit{--lh:clamp(19px,6.4cqi,24px)}
+.tillit-vipps{max-width:620px;margin:12px auto 0;font-size:16px;line-height:1.55;color:var(--blekk-2);text-wrap:balance}
+.tillit-vipps :is(h3,h4,h5,h6),.tillit-vipps p{display:inline;margin:0}
+.tillit-vipps :is(h3,h4,h5,h6){font-weight:700;color:var(--blekk);letter-spacing:0}
+@media (max-width:720px){.tillit-vipps{max-width:30em}}
 .ikonplate{display:inline-flex;width:52px;height:52px;border-radius:16px;background:var(--merke);color:#fff;align-items:center;justify-content:center;flex:none}
 .ikonplate .ikon{width:26px;height:26px}
 
@@ -534,7 +546,7 @@ main > :is(.sek,.tillit,.sitat-baand,.guide-hode,.kalk-sek,.rapport-tall,.kapitl
 .slutt .innlogging{justify-content:center;margin-top:20px}
 .slutt .innlogging .knapp{width:min(312px,calc(50% - 6px))}
 .slutt .samtykke{max-width:600px;margin:16px auto 0}
-.slutt .merker{justify-content:center;margin-top:22px}
+.slutt .merker{--lh:19px;justify-content:center;margin-top:22px}
 
 /* rapportene: tallene først */
 .rapport-tall{background:none}   /* tallene og grafen øverst i lesekolonnen (designrunde 5: ikke et kort) */
@@ -672,6 +684,8 @@ body.har-klebrig .fot-kopi{padding-bottom:110px}
    midtstilt som én enhet. Før sto haken på linje én og linje to var bredere (kritikken 03.12.2026). 12,7 em = 190,5 px: plass til den
    lengste linja med 2 px å gå på (13 em ga enheten 3 px skjevt), ikke til «Over en million kredittsjekker» (206 px). Haken over teksten ble prøvd og kostet 28 px foran knappene. */
 @media (max-width:400px){.hero-forside .bevis span{max-width:12.7em}}
+@media (max-width:720px){.hero-forside .hero-haker{margin-top:16px;gap:6px}.hero-forside .hero-haker li{font-size:clamp(13.5px,calc((100cqi - 26px) / 19.6),15px)}
+  .hero-forside .hero-haker li span{max-width:none;text-wrap:pretty}.hero-forside .hero-haker .hake{width:19px;height:19px}}
 /* stegene og tidslinjen på smal telefon: nummeret over teksten, så lange ord («kredittopplysningsforetakene») får hele bredden
    (i to spalter var tekstspalta 178 px på 320 px skjerm, og ordet gikk ut av kortet) */
 @media (max-width:400px){
