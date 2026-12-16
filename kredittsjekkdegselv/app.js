@@ -22,21 +22,13 @@
     meny.addEventListener('click', function (e) { if (e.target.closest('a')) sett(false); });
   }
 
-  // toppen på PC (fra 1100 px, stil.css): den følger med når man ruller (.flyter gir skyggen), og knappeparet i den skjules mens
-  // heroens knappepar står i vinduet (.skjul-par), så første skjerm har ett knappepar, ikke to. Sider uten knapper i heroen: paret står.
-  var topp = d.querySelector('.topp'), heroPar = d.querySelector('main .hero .innlogging') ? d.querySelector('main .hero .hero-kort') : null;   // designrunde 8: heroen har én knapp som viser paret, så kortet er målet
+  // toppen på PC (fra 1100 px, stil.css): den følger med når man ruller (.flyter gir skyggen). «Søk nå» står fast i den
+  // (Bendik 15.12.2026), så den skjules ikke lenger mens heroen er i vinduet.
+  var topp = d.querySelector('.topp');
   if (topp) {
     var pc = window.matchMedia('(min-width: 1100px)');
     var flyt = function () { topp.classList.toggle('flyter', pc.matches && window.scrollY > 4); };
     window.addEventListener('scroll', flyt, {passive: true}); flyt();
-    var par = topp.querySelector('.topp-sok');
-    if (heroPar && par && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (oppf) {
-        oppf.forEach(function (o) { topp.classList.toggle('skjul-par', o.isIntersecting); });
-      }, {rootMargin: '-80px 0px 0px 0px'}).observe(heroPar);
-    } else {
-      topp.classList.remove('skjul-par');       // bygget setter klassen bare der heroen har knapper; uten observatør står paret
-    }
     // Firefox ruller ikke et element med tastaturfokus fri av en fast topp (scroll-padding gjelder ikke der): gjør det her
     d.addEventListener('focusin', function (e) {
       if (!pc.matches || topp.contains(e.target) || !e.target.matches(':focus-visible')) return;
@@ -60,7 +52,7 @@
       oppf.forEach(function (o) { if (o.isIntersecting) synlige.add(o.target); else synlige.delete(o.target); });
       oppdater();
     });
-    d.querySelectorAll('main .innlogging, footer.fot').forEach(function (el) { obs.observe(el); });
+    d.querySelectorAll('main .innlogging, main .knapp-sok, footer.fot').forEach(function (el) { obs.observe(el); });   // heroens knapper, «Søk nå» i teksten, bunnen
     mq.addEventListener('change', oppdater);
     window.addEventListener('scroll', oppdater, {passive: true});
     // et element med tastaturfokus skal aldri gjemme seg bak den klebrige knappen (bare tastatur: et trykk skal aldri flytte siden)
@@ -71,20 +63,24 @@
     });
   }
 
-  // kalkulatoren «Hva skjer med lånekapasiteten din hvis du rydder opp?»: samme regnestykke og samme svartekster som i dag
+  // kalkulatoren «Hva skjer med lånekapasiteten din hvis du rydder opp?»: samme regnestykke og samme svartekster som før. Runde 13:
+  // resultatet regnes mens man skriver eller drar i glidebryterne (og når siden lastes, med eksempelbeløpene); «Se effekten» regner og
+  // flytter fokus til svaret. Glidebryterne er en snarvei for mus og berøring; feltene er det tastatur og skjermleser bruker.
   var kalk = d.querySelector('[data-kalk]');
   if (kalk) {
     var v = function (id) {
-      var s = (d.getElementById(id).value || '').replace(/[\s ]/g, '').replace(',', '.');
+      var s = (d.getElementById(id).value || '').replace(/[\s ]/g, '').replace(',', '.');
       return parseFloat(s) || 0;
     };
-    var kr = function (n) { return Math.round(n).toLocaleString('no-NO') + ' kr'; };
-    kalk.querySelector('[data-kalk-knapp]').addEventListener('click', function () {
-      var melding = kalk.querySelector('[data-kalk-melding]'), svar = kalk.querySelector('[data-kalk-svar]');
+    var kr = function (n) { return Math.round(n).toLocaleString('no-NO') + ' kr'; };
+    var melding = kalk.querySelector('[data-kalk-melding]'), svar = kalk.querySelector('[data-kalk-svar]');
+    var bar = function (navn, p) { var b = kalk.querySelector('[data-kalk-bar="' + navn + '"]'); if (b) b.style.transform = 'scaleX(' + Math.max(0, Math.min(1, p)).toFixed(4) + ')'; };
+    var regn = function () {
       var inntekt = v('fk-inntekt');
       if (inntekt === 0) {
-        melding.textContent = 'Fyll inn brutto årsinntekt.';
-        melding.hidden = false; svar.hidden = true; d.getElementById('fk-inntekt').focus(); return;
+        melding.textContent = 'Fyll inn brutto årsinntekt.'; melding.hidden = false;
+        d.getElementById('fk-naa').textContent = '–'; d.getElementById('fk-ny').textContent = '–'; d.getElementById('fk-diff').textContent = '';
+        bar('naa', 0); bar('ny', 0); kalk.classList.remove('kalk-pluss'); return false;
       }
       melding.hidden = true;
       var forbrukslaan = v('fk-forbrukslaan'), kredittkort = v('fk-kredittkort'), stenge = v('fk-stenge'), betaler = v('fk-betaler');
@@ -97,8 +93,64 @@
       d.getElementById('fk-naa').textContent = kr(naaKapasitet);
       d.getElementById('fk-ny').textContent = kr(nyKapasitet);
       d.getElementById('fk-diff').textContent = diff > 0 ? '+ ' + kr(diff) + ' mer å låne' : 'Ingen endring';
-      svar.hidden = false;
+      bar('naa', naaKapasitet / maks); bar('ny', nyKapasitet / maks);
+      kalk.classList.toggle('kalk-pluss', diff > 0);
+      return true;
+    };
+    var fmt = function (n) { return n ? Math.round(n).toLocaleString('no-NO') : ''; };
+    var fyll = function (g) { var p = (g.value - g.min) / (g.max - g.min) * 100; g.style.setProperty('--p', p.toFixed(2) + '%'); };
+    Array.prototype.forEach.call(kalk.querySelectorAll('[data-glider]'), function (g) {
+      var felt = d.getElementById(g.getAttribute('data-glider'));
+      fyll(g);
+      g.addEventListener('input', function () { felt.value = fmt(+g.value); fyll(g); regn(); });
+      felt.addEventListener('input', function () { g.value = Math.min(+g.max, v(felt.id)); fyll(g); regn(); });
     });
+    kalk.querySelector('[data-kalk-knapp]').addEventListener('click', function () {
+      if (!regn()) { d.getElementById('fk-inntekt').focus(); return; }
+      svar.focus({preventScroll: true});
+      if (svar.getBoundingClientRect().top > window.innerHeight * 0.6) svar.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+    });
+    regn();
+  }
+
+  // scorekortet på forsiden (bolk 3): en glider fra 1 til 100 som viser risikoen fra Creditsafes scoretabell på samme side. Ordene og
+  // tallene hentes fra tabellen; navnet til glideren er tabellens egen bildetekst. Uten tabellen eller skript står kortet som pynt.
+  var skala = d.querySelector('[data-skala]'), tab = d.querySelector('figure.tabell.skala');
+  if (skala && tab) {
+    var rader = Array.prototype.slice.call(tab.querySelectorAll('tbody tr')).map(function (tr) {
+      var tall = (tr.querySelector('th').textContent || '').match(/(\d+)\D+(\d+)/);
+      return tall ? {fra: +tall[1], til: +tall[2], tekst: tr.querySelector('td').textContent.trim()} : null;
+    }).filter(Boolean);
+    var cap = tab.querySelector('figcaption');
+    if (rader.length && cap) {
+      if (!cap.id) cap.id = 'skala-tittel';
+      var gl = d.createElement('input');
+      gl.type = 'range'; gl.min = '1'; gl.max = '100'; gl.value = '80'; gl.className = 'skala-glider';
+      gl.setAttribute('aria-labelledby', cap.id);
+      // runde 13: tallet og risikoen står allerede over glideren (skala-topp); uten den lages de som før
+      var svarEl = skala.querySelector('.skala-svar'), tallEl, risEl;
+      if (svarEl) { tallEl = svarEl.querySelector('.skala-tall-nå'); risEl = svarEl.querySelector('.skala-risiko'); }
+      else {
+        svarEl = d.createElement('p'); svarEl.className = 'skala-svar';
+        tallEl = d.createElement('span'); tallEl.className = 'skala-tall-nå';
+        risEl = d.createElement('span'); risEl.className = 'skala-risiko';
+        svarEl.appendChild(tallEl); svarEl.appendChild(risEl); skala.appendChild(svarEl);
+      }
+      svarEl.setAttribute('aria-live', 'polite');
+      var bar = skala.querySelector('.skala-bar');
+      bar.parentNode.insertBefore(gl, bar);
+      skala.removeAttribute('aria-hidden');
+      var ender = skala.querySelector('.skala-ender'); if (ender) ender.setAttribute('aria-hidden', 'true');
+      var logo = skala.querySelector('.skala-logo'); if (logo) logo.setAttribute('aria-hidden', 'true');
+      skala.classList.add('aktiv');
+      var vis = function () {
+        var n = +gl.value, r = rader.filter(function (x) { return n >= Math.min(x.fra, x.til) && n <= Math.max(x.fra, x.til); })[0];
+        tallEl.textContent = n; risEl.textContent = r ? r.tekst : '';
+        skala.setAttribute('data-trinn', r ? String(5 - rader.indexOf(r)) : '');   // trinn 5 = Svært liten risiko (fargen fra tabellen)
+        gl.setAttribute('aria-valuetext', n + (r ? ', ' + r.tekst : ''));
+      };
+      gl.addEventListener('input', vis); vis();
+    }
   }
 
   // kontaktskjemaet: sender til samme adresse som Elementor-skjemaet i dag og viser svaret fra serveren
@@ -126,7 +178,7 @@
    tallet og tittelen på kapitlet man leser og en fremdriftslinje. «Innhold» åpner hele lista i et panel. Samme på alle bredder; den
    forsvinner før sluttkortet. Bygges av lista som alt står på siden (ingen nye ord). */
 (function () {
-  var d = document, kilde = d.querySelector('main .guide-hode .toc, main .start-band .toc');
+  var d = document, kilde = d.querySelector('main .guide-hode .toc, main .start-band .toc, main .dokument-toc .toc');
   if (!kilde) return;
   var lenker = Array.prototype.slice.call(kilde.querySelectorAll('a[href^="#"]'));
   var seks = lenker.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
@@ -183,4 +235,89 @@
   window.addEventListener('scroll', planlegg, {passive: true});
   window.addEventListener('resize', planlegg);
   oppdater();
+})();
+
+// runde 12–13: produktflaten på forsiden tegnes inn når den kommer i bildet (måleren fylles, søylene vokser, tallene telles opp, kortet
+// glir inn). Uten skript, uten IntersectionObserver eller med redusert bevegelse står den ferdig tegnet med tallene i HTML-en. Tallene
+// står i bokser med fast bredde (tabelltall), så ingenting flytter seg mens de telles.
+(function () {
+  var el = document.querySelectorAll('[data-inn]');
+  if (!el.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); };
+  function tell(boks) {
+    var t = Array.prototype.slice.call(boks.querySelectorAll('[data-tell]')), start = null, varighet = 1500;
+    function steg(tid) {
+      if (start === null) start = tid;
+      var p = Math.min(1, (tid - start - 250) / varighet); p = p < 0 ? 0 : 1 - Math.pow(1 - p, 3);
+      t.forEach(function (x) { var mal = +x.getAttribute('data-tell'); x.textContent = fmt(Math.round(mal * p / (mal > 999 ? 100 : 1)) * (mal > 999 ? 100 : 1)); });
+      if (p < 1) requestAnimationFrame(steg);
+    }
+    requestAnimationFrame(steg);
+  }
+  var o = new IntersectionObserver(function (oppf) {
+    oppf.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vist'); tell(e.target); o.unobserve(e.target); } });
+  }, {threshold: 0.3});
+  Array.prototype.forEach.call(el, function (x) {
+    x.classList.add('anim');
+    Array.prototype.forEach.call(x.querySelectorAll('[data-tell]'), function (t) { t.textContent = '0'; });
+    o.observe(x);
+  });
+})();
+
+// runde 13: «Kopier»-knappen ved e-posten i heroen på Kontakt. Vises bare der nettleseren kan kopiere; sier fra i en levende region.
+(function () {
+  var k = document.querySelectorAll('[data-kopier]');
+  if (!k.length || !navigator.clipboard) return;
+  Array.prototype.forEach.call(k, function (b) {
+    var status = document.createElement('span'); status.className = 'hk-status'; status.setAttribute('role', 'status');
+    b.parentNode.appendChild(status); b.hidden = false;
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.getAttribute('data-kopier')).then(function () {
+        status.textContent = 'Kopiert'; b.classList.add('kopiert');
+        setTimeout(function () { status.textContent = ''; b.classList.remove('kopiert'); }, 2200);
+      });
+    });
+  });
+})();
+
+// runde 13: innholdsfortegnelsen på personvernsida markerer seksjonen man leser (aria-current), oppdatert ved rulling
+(function () {
+  var d = document, toc = d.querySelector('main .dokument-toc .toc');
+  if (!toc) return;
+  var lenker = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var maal = lenker.map(function (a) { return d.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  if (!lenker.length || maal.some(function (m) { return !m; })) return;
+  var aktiv = -1, venter = false;
+  function oppdater() {
+    venter = false;
+    var linje = 140, i = 0;
+    for (var k = 0; k < maal.length; k++) if (maal[k].getBoundingClientRect().top <= linje) i = k;
+    if (i === aktiv) return;
+    if (aktiv >= 0) lenker[aktiv].removeAttribute('aria-current');
+    aktiv = i; lenker[i].setAttribute('aria-current', 'true');
+    var boks = toc.closest('.dokument-toc');      // bare lista ruller, aldri vinduet
+    if (boks && boks.scrollHeight > boks.clientHeight + 2) {
+      var r = lenker[i].getBoundingClientRect(), bb = boks.getBoundingClientRect();
+      if (r.top < bb.top + 8) boks.scrollTop -= (bb.top + 8 - r.top);
+      else if (r.bottom > bb.bottom - 8) boks.scrollTop += (r.bottom - bb.bottom + 8);
+    }
+  }
+  function planlegg() { if (!venter) { venter = true; requestAnimationFrame(oppdater); } }
+  window.addEventListener('scroll', planlegg, {passive: true});
+  window.addEventListener('resize', planlegg);
+  oppdater();
+})();
+
+// runde 13: svak parallakse på produktflaten på PC (mobilen og kortene følger musen litt); ikke ved redusert bevegelse eller berøring
+(function () {
+  var f = document.querySelector('.intro-objekt.produkt');
+  if (!f || !window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var h = f.querySelector('.pr-holder'), kort = f.querySelectorAll('.pr-kort'), venter = false, px = 0, py = 0;
+  f.classList.add('parallakse');
+  function sett() { venter = false; [h].concat(Array.prototype.slice.call(kort)).forEach(function (e) { e.style.setProperty('--px', px.toFixed(3)); e.style.setProperty('--py', py.toFixed(3)); }); }
+  f.addEventListener('pointermove', function (e) {
+    var r = f.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * 2 - 1; py = (e.clientY - r.top) / r.height * 2 - 1;
+    if (!venter) { venter = true; requestAnimationFrame(sett); }
+  });
+  f.addEventListener('pointerleave', function () { px = 0; py = 0; if (!venter) { venter = true; requestAnimationFrame(sett); } });
 })();
