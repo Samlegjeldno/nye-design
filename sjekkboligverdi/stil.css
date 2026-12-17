@@ -509,7 +509,9 @@ main > :is(section,div):nth-child(n){padding-bottom:calc(var(--pad-sek) + var(--
 .forf .kicker{justify-content:center;margin-bottom:6px}
 .forf-navn{--fs:var(--t-4);font-size:var(--fs)!important;margin:0!important;font-weight:var(--v-t)!important;line-height:1.08!important;letter-spacing:-.035em}
 .forf-rolle{color:var(--blekk-3);margin:8px 0 0;font-size:var(--t-1);font-weight:var(--v-2)}
-.forf-bio{margin:4px 0 0;text-align:left}
+.forf-bio{margin:4px 0 0;text-align:center;max-width:62ch}
+.forf-bio p,p.forf-bio{text-wrap:balance}          /* midtstilt som bildet, navnet og rollen over (Bendik 17.12.2026), linjene balansert */
+@media (max-width:720px){.forf-bio p{text-wrap:pretty}}          /* balance gjelder bare opptil seks linjer; pretty hindrer et ord alene på siste linje */
 .forf-bio p{margin:0 0 .8em}
 .forf-bio p:last-child{margin-bottom:0}
 .forf .haker{justify-self:center;text-align:left;margin-top:4px}
