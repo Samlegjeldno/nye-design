@@ -455,7 +455,6 @@ font-weight:700;font-size:18px;line-height:1.35;border-radius:var(--r-plate)}
 .himmel{background:var(--himmel)}
 .himmel > :is(section,div){background:transparent}
 .himmel > .dokument{background:var(--papir)}
-.himmel + .slutt{margin-top:var(--mellom)}
 .hero-liste{padding-bottom:0}
 .poster-sek{background:var(--himmel);padding:clamp(28px,3vw,40px) var(--gutter) var(--pad-sek)}
 .poster-inn{max-width:var(--bredde);margin:0 auto}
@@ -878,7 +877,7 @@ html .slutt .cta-tekst{color:var(--blekk-2);font-weight:var(--v2)}
 html .slutt .innlogging{gap:16px;margin-top:24px}
 html .slutt .innlogging .knapp{width:min(300px,calc(50% - 8px))}
 html .slutt .merker{--lh:20px;margin-top:22px}
-html .himmel > .slutt{background:none;padding-top:0}
+html .himmel > .hero-feil:last-child{padding-bottom:var(--luft)}
 html .poster-sek{padding:clamp(28px,3vw,40px) var(--gutter) var(--luft)}
 html .poster-inn{max-width:var(--ramme)}
 html .post{padding:16px 16px 12px;border-radius:var(--r);box-shadow:var(--skygge-kort)}
