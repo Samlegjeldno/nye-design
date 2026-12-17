@@ -100,7 +100,7 @@
   bar.innerHTML = '<div class="kapbar-inn"><span class="kapbar-nr" aria-hidden="true"></span><span class="kapbar-tittel" aria-hidden="true"></span>' +
     '<button type="button" class="kapbar-knapp" aria-expanded="false" aria-controls="kapbar-panel"><span></span>' +
     '<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button></div>' +
-    '<span class="kapbar-fremdrift" aria-hidden="true"><span></span></span><nav class="kapbar-panel toc" id="kapbar-panel"></nav>';
+    '<span class="kapbar-fremdrift" aria-hidden="true"><span></span><span class="kapbar-lupe"></span></span><nav class="kapbar-panel toc" id="kapbar-panel"></nav>';
   bar.querySelector('.kapbar-knapp span').textContent = navn;
   var panel = bar.querySelector('.kapbar-panel');
   if (kilde.classList.contains('toc-dok')) panel.classList.add('toc-dok');
@@ -112,8 +112,9 @@
   var topp = d.querySelector('.topp'), slutt = d.querySelector('main .slutt') || d.querySelector('.fot');
   var aktiv = -1, venter = false;
   var ark = d.createElement('style'); d.head.appendChild(ark);
-  ark.sheet.insertRule('.kapbar{}', 0); ark.sheet.insertRule('.kapbar-fremdrift > span{}', 1);
-  var regBar = ark.sheet.cssRules[0].style, regFyll = ark.sheet.cssRules[1].style;
+  ark.sheet.insertRule('.kapbar{}', 0); ark.sheet.insertRule('.kapbar-fremdrift > span:first-child{}', 1);
+  ark.sheet.insertRule('.kapbar-fremdrift > .kapbar-lupe{}', 2);
+  var regBar = ark.sheet.cssRules[0].style, regFyll = ark.sheet.cssRules[1].style, regLupe = ark.sheet.cssRules[2].style;
   function lukk() { bar.classList.remove('aapen'); knapp.setAttribute('aria-expanded', 'false'); }
   knapp.addEventListener('click', function () {
     var a = !bar.classList.contains('aapen'); bar.classList.toggle('aapen', a); knapp.setAttribute('aria-expanded', a ? 'true' : 'false');
@@ -138,7 +139,9 @@
       panelLenker.forEach(function (a, k) { a.classList.toggle('naa', k === i); if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     }
     var f = seks[0].getBoundingClientRect().top, s = (slutt ? slutt.getBoundingClientRect().top : d.body.getBoundingClientRect().bottom);
-    regFyll.setProperty('transform', 'scaleX(' + Math.max(0, Math.min(1, (bunnBar - f) / Math.max(1, s - f))).toFixed(4) + ')');
+    var andel = Math.max(0, Math.min(1, (bunnBar - f) / Math.max(1, s - f)));
+    regFyll.setProperty('transform', 'scaleX(' + andel.toFixed(4) + ')');
+    regLupe.setProperty('left', 'calc(' + (andel * 100).toFixed(2) + '% - ' + (7.2 + andel * 10.8).toFixed(1) + 'px)');   // lupen holder seg innenfor linja
   }
   function planlegg() { if (!venter) { venter = true; requestAnimationFrame(oppdater); } }
   window.addEventListener('scroll', planlegg, {passive: true});
@@ -172,4 +175,72 @@
   window.addEventListener('scroll', planlegg, {passive: true});
   window.addEventListener('resize', planlegg);
   oppdater();
+})();
+
+// runde 7: bevegelsen. Alt er pynt (aria-hidden). Med redusert bevegelse står alt ferdig fra start. Bare det som står under skjermen
+// gjøres klart til å tegnes, så ingenting nullstilles foran leseren, og ingen tekst er skjult (tallene telles opp fra null).
+(function () {
+  var d = document, w = window;
+  var rolig = !w.matchMedia || w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var under = function (el) { return el.getBoundingClientRect().top > w.innerHeight; };
+  if (!rolig && 'IntersectionObserver' in w) {
+    var naar = function (el, terskel, gjor) {
+      var io = new IntersectionObserver(function (o) { if (o[0].isIntersecting) { io.disconnect(); gjor(); } }, {threshold: terskel});
+      io.observe(el);
+    };
+    // rapportarket på forsiden: grafen tegnes, skalaen og stolpene fylles, og tallene telles opp (eksempeltall, merket «Eksempel»)
+    var ark = d.querySelector('[data-telling]');
+    if (ark && under(ark)) {
+      var tall = [['.pr-verdi', 4850000, '\u00a0kr'], ['.pr-tall', 71, ''], ['.pr-sum', 312000, '\u00a0kr']].map(function (t) {
+        var el = ark.querySelector(t[0]); return el ? {el: el, maal: t[1], hale: t[2], slutt: el.textContent} : null;
+      }).filter(Boolean);
+      var fmt = function (n, hale) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + hale; };
+      ark.classList.add('telling-klar');
+      tall.forEach(function (t) { t.el.textContent = fmt(0, t.hale); });
+      naar(ark, 0.35, function () {
+        ark.classList.add('telling');
+        var t0 = performance.now(), ms = 1400;
+        (function steg(naa) {
+          var x = Math.min(1, (naa - t0) / ms), e = 1 - Math.pow(1 - x, 3);
+          tall.forEach(function (t) { t.el.textContent = x < 1 ? fmt(t.maal * e, t.hale) : t.slutt; });
+          if (x < 1) requestAnimationFrame(steg);
+        })(t0);
+      });
+    }
+    // merket i guidebåndet tegnes inn med strek
+    var guide = d.querySelector('.guide-hode');
+    if (guide && guide.querySelector('.guide-merke') && under(guide)) {
+      guide.classList.add('tegn-klar');
+      naar(guide, 0.25, function () { guide.classList.add('tegn'); });
+    }
+  }
+  // lupen over byen i forsidens hero (bare PC med mus): følger pekeren der byen er, viker for kortet, viser byen i farger i glasset
+  var hero = d.querySelector('.hero-forside'), linse = hero && hero.querySelector('.linse');
+  if (linse && w.matchMedia && w.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var st = d.createElement('style'); d.head.appendChild(st);
+    st.sheet.insertRule('.linse{}', 0); st.sheet.insertRule('.linse-by{}', 1);
+    var rL = st.sheet.cssRules[0].style, rB = st.sheet.cssRules[1].style;
+    var kort = hero.querySelector('.hero-inn'), BW = 2560, BH = 935, Z = 1.3, CX = 80.5, CY = 79.6, R = 57.5, sist = null, venter = false;
+    var flytt = function () {
+      venter = false;
+      if (!sist || getComputedStyle(linse).display === 'none') return;
+      var hb = hero.getBoundingClientRect(), kb = kort.getBoundingClientRect(), mx = sist.clientX - hb.left, my = sist.clientY - hb.top, p = 28;
+      var paaKort = sist.clientX > kb.left - p && sist.clientX < kb.right + p && sist.clientY > kb.top - p && sist.clientY < kb.bottom + p;
+      var lh = hb.height * 0.8, ly = hb.height - lh;                       // byen: de nederste 80 % av heroen (stilarket)
+      var vis = !paaKort && my > ly + lh * 0.38 && my < hb.height && mx > 0 && mx < hb.width;
+      linse.classList.toggle('vis', vis);
+      if (!vis) return;
+      var s = Math.max(hb.width / BW, lh / BH), ox = (hb.width - BW * s) * 0.5, oy = (lh - BH * s) * 0.64;
+      var u = (mx - ox) / s, v = (my - ly - oy) / s;
+      rL.setProperty('translate', (mx - CX).toFixed(1) + 'px ' + (my - CY).toFixed(1) + 'px');
+      rB.setProperty('background-size', (BW * s * Z).toFixed(1) + 'px ' + (BH * s * Z).toFixed(1) + 'px');
+      rB.setProperty('background-position', (R - u * s * Z).toFixed(1) + 'px ' + (R - v * s * Z).toFixed(1) + 'px');
+    };
+    hero.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      linse.classList.add('aktiv');
+      sist = e; if (!venter) { venter = true; requestAnimationFrame(flytt); }
+    });
+    hero.addEventListener('pointerleave', function () { sist = null; linse.classList.remove('vis'); });
+  }
 })();
