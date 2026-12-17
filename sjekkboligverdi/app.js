@@ -165,7 +165,8 @@
     if (aktiv >= 0) lenker[aktiv].removeAttribute('aria-current');
     aktiv = i; lenker[i].setAttribute('aria-current', 'true');
     var boks = toc.closest('.dokument-toc');
-    if (boks && boks.scrollHeight > boks.clientHeight + 2) {
+    // ikke mens noen tabber i lista: da ruller nettleseren lenka med fokus inn selv (sluttkontrollen 17.12.2026, Firefox)
+    if (boks && !boks.contains(d.activeElement) && boks.scrollHeight > boks.clientHeight + 2) {
       var r = lenker[i].getBoundingClientRect(), bb = boks.getBoundingClientRect();
       if (r.top < bb.top + 8) boks.scrollTop -= (bb.top + 8 - r.top);
       else if (r.bottom > bb.bottom - 8) boks.scrollTop += (r.bottom - bb.bottom + 8);
