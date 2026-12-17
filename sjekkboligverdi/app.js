@@ -214,33 +214,4 @@
       naar(guide, 0.25, function () { guide.classList.add('tegn'); });
     }
   }
-  // lupen over byen i forsidens hero (bare PC med mus): følger pekeren der byen er, viker for kortet, viser byen i farger i glasset
-  var hero = d.querySelector('.hero-forside'), linse = hero && hero.querySelector('.linse');
-  if (linse && w.matchMedia && w.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var st = d.createElement('style'); d.head.appendChild(st);
-    st.sheet.insertRule('.linse{}', 0); st.sheet.insertRule('.linse-by{}', 1);
-    var rL = st.sheet.cssRules[0].style, rB = st.sheet.cssRules[1].style;
-    var kort = hero.querySelector('.hero-inn'), BW = 2560, BH = 935, Z = 1.3, CX = 80.5, CY = 79.6, R = 57.5, sist = null, venter = false;
-    var flytt = function () {
-      venter = false;
-      if (!sist || getComputedStyle(linse).display === 'none') return;
-      var hb = hero.getBoundingClientRect(), kb = kort.getBoundingClientRect(), mx = sist.clientX - hb.left, my = sist.clientY - hb.top, p = 28;
-      var paaKort = sist.clientX > kb.left - p && sist.clientX < kb.right + p && sist.clientY > kb.top - p && sist.clientY < kb.bottom + p;
-      var lh = hb.height * 0.8, ly = hb.height - lh;                       // byen: de nederste 80 % av heroen (stilarket)
-      var vis = !paaKort && my > ly + lh * 0.38 && my < hb.height && mx > 0 && mx < hb.width;
-      linse.classList.toggle('vis', vis);
-      if (!vis) return;
-      var s = Math.max(hb.width / BW, lh / BH), ox = (hb.width - BW * s) * 0.5, oy = (lh - BH * s) * 0.64;
-      var u = (mx - ox) / s, v = (my - ly - oy) / s;
-      rL.setProperty('translate', (mx - CX).toFixed(1) + 'px ' + (my - CY).toFixed(1) + 'px');
-      rB.setProperty('background-size', (BW * s * Z).toFixed(1) + 'px ' + (BH * s * Z).toFixed(1) + 'px');
-      rB.setProperty('background-position', (R - u * s * Z).toFixed(1) + 'px ' + (R - v * s * Z).toFixed(1) + 'px');
-    };
-    hero.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      linse.classList.add('aktiv');
-      sist = e; if (!venter) { venter = true; requestAnimationFrame(flytt); }
-    });
-    hero.addEventListener('pointerleave', function () { sist = null; linse.classList.remove('vis'); });
-  }
 })();
