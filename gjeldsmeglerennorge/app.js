@@ -89,6 +89,51 @@
     vindu.addEventListener('close', function () { stor.pause(); if (!rolig.matches) { var r = liten.play(); if (r && r.catch) r.catch(function () {}); } b.focus(); });
   });
 
+  // lesefremdriften på artiklene: CSS tar den med scroll(root) der det støttes; ellers settes --fremdrift her (passiv rulling)
+  var lf = d.querySelector('.lesefremdrift');
+  if (lf && !(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'))) {
+    var fram = function () {
+      var h = d.documentElement.scrollHeight - window.innerHeight;
+      lf.style.setProperty('--fremdrift', h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)).toFixed(4) : '0');
+    };
+    window.addEventListener('scroll', fram, {passive: true}); window.addEventListener('resize', fram); fram();
+  }
+
+  // dokumentene (personvern og vilkår): innholdslista ved siden av teksten viser hvor du er (merket står ved avsnittet du leser)
+  var dtoc = d.querySelector('.dokument-toc');
+  if (dtoc && 'IntersectionObserver' in window) {
+    var lenker = Array.prototype.slice.call(dtoc.querySelectorAll('a[href^="#"]'));
+    var maal = lenker.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
+    var marker = function (i) { lenker.forEach(function (a, j) { if (j === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); };
+    var synligeD = new Map();
+    var io = new IntersectionObserver(function (oppf) {
+      oppf.forEach(function (o) { synligeD.set(o.target, o.isIntersecting); });
+      var i = -1; maal.forEach(function (m, j) { if (m && synligeD.get(m)) { if (i < 0) i = j; } });
+      if (i >= 0) marker(i);
+    }, {rootMargin: '-100px 0px -55% 0px'});
+    maal.forEach(function (m) { if (m) io.observe(m); });
+  }
+
+  // dokumentenes innholdsliste: er den høyere enn skjermen, falmer den nederst (ingen linje kuttes midt i), til du har rullet til bunnen
+  d.querySelectorAll('.dokument-toc').forEach(function (t) {
+    var sjekk = function () { t.classList.toggle('ruller', t.scrollHeight > t.clientHeight + 4 && t.scrollTop + t.clientHeight < t.scrollHeight - 4); };
+    t.addEventListener('scroll', sjekk, {passive: true}); window.addEventListener('resize', sjekk); sjekk();
+  });
+
+  // referansene på forsiden: teksten klippes etter fem linjer, og «Les mer» åpner resten. Uten skript står hele teksten.
+  d.querySelectorAll('.sitat.klipp').forEach(function (s) {
+    var b = s.querySelector('.sitat-mer'), p = s.querySelector('blockquote p');
+    if (!b || !p) return;
+    s.classList.add('kan-klippes');
+    var flere = s.querySelectorAll('blockquote p').length > 1;
+    if (!(flere || p.scrollHeight > p.clientHeight + 2)) { s.classList.remove('kan-klippes'); return; }
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      s.classList.add('aapen'); b.setAttribute('aria-expanded', 'true'); b.hidden = true;
+      var q = s.querySelector('blockquote'); q.setAttribute('tabindex', '-1'); q.focus({preventScroll: true});
+    });
+  });
+
   // kontaktskjemaene: sender til samme adresse som WordPress-skjemaene i dag og viser svaret fra serveren
   var vis = function (skjema, t) { var ut = skjema.querySelector('.skjema-svar'); if (t && ut) { ut.textContent = t; ut.hidden = false; } };
   d.querySelectorAll('[data-cf7]').forEach(function (skjema) {
