@@ -105,16 +105,7 @@
   d.querySelectorAll('.sitater').forEach(function (g) { grupper.push(Array.prototype.slice.call(g.querySelectorAll('.sitat'))); });
   d.querySelectorAll('.sitat').forEach(function (s) { if (!s.closest('.sitater')) grupper.push([s]); });
   var klipp = function () {
-    // runde 10: et sitat med utdraget kuttet ved setningsslutt (maler.kuttet) klippes ikke på linjer; resten vises med «Les mer»
-    d.querySelectorAll('.sitat-kuttet').forEach(function (s) {
-      var mer = s.querySelector('.sitat-mer'), t = s.querySelector('blockquote p');
-      if (!mer || !t) return;
-      s.classList.add('klar');
-      t.style.setProperty('--linjer', 99);
-      mer.hidden = !s.querySelector('.sitat-rest');
-    });
     grupper.forEach(function (g) {
-      g = g.filter(function (s) { return !s.classList.contains('sitat-kuttet'); });
       var linjer = g.map(function (s) {
         var t = s.querySelector('blockquote p');
         if (!t) return 0;
@@ -176,3 +167,86 @@
 
 // forsiden (kritikk 4): innholdslista står i et nedtrekk som er åpent i HTML-en, så lenkene alltid er der; på telefon lukkes det
 document.querySelectorAll('.toc-nedtrekk details[open]').forEach(d => { if (matchMedia('(max-width: 759px)').matches) d.open = false; });
+
+// ── kritikk 5 og Bendik 18.12.2026 («få inn interaktivitet»). Alt innholdet står i HTML-en og virker uten JavaScript; dette legger bare
+// til liv. Ingenting her sender søknadsskjemaet (alle knappene er type="button").
+(function () {
+  var d = document, rolig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // kontonummeret i tilleggsforskuddet: kopier-knappen vises bare der utklippstavla finnes
+  d.querySelectorAll('.kopier[data-kopier]').forEach(function (b) {
+    if (!navigator.clipboard || !window.isSecureContext) return;
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.getAttribute('data-kopier')).then(function () {
+        b.classList.add('kopiert');
+        setTimeout(function () { b.classList.remove('kopiert'); }, 1600);
+      });
+    });
+  });
+
+  // tallene teller opp når de kommer inn i bildet (pynt, aria-hidden); sluttverdien er tallet i HTML-en
+  var tall = d.querySelectorAll('.tallkort .tr-tall, .tallbokser .tr-tall, .regne .tell');
+  if (!rolig && tall.length && 'IntersectionObserver' in window) {
+    var tell = function (el) {
+      var mal = el.textContent, m = mal.match(/\d[\d\s ]*(?:,\d+)?/);
+      if (!m) return;
+      var raa = m[0], des = (raa.split(',')[1] || '').length, verdi = parseFloat(raa.replace(/[\s ]/g, '').replace(',', '.'));
+      var mellom = /[\s ]/.test(raa.split(',')[0]) ? ' ' : '';
+      var fmt = function (v) {
+        var s = v.toFixed(des).split('.'), h = s[0];
+        if (mellom) h = h.replace(/\B(?=(\d{3})+(?!\d))/g, mellom);
+        return mal.slice(0, m.index) + h + (des ? ',' + s[1] : '') + mal.slice(m.index + raa.length);
+      };
+      var t0 = null, varighet = 900;
+      var steg = function (t) {
+        if (t0 === null) t0 = t;
+        var x = Math.min(1, (t - t0) / varighet), e = 1 - Math.pow(1 - x, 3);
+        el.textContent = x < 1 ? fmt(verdi * e) : mal;
+        if (x < 1) requestAnimationFrame(steg);
+      };
+      requestAnimationFrame(steg);
+    };
+    var io = new IntersectionObserver(function (ee) {
+      ee.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); tell(e.target); } });
+    }, {threshold: 0.6});
+    tall.forEach(function (el) { io.observe(el); });
+  }
+
+  // betalingsfristene: velg beløp og når skatteoppgjøret kom, så lyser raden med fristen opp. Valgene er tabellens egne ord (hodet
+  // og cellene i de to første spaltene), så det kommer ingen nye ord; uten JavaScript står tabellen som før.
+  d.querySelectorAll('.fristvelger-her').forEach(function (rot) {
+    var tab = rot.querySelector('table');
+    if (!tab) return;
+    var hode = Array.prototype.map.call(tab.querySelectorAll('thead th'), function (x) { return x.textContent.trim(); });
+    var rader = Array.prototype.slice.call(tab.querySelectorAll('tbody tr'));
+    var celle = function (r, i) { var c = r.children[i]; return c ? c.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    if (hode.length < 3 || rader.length < 2) return;
+    var valgt = [null, null], boks = d.createElement('div');
+    boks.className = 'fristvelger';
+    [0, 1].forEach(function (i) {
+      var verdier = [];
+      rader.forEach(function (r) { var v = celle(r, i); if (v && verdier.indexOf(v) < 0) verdier.push(v); });
+      if (verdier.length !== 2) return;
+      var g = d.createElement('div'); g.className = 'fv-gruppe'; g.setAttribute('role', 'group');
+      var navn = d.createElement('span'); navn.className = 'fv-navn'; navn.id = 'fv-' + i; navn.textContent = hode[i];
+      g.setAttribute('aria-labelledby', navn.id);
+      var valg = d.createElement('div'); valg.className = 'fv-valg';
+      verdier.forEach(function (v) {
+        var b = d.createElement('button'); b.type = 'button'; b.textContent = v; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          valgt[i] = valgt[i] === v ? null : v;
+          valg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.textContent === valgt[i] ? 'true' : 'false'); });
+          rader.forEach(function (r) {
+            var treff = (valgt[0] === null || celle(r, 0) === valgt[0]) && (valgt[1] === null || celle(r, 1) === valgt[1]);
+            var noe = valgt[0] !== null || valgt[1] !== null;
+            r.classList.toggle('fv-treff', noe && treff); r.classList.toggle('fv-ute', noe && !treff);
+          });
+        });
+        valg.appendChild(b);
+      });
+      g.appendChild(navn); g.appendChild(valg); boks.appendChild(g);
+    });
+    if (boks.children.length === 2) tab.closest('.tabell').parentNode.insertBefore(boks, tab.closest('.tabell'));
+  });
+})();
