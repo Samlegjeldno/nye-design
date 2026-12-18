@@ -1475,9 +1475,12 @@ h2.vinner-naar{font-size:var(--t-liten);font-weight:700;color:var(--blekk-2);let
 .sek-avslutt.med-kalk .sek-kropp > p{max-width:62ch}
 
 /* ── /nyttar-kampanje/ (runde 4) ─────────────────────────────────────────────────────────────── */
-/* Knappen i heroen bryter på to linjer under 366 px. Midtstilt sto teksten i en boks på hele bredden, med 73 px luft til venstre og
-   18 til høyre for pila. Når den bryter, står teksten til venstre og pila til høyre, så luften er lik på begge sider. */
-@media (max-width:365px){.hero-kampanje .sok-hero .knapp{justify-content:space-between;text-align:left}}   /* målt: bryter under 366 px */
+/* «Spar penger og delta her» står på én linje fra 360 px (18.12.2026). Med husets polstring manglet teksten 0,1 px ved 360 og 1,1 px
+   ved 401–402 (der skriften går opp til 20 px mens knappen fortsatt er smal), og brakk. Knappen fyller kortets bredde og innholdet står
+   midt i, så polstringen synes ikke så lenge teksten får plass: 14 px (samme som under 360) gir minst 8 px luft, og knappen ser lik ut.
+   Fra 420 px har teksten minst 17 px luft med husets polstring. Den gamle reserven (tekst til venstre og pil til høyre når den brakk) er
+   tatt ut, fordi den ikke brekker lenger. */
+@media (max-width:419px){.hero-kampanje .sok-hero .knapp{padding-inline:14px}}
 /* «Slik deltar du»: de tre stegene var en løs liste på hvitt papir. Nå er de ett objekt på salvieflaten (samme farge som heroen
    over), med skinna i ringens farge. PC: overskriften og vilkårene til venstre, stegene til høyre, så seksjonen ikke står som en smal stripe
    i en tom flate. Stegene står fortsatt under hverandre, så linjene aldri står ulikt side om side. */
