@@ -100,7 +100,7 @@
   }
 
   // dokumentene (personvern og vilkår) og artiklene: innholdslista viser hvor du er (skiva står i petrol ved kapitlet du leser)
-  var dtoc = d.querySelector('.dokument-toc') || d.querySelector('.toc-art');
+  var dtoc = d.querySelector('.dokument-toc') || d.querySelector('.toc-art') || d.querySelector('.toc-tj');
   if (dtoc && 'IntersectionObserver' in window) {
     var lenker = Array.prototype.slice.call(dtoc.querySelectorAll('a[href^="#"]'));
     var maal = lenker.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
@@ -110,8 +110,21 @@
       oppf.forEach(function (o) { synligeD.set(o.target, o.isIntersecting); });
       var i = -1; maal.forEach(function (m, j) { if (m && synligeD.get(m)) { if (i < 0) i = j; } });
       if (i >= 0) marker(i);
+      // over første kapittel (tilbake i toppen): ingen markering, så lista ikke viser et kapittel du har forlatt
+      else if (maal[0] && maal[0].getBoundingClientRect().top > window.innerHeight * 0.45) marker(-1);
     }, {rootMargin: '-100px 0px -55% 0px'});
     maal.forEach(function (m) { if (m) io.observe(m); });
+  }
+
+  // tjenestesidene (runde 13): innholdslista i venstrespalten følger med når man ruller. Er den høyere enn skjermen, står bunnen
+  // av den på plass i stedet for toppen (begge ender nås, og lista har aldri egen rulling)
+  var tjToc = d.querySelector('.lop-toc .toc');
+  if (tjToc) {
+    var tjTopp = function () {
+      var h = tjToc.getBoundingClientRect().height;
+      tjToc.style.setProperty('--toc-topp', Math.min(104, window.innerHeight - h - 16) + 'px');
+    };
+    window.addEventListener('resize', tjTopp); tjTopp();
   }
 
   // tall som teller opp når de kommer inn i bildet (om oss: «20» i ringen). Tallet står ferdig i HTML-en og på skjermen uten skript;
