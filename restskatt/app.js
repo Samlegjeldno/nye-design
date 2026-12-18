@@ -105,7 +105,16 @@
   d.querySelectorAll('.sitater').forEach(function (g) { grupper.push(Array.prototype.slice.call(g.querySelectorAll('.sitat'))); });
   d.querySelectorAll('.sitat').forEach(function (s) { if (!s.closest('.sitater')) grupper.push([s]); });
   var klipp = function () {
+    // runde 10: et sitat med utdraget kuttet ved setningsslutt (maler.kuttet) klippes ikke på linjer; resten vises med «Les mer»
+    d.querySelectorAll('.sitat-kuttet').forEach(function (s) {
+      var mer = s.querySelector('.sitat-mer'), t = s.querySelector('blockquote p');
+      if (!mer || !t) return;
+      s.classList.add('klar');
+      t.style.setProperty('--linjer', 99);
+      mer.hidden = !s.querySelector('.sitat-rest');
+    });
     grupper.forEach(function (g) {
+      g = g.filter(function (s) { return !s.classList.contains('sitat-kuttet'); });
       var linjer = g.map(function (s) {
         var t = s.querySelector('blockquote p');
         if (!t) return 0;
