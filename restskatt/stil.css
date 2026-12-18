@@ -157,9 +157,10 @@ body.har-klebrig .topp-knapp{visibility:hidden}
 .hero-inn{max-width:var(--maks);margin:0 auto;padding:22px var(--gutter) clamp(40px,2vw + 28px,64px);position:relative;container-type:inline-size;z-index:1}
 @media (min-width:600px){.hero-inn{padding-top:32px}}
 
-/* forsiden: den høye kvitteringen, og to kvitteringer og myntstabler i full bredde bak (heromotivet, fra 1180 px) */
+/* forsiden: den høye kvitteringen alene på den lyse himmelen, med det varme lyset oppe på begge sider bak (fra 1180 px). Kvitteringene
+   på skrå og myntstablene ved siden av kortet er tatt ut 18.12.2026 (Bendik: «for mye som tar fokuset bort fra kortet i midten»). */
 .hk{--papir-b:640px}
-@media (min-width:1180px){.hk::before{content:"";position:absolute;inset:0;background:url("/nye-design/restskatt/bilder/hero-kvitteringer.svg") 50% 0/100% auto no-repeat;
+@media (min-width:1180px){.hk::before{content:"";position:absolute;inset:0;background:url("/nye-design/restskatt/bilder/hero-lys.svg") 50% 0/100% auto no-repeat;
   pointer-events:none}}
 .kvitt.hk-ark{padding:30px clamp(20px,5vw,52px) calc(var(--hull) * 1.15 + 26px)}
 .hk .hero-tittel{font-size:var(--t-1);margin-top:18px;line-height:1;letter-spacing:-.035em}
@@ -695,6 +696,17 @@ figcaption{font-size:var(--t-5);color:var(--blekk-2);margin-top:10px;text-align:
 .slutt-kvitt .slutt-tekst:first-child{margin-top:0;color:var(--blekk)}
 .slutt-kvitt .sok .knapp{max-width:none;background:var(--blekk);color:#fff}
 .slutt-kvitt .knapp-mynt{background:var(--mynt-lys);color:var(--blekk)}
+
+/* ── videoen (WordPress-videoen på /hva-er-restskatt/, tilbake 18.12.2026). Stående 9:16, så den står smalt og midtstilt, aldri strukket
+   over spalta. Rammen er kvitteringens dobbelstrek (to blekkstreker med papiret imellom, som under summen), så den hører til papiret.
+   width/height i taggen og aspect-ratio her holder plassen før plakaten er lastet (ingen hopp). ─────────────────────────────────── */
+.video{display:block;width:min(100%,264px);margin-inline:auto;padding:5px;border:2px solid var(--blekk);border-radius:20px}
+.video video{display:block;width:100%;height:auto;aspect-ratio:9 / 16;object-fit:cover;border-radius:13px;background:var(--blekk);
+  box-shadow:0 0 0 2px var(--blekk)}
+/* fokusringen utenfor hele rammen, på papiret (med husets 3 px avstand lå den oppå den ytre blekkstreken: 75–84 % over 3:1) */
+.video video:focus-visible{outline-offset:9px}
+.slutt-kvitt .video{margin-top:26px}
+.slutt-kvitt .video + .kv-sum{margin-top:26px}
 
 /* ── klebrig søknadsknapp (bare telefon, bare sidene med søk) ─────────────────────────────────────────────────────────────── */
 .klebrig{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:var(--hvit);box-shadow:var(--sk-2)}
