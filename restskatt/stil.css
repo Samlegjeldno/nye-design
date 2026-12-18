@@ -164,8 +164,7 @@ body.har-klebrig .topp-knapp{visibility:hidden}
   -webkit-mask-image:linear-gradient(270deg,transparent 0,#000 9%,#000 44%,transparent 54%),linear-gradient(180deg,transparent 0,#000 48px,#000 62%,transparent 97%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,transparent 0,#000 9%,#000 44%,transparent 54%),linear-gradient(180deg,transparent 0,#000 48px,#000 62%,transparent 97%);
   mask-composite:intersect}
-  .hb::after{background:linear-gradient(180deg,rgba(255,255,255,0) 72%,var(--hvit) 100%),
-    radial-gradient(28% 50% at 72% 48%,rgba(250,253,249,.5),rgba(250,253,249,0) 100%)}}
+  .hb::after{background:radial-gradient(28% 50% at 72% 48%,rgba(250,253,249,.5),rgba(250,253,249,0) 100%)}}
 @media (max-width:1179px){.hb-bak{height:70%;opacity:.55;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 100%);mask-image:linear-gradient(180deg,#000 30%,transparent 100%)}}
 .hb::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
   linear-gradient(180deg,rgba(255,255,255,0) 72%,var(--hvit) 100%),
@@ -464,6 +463,14 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 .faq details[open] .faq-ikon{transform:rotate(180deg)}
 @media (prefers-reduced-motion:no-preference){.faq-ikon{transition:transform .2s ease}}
 .faq-svar{padding:0 20px 16px}
+.side-salg .faq{gap:0}
+.side-salg .faq details,.side-salg .faq details[open]{background:none;border:0;border-top:1px solid rgba(12,58,45,.18);border-radius:0;box-shadow:none}
+.side-salg .faq details:first-child{border-top:0}
+.side-salg .faq summary{min-height:0;padding:12px 4px}
+.side-salg .faq details:first-child > summary{padding-top:4px}
+.side-salg .faq details:last-child:not([open]) > summary{padding-bottom:4px}
+.side-salg .faq details:last-child .faq-svar{padding-bottom:4px}
+.side-salg .faq-svar{padding:0 4px 18px}
 .faq summary:focus-visible{outline-offset:-4px}
 .start-sek{padding-top:clamp(20px,1rem + 2vw,52px)}
 .hero + .start-sek{padding-top:clamp(4px,1vw - 4px,12px)}
@@ -525,7 +532,7 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 .g-to{display:grid;gap:36px;align-items:start}
 .g-to > *{margin:0!important}
 .g-tekst > *{max-width:var(--les)}
-@media (min-width:760px){.g-to{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,1rem + 3.5vw,80px)}
+@media (min-width:960px){.g-to{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,1rem + 3.5vw,80px)}
   .g-to:has(> .g-vis .tabell){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
   .g-to-h > .g-vis{order:-1}
   .g-to > .g-tekst{position:sticky;top:96px}}
@@ -533,10 +540,13 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 .g-vis .tabell{margin:0}
 .illu-par{display:grid;gap:28px;align-items:center}
 .illu-par > .g-tekst{margin:0}
-.illu{margin:0 auto;width:min(100%,300px)}
+.illu{margin:0 auto;width:min(100%,480px)}
 .illu-svg{display:block;width:100%;height:auto}
-@media (min-width:760px){.illu-par{grid-template-columns:minmax(0,var(--les)) minmax(0,380px);justify-content:space-between;gap:64px}.illu{width:100%}
-  .illu-venstre{grid-template-columns:minmax(0,420px) minmax(0,1fr)}.illu-venstre > .illu{order:-1}}
+@media (min-width:760px){.illu-par{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,1rem + 3vw,64px)}.illu{width:100%}
+  .illu-venstre > :is(.illu,.halvfoto){order:-1}}
+/* fotoet i halvspalta (kritikk 4) */
+.halvfoto{margin:0}
+.halvfoto img{display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;border-radius:var(--r);box-shadow:var(--sk-2)}
 .vindu{max-width:var(--maks);margin:0 auto;display:grid;gap:32px;align-items:start}
 .vindu-tekst{margin:0}
 @media (min-width:1024px){.vindu{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:72px}.vindu-tekst{position:sticky;top:110px;padding-top:12px}}
@@ -545,7 +555,7 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 .gruppe{list-style:none;padding:0;display:grid;gap:14px}
 .gf{background:var(--panel);border:1px solid var(--kant);border-radius:var(--r);padding:22px clamp(18px,2.2vw,26px);box-shadow:var(--sk-1)}
 .gf > * + *{margin-top:.75em}
-.gf p{font-size:var(--t-5);line-height:1.6;color:var(--blekk-2)}
+.gf p{font-size:var(--t-4);line-height:1.65;color:var(--blekk-2)}
 .gf p strong{color:var(--blekk);font-size:var(--t-4)}
 .g-stabel:has(> .gf:nth-child(2):last-child) > .gf:first-child{background:var(--blekk);color:#EAF3EC}
 .g-stabel:has(> .gf:nth-child(2):last-child) > .gf:first-child p{color:#D5E6DA}
@@ -566,7 +576,7 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 .g-trapp > li:nth-child(4){background:var(--blekk);color:#EAF3EC}
 .g-trapp > li:nth-child(4) :is(strong,a){color:#fff}
 .trapp-inn > * + *{margin-top:.6em}
-.trapp-inn p{font-size:var(--t-5);line-height:1.6}
+.trapp-inn p{font-size:var(--t-4);line-height:1.65}
 .trapp-inn p strong{font-size:var(--t-4)}
 .trapp-maal{display:flex;align-items:flex-end;gap:4px;height:36px;padding-top:4px}
 .trapp-maal i{flex:1;border-radius:3px;background:var(--salvie)}
@@ -609,30 +619,42 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 .fl-ikon{flex:none}
 .fl-inn{flex:1;min-width:0}
 .fl-inn > * + *{margin-top:4px}
-.flett-rad p{font-size:var(--t-5);line-height:1.6;color:var(--blekk-2)}
+.flett-rad p{font-size:var(--t-4);line-height:1.65;color:var(--blekk-2)}
 .flett-rad p strong{color:var(--blekk)}
 .flett-rad .kort-tittel{font-size:var(--t-4);line-height:1.35;padding-top:0}
 .fl-ikon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--blekk);color:var(--lime)}
 .fl-ikon .ikon{width:22px;height:22px}
 @media (min-width:1100px){.flett-rad > li{flex-direction:column;gap:16px;padding:22px 24px}}
 .flett + *{margin-top:32px!important}
-/* tre korte seksjoner som tre kort under hverandre: ikonet, overskriften og svaret øverst, teksten i to spalter */
+/* årsakene (kritikk 4): rett på disen, uten ramme; ikonet bærer punktet */
+.flett-aapen{gap:clamp(24px,1rem + 1.4vw,36px)}
+.flett-aapen .flett-rad{gap:clamp(24px,1rem + 1.4vw,36px) clamp(32px,1rem + 2.6vw,56px)}
+.flett-aapen .flett-rad > li{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+@media (min-width:1100px){.flett-aapen .flett-rad > li{padding:0}.flett-aapen .flett-rad{column-gap:48px}}
+/* tre korte seksjoner (kritikk 4): spalter med en grønn strek til venstre rett på disen, ingen kort. På PC står den lengste til
+   venstre og de to korte under hverandre til høyre, så spaltene blir omtrent like høye */
 .g > .k3-liste{max-width:none}
-.k3-liste{display:grid;gap:20px}
-.k3{background:var(--panel);border:1px solid var(--kant);border-radius:var(--r);padding:clamp(22px,1rem + 1.6vw,36px);box-shadow:var(--sk-1)}
-.k3-hode{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px 18px;align-items:center}
+.k3-liste,.k3-hoyre{display:grid;gap:clamp(32px,1.2rem + 2vw,48px)}
+@media (min-width:900px){.k3-liste{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,1rem + 3vw,72px);align-items:start}}
+.k3{padding-left:clamp(18px,1rem + .8vw,28px);border-left:4px solid var(--gronn)}
+.k3-hode{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px 16px;align-items:center}
 .k3-tittel{display:contents}
 .k3-tittel > h2{grid-column:2}
 .k3-tittel > .svar{grid-column:1 / -1;max-width:var(--les)}
-.k3-ikon{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--blekk);color:var(--lime)}
-.k3-ikon .ikon{width:26px;height:26px}
-.k3-tekst{margin-top:20px}
+.k3-ikon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--blekk);color:var(--lime)}
+.k3-ikon .ikon{width:22px;height:22px}
+.k3-tekst{margin-top:16px}
 .k3-tekst > p + p{margin-top:.9em}
-@media (min-width:900px){.k3-tekst{column-count:2;column-gap:48px}.k3-tekst > p{break-inside:avoid}
-  .k3-tekst:has(> p:nth-child(2):last-child){column-count:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:start}
-  .k3-tekst:has(> p:nth-child(2):last-child) > p + p{margin-top:0}}
-@media (max-width:599px){.k3{padding:20px 18px}.k3-hode{grid-template-columns:44px minmax(0,1fr);gap:12px 14px}.k3-ikon{width:44px;height:44px;border-radius:14px}
-  .k3-ikon .ikon{width:22px;height:22px}.k3-tekst{margin-top:16px}}
+.k3-tekst > *{max-width:var(--les)}
+/* instansene (kritikk 4): en liste med ikon og en strek mellom punktene, ikke kort */
+.g-liste{gap:0}
+.g-liste > li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;padding:18px 0;border-top:1px solid rgba(12,58,45,.16)}
+.g-liste > li:first-child{padding-top:0;border-top:0}
+.g-liste > li:last-child{padding-bottom:0}
+.gl-ikon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--blekk);color:var(--lime)}
+.gl-ikon .ikon{width:22px;height:22px}
+.gl-inn{padding-top:9px}
+.gl-inn p{font-size:var(--t-4);line-height:1.65;color:var(--blekk-2)}
 /* stegene i to spalter (fristene og rådene): numrene bærer rekkefølgen, så streken mellom stegene tas bort */
 @media (min-width:900px){.trinn-spalter .g > .komp:has(> .trinn){max-width:none}
   .trinn-spalter .komp > .trinn{display:block;column-count:2;column-gap:56px}
@@ -948,9 +970,44 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 @media (max-width:599px){.lofte-tittel{max-width:12em;text-wrap:balance}.lofter{gap:14px}.lofte-ikon .ikon{width:38px;height:38px}
   .g-rader > li,.g-trapp > li,:is(.g,.g-vis) .ikonliste > li{padding:15px 16px;gap:14px}.gf{padding:18px 16px}.g-rader,.g-trapp,.gruppe{gap:10px}}
 
+/* kritikk 4 (18.12.2026): telefon og nettbrett får bildet i et eget felt øverst, skarpt og med hele ansiktet (som rentesjekk.no på
+   telefon), lys fade nederst, og kortet overlapper den nedre delen av feltet. Mannen står midt i feltet: bildet er --bh høyt, issen
+   står 0,17 bildehøyder ned og midten av ham 0,45 bildehøyder inn (speilet). Variantene med portrettet i kortet (foto) og fristen
+   (frist) får ikke knappen over folden på 360 × 640 med feltet, og beholder den lyse bakgrunnen. */
+@media (max-width:1179px){
+  .hb:not(.hk-g-foto):not(.hk-g-frist){--felt:210px;--bh:470px;--luft:24px}
+  .hb:not(.hk-g-foto):not(.hk-g-frist) .hb-bak{filter:none;opacity:1;width:auto;height:var(--bh);max-width:none;
+    top:calc(var(--topp-h) + var(--luft) - var(--bh) * .17);left:min(0px,calc(50% - var(--bh) * .45));
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(var(--bh) * .17 - var(--luft) + var(--felt) - 90px),transparent calc(var(--bh) * .17 - var(--luft) + var(--felt) + 10px));
+    mask-image:linear-gradient(180deg,#000 0,#000 calc(var(--bh) * .17 - var(--luft) + var(--felt) - 90px),transparent calc(var(--bh) * .17 - var(--luft) + var(--felt) + 10px))}
+  .hero.hb:not(.hk-g-foto):not(.hk-g-frist) .hero-inn{padding-top:calc(var(--felt) - 70px)}
+  .hb:not(.hk-g-foto):not(.hk-g-frist)::after{background:linear-gradient(180deg,rgba(255,255,255,0) 72%,var(--hvit) 100%)}
+}
+@media (min-width:600px) and (max-width:1179px){.hb:not(.hk-g-foto):not(.hk-g-frist){--felt:280px;--bh:max(760px,calc(100vw / 1.5 + 2px));--luft:34px}}
+
+/* kritikk 4, kortere telefon: anmeldelsene som en sveiperad (ingen ekstra tabulatorstopp: kortenes egne knapper tar fokus og ruller
+   kortet fram), og innholdslista i et nedtrekk */
+@media (max-width:759px){
+  .sitat-sek .sitater{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+    margin-inline:calc(-1 * var(--gutter));padding:4px var(--gutter) 10px;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+  .sitat-sek .sitater::-webkit-scrollbar{display:none}
+  .sitat-sek .sitater > li{flex:0 0 84%;scroll-snap-align:start}
+}
+.toc-nedtrekk summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:-6px 0 4px;padding:6px 0;
+  border-radius:12px;cursor:pointer}
+.toc-nedtrekk summary::-webkit-details-marker{display:none}
+.toc-nedtrekk summary:hover{background:var(--hvit)}
+.toc-nedtrekk details:not([open]) summary{margin-bottom:-6px}
+.toc-nedtrekk summary:hover{background:none}
+.toc-pil{display:grid;place-items:center;width:28px;height:28px;color:var(--gronn-d)}
+.toc-pil .ikon{width:20px;height:20px;stroke-width:2.4}
+.toc-nedtrekk details[open] .toc-pil{transform:rotate(180deg)}
+/* tillitsbåndet i to spalter (600–1099 px): titlene på to linjer hver, så titlene side om side har like mange linjer */
+@media (min-width:600px) and (max-width:1099px){.lofte-tittel{max-width:12em;text-wrap:balance}}
+
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
 /* beskjæringen av rådgiverbildene (4:5-utsnittet), regnet fra ansiktet (bygg.py) */
 img.fy29{object-position:50% 29%}img.fy50{object-position:50% 50%}
 /* rutenettets rader på forsiden: spaltene så brede som teksten i kortet er lang (maler.flett) */
-@media (min-width:1100px){.fk-334-364-302{grid-template-columns:minmax(0,334fr) minmax(0,364fr) minmax(0,302fr)}.fk-480-520{grid-template-columns:minmax(0,480fr) minmax(0,520fr)}.fk-505-495{grid-template-columns:minmax(0,505fr) minmax(0,495fr)}.fk-535-465{grid-template-columns:minmax(0,535fr) minmax(0,465fr)}.fk-655-345{grid-template-columns:minmax(0,655fr) minmax(0,345fr)}}
+@media (min-width:1100px){.fk-322-358-320{grid-template-columns:minmax(0,322fr) minmax(0,358fr) minmax(0,320fr)}.fk-500-500{grid-template-columns:minmax(0,500fr) minmax(0,500fr)}.fk-660-340{grid-template-columns:minmax(0,660fr) minmax(0,340fr)}}

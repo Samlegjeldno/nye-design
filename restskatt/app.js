@@ -173,3 +173,6 @@
     maal.forEach(function (m) { if (m) o2.observe(m); });
   }
 })();
+
+// forsiden (kritikk 4): innholdslista står i et nedtrekk som er åpent i HTML-en, så lenkene alltid er der; på telefon lukkes det
+document.querySelectorAll('.toc-nedtrekk details[open]').forEach(d => { if (matchMedia('(max-width: 759px)').matches) d.open = false; });
