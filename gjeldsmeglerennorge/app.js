@@ -22,6 +22,19 @@
     meny.addEventListener('click', function (e) { if (e.target.closest('a')) sett(false); });
   }
 
+  // nedtrekket under «Fagartikler» på PC (runde 16): knappen åpner og lukker; Escape, klikk utenfor og fokus ut av punktet lukker
+  if (meny) meny.setAttribute('data-js', '');
+  d.querySelectorAll('.under-knapp').forEach(function (b) {
+    var li = b.parentNode;
+    var sett = function (aapen) { b.setAttribute('aria-expanded', aapen ? 'true' : 'false'); };
+    b.addEventListener('click', function () { sett(b.getAttribute('aria-expanded') !== 'true'); });
+    li.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { sett(false); b.focus(); }
+    });
+    li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) sett(false); });
+    d.addEventListener('click', function (e) { if (!li.contains(e.target)) sett(false); });
+  });
+
   // kampanjestripa kan lukkes (som i dag); fokus går til logoen
   var stripe = d.querySelector('[data-stripe]');
   if (stripe) {
