@@ -104,7 +104,10 @@
   if (dtoc && 'IntersectionObserver' in window) {
     var lenker = Array.prototype.slice.call(dtoc.querySelectorAll('a[href^="#"]'));
     var maal = lenker.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
-    var marker = function (i) { lenker.forEach(function (a, j) { if (j === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); };
+    // runde 14: punktene før det du leser er merket som lest (data-lest på li), så lista viser veien gjennom kapitlene
+    var marker = function (i) { lenker.forEach(function (a, j) {
+      if (j === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      if (j < i) a.parentNode.setAttribute('data-lest', ''); else a.parentNode.removeAttribute('data-lest'); }); };
     var synligeD = new Map();
     var io = new IntersectionObserver(function (oppf) {
       oppf.forEach(function (o) { synligeD.set(o.target, o.isIntersecting); });

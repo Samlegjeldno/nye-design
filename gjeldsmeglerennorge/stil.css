@@ -1,8 +1,9 @@
-/* gjeldsmeglerennorge.no, «det pregede seglet» (runde 13, 18.12.2026). Generert inn i sidemappa av bygg.py: rediger statisk/stil.css,
+/* gjeldsmeglerennorge.no, «stempelet» (runde 14, 18.12.2026; fra «det pregede seglet», runde 13). Generert inn i sidemappa av bygg.py: rediger statisk/stil.css,
    ikke kopien.
    Idéen: en megler forhandler for deg og klipper gjelden (saksa og kortet i logoen), og avtalen får et segl. To grep går igjen: kanten
    en takkesaks klipper (i heroen: forsidens flate er klippet over på tvers bak kortet, og undersidenes hero slutter med den samme kanten),
-   og seglet, logoens sirkel med takket kant, som bærer hakene, kapittelnumrene, nodene og emblemene.
+   og seglet, logoens runde skive med en ring rundt (et stempel på avtalen), som bærer kapittelnumrene og emblemene; hakene og nodene er
+   skiva alene. (Runde 13 hadde takket kant på seglet; kritikeren leste den som et rabattmerke.)
    Fargene er logoens egne: hvitt papir, is (logoens turkis lyst) og turkis som aksent; blekk i teksten og én mørk knapp (dyp petrol) som
    det sterkeste objektet. Ingen krem, ingen salvie. Én familie (Mona Sans) i to bredder: H1 og H2 i den brede (125 %), alt annet normalt.
    Ingen skillelinjer og ingen buede seksjonskanter: flatene skifter rett. Ett skyggesystem i tre nivåer (box-shadow; filter:drop-shadow
@@ -24,11 +25,13 @@
   --maks:1180px;--les:680px;--gutter:20px;--pad-sek:clamp(56px,7vw,112px);--pad-kap:clamp(48px,6vw,96px);
   --r-1:12px;--r-2:16px;--r-3:28px;                                   /* tre radier: små (spørsmål, felt), kort, store kort */
   --bue:0px;                                                            /* runde 13: ingen buede seksjonskanter (flatene skifter rett) */
-  --tagg:url(/nye-design/gjeldsmeglerennorge/bilder/tagg.svg);--tagg-b:18px;--tagg-h:9px;          /* takkesakskanten: spisse tenner, 18 × 9 px */
+  --tagg:url(/nye-design/gjeldsmeglerennorge/bilder/tagg.svg);--tagg-b:22px;--tagg-h:11px;        /* takkesakskanten (runde 14): 22 × 11 på telefon, 30 × 14, 36 × 17 på PC */
   --sk-1:0 1px 2px rgba(11,43,47,.05),0 10px 22px -16px rgba(6,39,42,.32);
   --sk-2:0 1px 2px rgba(11,43,47,.05),0 20px 40px -26px rgba(6,39,42,.38);
   --sk-3:0 1px 2px rgba(11,43,47,.05),0 30px 60px -32px rgba(6,39,42,.42)}
 @media (min-width:900px){:root{--t-4:1.125rem}}
+@media (min-width:600px){:root{--tagg-b:30px;--tagg-h:14px}}
+@media (min-width:1100px){:root{--tagg-b:36px;--tagg-h:17px}}
 @media (max-width:600px){:root{--gutter:16px}}
 @media (max-width:359px){:root{--gutter:12px}}
 *,*::before,*::after{box-sizing:border-box}
@@ -38,6 +41,7 @@ body{margin:0;background:var(--papir);color:var(--blekk);font-family:var(--font)
 img,svg,video{max-width:100%;height:auto;display:block}
 h1,h2,h3,h4,h5,h6{margin:0;color:var(--blekk);font-weight:var(--v-3);font-stretch:var(--bred);letter-spacing:-.02em;line-height:1.08}
 h1,h2{letter-spacing:-.034em;--tegn:.71}
+h2,.slutt-tittel,.gratis-tittel{font-stretch:var(--bred)}          /* runde 14: én form per nivå, H2 alltid i den brede */
 h3,h4,h5,h6{font-weight:var(--v-2);font-stretch:100%;letter-spacing:-.01em;line-height:1.22}
 p{margin:0 0 1em}
 strong,b{font-weight:var(--v-2)}
@@ -76,16 +80,21 @@ main :is(p,.punkter li,.nummer li,.kildeliste li,td,th,figcaption) a:not([class]
   transition:background-color .2s,box-shadow .2s}
 :is(.lenkekort a,.post):hover,:is(.lenkekort a,.post):focus-within,.tj-kort:has(.tj-lenke:hover){--fyll:var(--kort-hover,var(--mint));box-shadow:var(--sk-2)}
 :where(.trekk details,.faq details,.kildeboks,.tabell,.refs details){border-radius:var(--r-1)}
-/* seglet (runde 13): en takket sirkel. .takk gir formen (14 buer, små segl), .takk-fin den fine (28 buer, emblemer og store segl);
-   fargen er bakgrunnen, så samme form er turkis, petrol eller is. Logomerket står som segl inne i en takket ring i turkis */
-.takk{-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;border-radius:0!important}
-.takk-fin{-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat;border-radius:0!important}
-.segl{display:block;width:60px;height:60px;margin:0 auto 18px;background:url(/nye-design/gjeldsmeglerennorge/bilder/merke.svg) center/76% no-repeat,var(--is-2);
-  -webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat}
+/* seglet (runde 14): stempelet. Logoens runde skive (merket selv der det står, ellers turkis eller petrol med ikonet) og en tynn ring med
+   luft rundt, som et stempel på en avtale. Ringen er en outline med offset, så luften er gjennomsiktig og står riktig på alle flater.
+   Små segl (hakene, nodene, numrene i lister) er skiva alene; ringen bærer de store (emblemene, kapittelnumrene, seglet i sluttkortet). */
+.segl{display:block;width:60px;height:60px;margin:0 auto 24px;background:url(/nye-design/gjeldsmeglerennorge/bilder/merke.svg) center/100% no-repeat;border-radius:50%;
+  outline:2px solid var(--teal);outline-offset:5px}
 .merke-skive{display:block;width:28px;height:28px;flex:none;background:url(/nye-design/gjeldsmeglerennorge/bilder/merke.svg) center/contain no-repeat}
 .merke-strek{display:block;width:40px;height:40px;background:currentColor;-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/merke-strek.svg) center/contain no-repeat;
   mask:url(/nye-design/gjeldsmeglerennorge/bilder/merke-strek.svg) center/contain no-repeat}
-.merke-stor{display:block;width:clamp(84px,9vw,112px);height:clamp(84px,9vw,112px);margin:0 auto 22px;background:url(/nye-design/gjeldsmeglerennorge/bilder/merke.svg) center/76% no-repeat,var(--is-2);-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat}
+.merke-stor{display:block;width:clamp(84px,9vw,112px);height:clamp(84px,9vw,112px);margin:0 auto 28px;background:url(/nye-design/gjeldsmeglerennorge/bilder/merke.svg) center/100% no-repeat;border-radius:50%;
+  outline:2px solid var(--teal);outline-offset:6px}
+/* ringen på de store seglene (runde 14): luft og en tynn ring i skivas farge; ved peker følger ringen skiva */
+.hero-emblem,.hero-merke,.snarvei-segl,.fordel-emblem{outline:2px solid var(--teal);outline-offset:4px;transition:background-color .2s,color .2s,outline-color .2s}
+.ka-ikon,.sitat-merke{outline:1.5px solid var(--teal);outline-offset:3px}
+.merkeflate .sitat-merke{outline-color:var(--knapp)}
+.snarveier a:is(:hover,:focus-visible) .snarvei-segl,.kontakt-aapen a:is(:hover,:focus-visible) .ka-ikon{outline-color:var(--knapp)}
 
 /* ── hopp, kampanjestripa, toppen ───────────────────────────────────────────────────────────────── */
 .hopp{position:absolute;left:12px;top:-80px;z-index:60;background:var(--blekk);color:#fff;padding:12px 18px;border-radius:12px;font-weight:var(--v-2);text-decoration:none}
@@ -220,7 +229,7 @@ main :is(p,.punkter li,.nummer li,.kildeliste li,td,th,figcaption) a:not([class]
 .hero-inn{position:relative;max-width:var(--maks);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
 .hero-tittel{font-size:var(--t-1);line-height:1.04;text-wrap:balance;margin:0 auto;max-width:19ch;letter-spacing:-.026em}
 .hero-tittel .tone{color:var(--lenke)}
-.hero-under{--fs:var(--t-3);font-size:var(--fs);font-weight:var(--v-1);font-stretch:100%;letter-spacing:0;color:var(--blekk-2);line-height:1.4;margin:14px auto 0;
+.hero-under{--fs:var(--t-3);font-size:var(--fs);font-weight:var(--v-1);font-stretch:var(--bred);letter-spacing:0;color:var(--blekk-2);line-height:1.4;margin:14px auto 0;
   max-width:40ch;text-wrap:balance}
 .hero .byline{margin:16px 0 0}
 .status{margin:14px 0 0;font-weight:var(--v-2)}
@@ -233,7 +242,7 @@ img.hero-foto{position:absolute;z-index:-2;top:0;left:0;width:100%;height:100%;p
 /* forsiden: flaten er klippet over på tvers med en takkesaks bak kortet: kalk over, is under, og kanten mellom dem er tennene. Kortet står
    alene, midt i og over kanten; ingenting ved siden av det. Tennene er pynt for øyet (aria-hidden). Heroen slutter rett mot den hvite
    seksjonen under. */
-.hero-kort{--delt:60%;display:grid;place-items:center;padding:52px var(--gutter) 80px;overflow:hidden;
+.hero-kort{--delt:44%;display:grid;place-items:center;padding:52px var(--gutter) clamp(40px,4.4vw,64px);overflow:hidden;
   background:linear-gradient(180deg,#F2F8F8 0,#F6FAFA var(--delt),var(--is-2) var(--delt),var(--is-2) 100%)}
 .hero-kort .hero-inn{width:100%}
 .bak{position:absolute;inset:0;z-index:-1;overflow:hidden;isolation:isolate;pointer-events:none}
@@ -286,36 +295,37 @@ img.hero-foto{position:absolute;z-index:-2;top:0;left:0;width:100%;height:100%;p
 .haker{list-style:none;margin:20px auto 0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:max-content;max-width:100%}
 .haker li{display:flex;align-items:center;gap:12px;font-weight:var(--v-2);text-align:left;line-height:1.3}
 .haker .hake{width:26px;height:26px;padding:6px;background:var(--teal);color:#fff;stroke-width:3;
-  -webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat}
+  border-radius:50%}
 
 /* undersidene (runde 13): ingen kort og ingen boks i heroen; teksten står rett på flaten, midtstilt. Flaten går fra kalk mot den motsatte
    tonen av seksjonen under, og heroen slutter med takkesakskanten: tennene står i seksjonens egen farge, så den glir rett over i den.
    Ingen stripe, ingen bue og ingen merke på kanten. */
 .hero-side{--kortflate:var(--hvit);--under:var(--papir);--over:var(--is);
   background:linear-gradient(180deg,#F2F8F8 0,var(--over) 100%);text-align:center;overflow:hidden;
-  padding:clamp(36px,5vw,76px) var(--gutter) clamp(56px,6vw,96px)}
+  padding:clamp(36px,5vw,76px) var(--gutter) clamp(44px,5vw,80px)}
 .hero-side:has(+ .f2){--under:var(--is);--over:#F8FBFB}
 .hero-side:last-child{--under:var(--fot)}          /* 404: heroen er det siste i <main>, så tennene står i bunnens farge */
 .hero-side::after{content:"";position:absolute;z-index:0;left:0;right:0;bottom:-1px;height:calc(var(--tagg-h) + 1px);pointer-events:none;
   background:var(--under);-webkit-mask:var(--tagg) 0 100%/var(--tagg-b) var(--tagg-h) repeat-x;mask:var(--tagg) 0 100%/var(--tagg-b) var(--tagg-h) repeat-x}
-.hero-side + .sek,.hero-side + .ledd-sek{padding-top:clamp(8px,2vw,24px)}
+/* luft under kanten (runde 14: H2 og kort sto 12–30 px under tennene): like mye luft under kanten som i en vanlig seksjon, litt mindre i heroen */
+main > .hero-side + :is(.sek,.ledd-sek,section){padding-top:clamp(40px,4.6vw,68px)}
 .hero-tekst{width:100%;max-width:820px;container-type:inline-size;position:relative}
 /* sidens ikon i en skive i sjøglass, med seglets ring (luft og en tynn ring); hel og lukket, aldri stiplet */
 .hero-emblem{display:grid;place-items:center;width:clamp(64px,6vw,84px);height:clamp(64px,6vw,84px);margin:0 auto clamp(18px,2vw,26px);
-  background:var(--teal);color:#fff;-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat}
+  background:var(--teal);color:#fff;border-radius:50%}
 .hero-emblem .ikon{width:44%;height:44%;stroke-width:2}
-.hero-emblem.e-merke{background:url(/nye-design/gjeldsmeglerennorge/bilder/merke.svg) center/74% no-repeat,var(--is-2)}
+.hero-emblem.e-merke{background:url(/nye-design/gjeldsmeglerennorge/bilder/merke.svg) center/100% no-repeat}
 /* kontakt: merket over tittelen, som et segl */
 .hero-merke{display:block;width:clamp(68px,6.4vw,92px);height:clamp(68px,6.4vw,92px);margin:0 auto clamp(16px,2vw,24px);
-  background:url(/nye-design/gjeldsmeglerennorge/bilder/merke.svg) center/76% no-repeat,var(--is-2);
-  -webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat}
+  background:url(/nye-design/gjeldsmeglerennorge/bilder/merke.svg) center/100% no-repeat;
+  border-radius:50%}
 /* ingressen: eget trinn med fast målebredde (rundt 60 tegn); en lang ingress ett trinn ned, samme rekkefølge (knappen under) */
 .hero-side .ingress{font-size:var(--t-3);line-height:1.52;color:var(--blekk);margin:18px auto 0;max-width:60ch;text-wrap:balance}
 .hero-side .ingress.lang-ingress{font-size:var(--t-4);line-height:1.58;max-width:66ch}
 .hero-side .hero-under + .ingress,.hero-side .byline + .ingress{margin-top:14px}
 .hero-side .sok-hero{margin:28px auto 0;width:100%;max-width:440px}
 .hero-side .sok-hero .knapp{width:100%}
-@media (max-width:599px){.hero-side{padding-top:18px}.hero-side .ingress{font-size:var(--t-4);margin-top:12px}.hero-side .ingress.lang-ingress{font-size:var(--t-5)}
+@media (max-width:599px){.hero-side{padding-top:30px}.hero-side .ingress{font-size:var(--t-4);margin-top:12px}.hero-side .ingress.lang-ingress{font-size:var(--t-5)}
   .hero-side .sok-hero{margin-top:18px}.hero-emblem{width:48px;height:48px;margin-bottom:14px}.hero-merke{width:60px;height:60px}
   .hero-side .byline{margin-top:10px}}
 /* lave skjermer på PC (1366 × 648): emblemet og luften over mindre, så knappen står over folden også med en lang tittel */
@@ -355,7 +365,7 @@ img.hero-foto{position:absolute;z-index:-2;top:0;left:0;width:100%;height:100%;p
 .sek{padding:var(--pad-sek) var(--gutter)}
 .sek.kap{padding-block:var(--pad-kap)}
 /* runde 13: ingen buede seksjonskanter. Flatene skifter rett (papir og is veksler), og seglet bærer formen i stedet */
-.hero + .sek.kap{padding-top:clamp(8px,2vw,24px)}
+.hero-kort + .sek.kap{padding-top:clamp(8px,2vw,24px)}
 .svar-lik{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sek-inn{max-width:var(--maks);margin:0 auto;container-type:inline-size}
 .les{max-width:var(--les);margin:0 auto;display:flow-root}
@@ -368,7 +378,7 @@ img.hero-foto{position:absolute;z-index:-2;top:0;left:0;width:100%;height:100%;p
 /* et seksjonshode (overtittel, tittel, svarsetning) er midtstilt; en mindre overskrift som åpner en sentrert seksjon står som H2 */
 .hode > :is(h2,h3,h4,h5,h6,.svar),.sentrert.hode > p{text-align:center}
 .les.hode > .overtittel{display:flex;justify-content:center}
-.les.hode > :is(h2,h3,h4,h5,h6):not(.overtittel){font-size:var(--t-2);font-weight:var(--v-3);letter-spacing:-.02em;line-height:1.08;margin-bottom:.5em;text-wrap:balance}
+.les.hode > :is(h2,h3,h4,h5,h6):not(.overtittel){font-size:var(--t-2);font-weight:var(--v-3);font-stretch:var(--bred);letter-spacing:-.02em;line-height:1.08;margin-bottom:.5em;text-wrap:balance}
 .les.sentrert.hode > p,.les.hode > .svar{margin-left:auto;margin-right:auto;max-width:56ch;text-wrap:balance}
 .overtittel{display:inline-flex;align-items:center;gap:10px;color:var(--lenke);font-size:var(--t-5)!important;font-weight:var(--v-2)!important;font-stretch:100%;
   letter-spacing:.01em!important;margin:0 0 12px!important}
@@ -389,7 +399,7 @@ img.hero-foto{position:absolute;z-index:-2;top:0;left:0;width:100%;height:100%;p
 /* punktlister: et lite turkis segl */
 .punkter{margin:0 0 1.2em;padding:0;list-style:none}
 .punkter li{position:relative;padding-left:28px;margin:0 0 .55em}
-.punkter li::before{content:"";position:absolute;left:4px;top:.52em;width:12px;height:12px;background:var(--teal);-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat}
+.punkter li::before{content:"";position:absolute;left:4px;top:.52em;width:12px;height:12px;background:var(--teal);border-radius:50%}
 .punkter li:last-child,.nummer li:last-child{margin-bottom:0}
 .punkter li.lenke-alene:not(:last-child){margin-bottom:2px}.punkter li.lenke-alene::before{top:17px}
 .lenke-alene > a{display:inline-flex;align-items:center;min-height:44px}
@@ -398,7 +408,7 @@ img.hero-foto{position:absolute;z-index:-2;top:0;left:0;width:100%;height:100%;p
 .nummer{margin:0 0 1.2em;padding:0;list-style:none}
 .nummer li{display:flex;gap:14px;margin:0 0 .7em;align-items:flex-start}
 .nummer .nr{flex:none;width:34px;height:34px;display:grid;place-items:center;font-weight:var(--v-3);font-stretch:125%;font-size:var(--t-5);line-height:1;
-  margin-top:-.1em;color:#fff;background:var(--knapp);-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat}
+  margin-top:-.1em;color:#fff;background:var(--knapp);border-radius:50%}
 .nummer .nr-tekst{min-width:0}
 .haker-liste li::before{content:none}
 
@@ -408,7 +418,7 @@ img.hero-foto{position:absolute;z-index:-2;top:0;left:0;width:100%;height:100%;p
 .figur{margin:32px 0}
 .figur img,.post-bilde{filter:url(#duo)}
 .figur.illustrasjon img,.post-bilde.tegning{background:#fff}          /* hvit bunn i rammen; duotonen gjør den til is */
-.figur.illustrasjon img,.post-bilde.tegning{filter:url(#duo-t)}
+.figur.illustrasjon img{filter:url(#duo-t)}          /* bloggen: tegningene får samme duotone som fotografiene (runde 14) */
 .figur.person img,.post-bilde.person,.hero-foto,.vinner video,.vinner-foto.person{filter:sepia(.1) saturate(.96) brightness(1.02);background:none}
 .figur img{display:block;width:100%;max-width:500px;aspect-ratio:3/2;object-fit:cover;margin:0 auto;border-radius:var(--r-2)}
 .figur a{display:block;border-radius:var(--r-2)}
@@ -457,7 +467,7 @@ img.hero-foto{position:absolute;z-index:-2;top:0;left:0;width:100%;height:100%;p
 
 /* sitater */
 .sitat{margin:30px 0;padding:28px clamp(22px,4vw,34px);display:flex;flex-direction:column;position:relative}
-.sitat-merke{display:grid;place-items:center;width:46px;height:46px;background:var(--teal);color:#fff;margin-bottom:16px;-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat}
+.sitat-merke{display:grid;place-items:center;width:46px;height:46px;background:var(--teal);color:#fff;margin-bottom:16px;border-radius:50%}
 .sitat-merke .ikon{width:22px;height:22px;fill:currentColor;stroke:none}
 .sitat blockquote{margin:0}
 .sitat blockquote p{font-size:var(--t-4);line-height:1.6;margin:0}
@@ -466,7 +476,11 @@ img.hero-foto{position:absolute;z-index:-2;top:0;left:0;width:100%;height:100%;p
 .sitater{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:18px}
 .sitater > li{display:flex}
 .sitater .sitat{margin:0;width:100%;box-shadow:var(--sk-2)}
-@media (min-width:900px){.sitater{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){.sitater{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sitater:has(> .sitat-bred){grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px;margin-inline:auto}
+  .sitater > .sitat-bred{grid-column:1/-1;order:1}
+  .sitat-bred .sitat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:24px;padding-block:24px}
+  .sitat-bred .sitat-merke{margin:0}.sitat-bred figcaption{margin:0;padding:0}}
 
 /* trekkspill og spørsmål: eget tegn, en skive med pil som snus (aldri pluss: plusset er samlegjeld.no sitt). Ved peker skifter kortet
    tone og skiva fylles med petrol; åpent står skiva i petrol. Svaret åpner mykt (bevegelse nederst). */
@@ -510,7 +524,7 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 .toc .toc-tekst{padding-top:calc((34px - 1.3em) / 2)}
 .dok-toc .toc-sub .toc-tekst{padding-top:0}.dok-toc .toc-sub .toc-prikk{margin-top:calc((1.3em - 8px) / 2)}
 .node.node-nr{width:34px;height:34px;flex:none;display:grid;place-items:center;color:var(--blekk);font-weight:var(--v-3);font-stretch:125%;
-  font-size:var(--t-5);line-height:1;background:var(--kortflate,var(--sjo));transition:background-color .18s,color .18s;-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat}
+  font-size:var(--t-5);line-height:1;background:var(--kortflate,var(--sjo));transition:background-color .18s,color .18s;border-radius:50%}
 .toc a:hover .node.node-nr,.toc a[aria-current] .node.node-nr{background:var(--knapp);color:#fff}
 /* runde 13: innholdslistene står i én spalte på alle bredder (to spalter ga punkter side om side med ulikt linjetall) */
 @media (min-width:900px){.toc.lange-ord a{font-size:var(--t-5)}}
@@ -524,19 +538,16 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 .kilde-sek{padding-top:0}
 .f1 + .kilde-sek.f2,.f2 + .kilde-sek.f1{padding-top:var(--pad-sek)}
 
-/* ── avslutningen (runde 13): siden slutter der den begynte. Flaten er klippet over på tvers bak kortet med den samme takkesakskanten:
-   seksjonens flate over, den andre tonen under. ─────────────────────────────────────────────────────────────────────────────── */
-.sek.slutt{--under:var(--is);position:relative;overflow:hidden;isolation:isolate;
-  background:linear-gradient(180deg,var(--flate) 0,var(--flate) 58%,var(--under) 58%,var(--under) 100%)}
-.sek.slutt.f2{--under:var(--papir)}
-.sek.slutt::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(58% - var(--tagg-h) + 1px);height:var(--tagg-h);pointer-events:none;
-  background:var(--under);-webkit-mask:var(--tagg) 0 100%/var(--tagg-b) var(--tagg-h) repeat-x;mask:var(--tagg) 0 100%/var(--tagg-b) var(--tagg-h) repeat-x}
+/* ── avslutningen (runde 14): siden slutter med den samme takkesakskanten som heroen. Seksjonen er én tonet flate (is-2), og tennene
+   klipper seg opp i seksjonen over; kortet står helt på den tonede flaten (kritikeren: kortet sto halvt på hvitt, og kanten forsvant). ── */
+.sek.slutt{--flate:var(--is-2);--kortflate:var(--hvit);position:relative;isolation:isolate;background:var(--is-2)}
+.sek.slutt::before{content:"";position:absolute;z-index:1;left:0;right:0;top:calc(1px - var(--tagg-h));height:var(--tagg-h);pointer-events:none;
+  background:var(--is-2);-webkit-mask:var(--tagg) 0 100%/var(--tagg-b) var(--tagg-h) repeat-x;mask:var(--tagg) 0 100%/var(--tagg-b) var(--tagg-h) repeat-x}
 .slutt-tekst{text-wrap:balance}
 .sok-to{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px}
 .slutt-kort{position:relative;max-width:760px;margin:0 auto;padding:clamp(34px,4vw,52px) clamp(20px,5vw,64px) clamp(40px,4.6vw,60px);text-align:center;
   container-type:inline-size;border-radius:var(--r-3);box-shadow:var(--sk-3)}
 .slutt-kort{--fyll:var(--hvit)}
-.f1 .slutt-kort,.f1.slutt .slutt-kort{border:1px solid rgba(6,39,42,.09)}
 .slutt-kort .segl{margin-bottom:20px}
 .slutt-tittel{--fs:var(--t-2);font-size:var(--fs);font-weight:var(--v-3);font-stretch:var(--bred);letter-spacing:-.02em;line-height:1.08;margin:0 0 12px;text-wrap:balance}
 .slutt-kort .slutt-tittel + .sok{margin-top:22px}
@@ -547,8 +558,9 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 @media (max-width:599px){.slutt .knapp,.sok-seksjon .knapp,.sok-bunn .knapp,.vinner-tekst .knapp{width:100%}}
 
 /* ── forsiden ───────────────────────────────────────────────────────────────────────────────────── */
-/* snarveiene (runde 13): seks raske veier, hver et segl med ikonet og navnet under. Ingen flis: lista lenger ned har teksten, her er det
-   bare veien. To og to på telefon, tre og tre på nettbrett, seks på rad på PC. Ved peker fylles seglet med petrol og navnet får strek. */
+/* snarveiene (runde 14): avslutningen av heroen, under kortet på den nedre flaten: en rolig linje med seks veier videre fra knappen (et lite
+   segl med ikonet og navnet ved siden av), ikke en rad med store ikoner. Lista lenger ned har tekstene; her er det bare veien. Ved peker
+   fylles seglet med petrol og navnet får strek. */
 .snarveier{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;max-width:var(--maks)}
 @media (min-width:600px){.snarveier{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 16px}}
 @media (min-width:1100px){.snarveier{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}}
@@ -556,16 +568,25 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 .snarveier li{display:flex}
 .snarveier a{--fyll:transparent;box-shadow:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 4px;color:var(--blekk);font-weight:var(--v-2);
   text-decoration:none;text-align:center;line-height:1.25;border-radius:var(--r-1)}
-.snarvei-segl{display:grid;place-items:center;width:72px;height:72px;background:var(--teal);color:#fff;transition:background-color .2s,color .2s;-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat}
+.snarvei-segl{display:grid;place-items:center;width:72px;height:72px;background:var(--teal);color:#fff;transition:background-color .2s,color .2s;border-radius:50%}
 .snarvei-segl .ikon{width:30px;height:30px;stroke-width:2.1}
 .snarvei-tekst{white-space:nowrap;font-size:var(--t-4)}
 @media (max-width:599px){.snarvei-tekst{font-size:var(--t-5)}.snarvei-segl{width:60px;height:60px}.snarvei-segl .ikon{width:26px;height:26px}}
 .snarveier a:is(:hover,:focus-visible) .snarvei-segl{background:var(--knapp);color:#fff}
 .snarveier a:hover .snarvei-tekst{text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:.24em;text-decoration-thickness:2px}
-.snar-sek{padding-block:clamp(40px,4.4vw,64px)}
+.snar-hero{width:100%;max-width:var(--maks);margin:clamp(26px,3vw,40px) auto 0}
+.snar-hero .snarveier{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px}
+@media (min-width:1240px){.snar-hero .snarveier{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 16px}}          /* like brede spor, innholdet midt i */
+.snar-hero .snarveier a{flex-direction:row;justify-content:center;gap:10px;min-height:48px;padding:4px 2px;font-size:var(--t-5)}
+.snar-hero .snarvei-segl{flex:none;width:34px;height:34px;background:var(--hvit);color:var(--lenke);outline:0}
+.snar-hero .snarvei-segl .ikon{width:18px;height:18px;stroke-width:2.2}
+.snar-hero .snarvei-tekst{font-size:var(--t-5)}
+@media (max-width:599px){.snar-hero .snarveier{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
+  .snar-hero .snarveier a{justify-content:flex-start;gap:8px;padding-inline:0}.snar-hero .snarvei-segl{width:30px;height:30px}}
+@media (max-width:389px){.snar-hero .snarveier{grid-template-columns:max-content;justify-content:center}}          /* én spalte: navnene får aldri plass to og to */
 /* noden: en skive (seglet) med ikonet i teal; ved peker på raden eller flisen fylles den med knappens petrol */
 .node{--node:44px;width:var(--node);height:var(--node);background:var(--node-bg,var(--kortflate,var(--sjo)));color:var(--lenke);display:grid;
-  place-items:center;flex:none;transition:background-color .2s,color .2s;-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat}
+  place-items:center;flex:none;transition:background-color .2s,color .2s;border-radius:50%}
 :is(.tj-kort,.tj-fil):is(:hover,:focus-within,:focus-visible) .node{background:var(--knapp);color:#fff}
 .node .ikon{width:54%;height:54%;stroke-width:2}
 .node-s{--node:44px}
@@ -573,17 +594,17 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 .banker{list-style:none;margin:40px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px;max-width:1000px}
 @media (min-width:760px){.banker{grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 22px}}
 .banker li{display:grid;place-items:center;height:56px}
-.banker img{width:min(100%,124px);height:auto;opacity:.74}
+.banker img{width:min(100%,124px);height:auto;opacity:.78}          /* samme grånivå på forsiden og om oss (runde 14) */
 @media (min-width:600px){.banker img{width:146px}}
-@media (min-width:1100px){.banker img{width:164px}}
+@media (min-width:1100px){.banker img{width:176px}}
 /* en logo alene på siste rad (13 på telefon): raden er hel, logoen står midt i og er like stor som de andre (sluttkontrollen 17.12.2026;
    før sto den i midtspalten, og «én alene» var den samme) */
 @media (max-width:759px){.banker.rest1 li:last-child{grid-column:1/-1}}
 @media (max-width:599px){.banker.rest1 li:last-child img{width:min(calc((100% - 24px) / 3),124px)}}
-.banker li{height:clamp(44px,14vw,56px)}   /* luften under logoene på smal telefon lik seksjonens (rytmen) */
+.banker li{height:clamp(48px,15vw,64px)}   /* luften under logoene på smal telefon lik seksjonens (rytmen) */
 /* «Det er helt gratis …» og knappen avslutter bankseksjonen (én seksjon, som i WordPress) */
 .bank-sek .gratis{margin-top:clamp(40px,5vw,64px)}
-.gratis-tittel{font-size:var(--t-2)!important;font-weight:var(--v-3)!important;letter-spacing:-.02em;line-height:1.12!important;margin:0 auto!important;max-width:24ch;text-wrap:balance}
+.gratis-tittel{font-size:var(--t-2)!important;font-weight:var(--v-3)!important;font-stretch:var(--bred);letter-spacing:-.02em;line-height:1.12!important;margin:0 auto!important;max-width:24ch;text-wrap:balance}
 .gratis .sok-seksjon{margin:28px 0 0}
 /* tjenestene: hodet venstrestilt ved siden av bildet av tjenesten (mange regninger, merket, ett lån); radene rett på flaten, og raden
    får kortets flate og noden fylles ved peker */
@@ -625,8 +646,9 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 .tj-stabel :is(.tj-kort,.tj-fil) .node{--node-bg:var(--flate)}
 .tj-stabel .tj-tittel{font-size:var(--t-4)!important;font-weight:var(--v-3)!important;font-stretch:100%;line-height:1.3}
 .tj-stabel .tj-tekst,.tj-stabel .tj-tekst p{font-size:var(--t-5)!important;font-weight:var(--v-1);line-height:1.55;color:var(--blekk)}
-.tj-stabel .tj-lenke,.tj-stabel .tj-fil{font-size:var(--t-5);font-weight:var(--v-2)}
-.tj-stabel .tj-fil{font-stretch:100%}
+.tj-stabel .tj-lenke{font-size:var(--t-5);font-weight:var(--v-2)}
+.tj-stabel .tj-fil{font-size:var(--t-4);font-weight:var(--v-3);font-stretch:100%;line-height:1.3}          /* som titlene over (runde 14) */
+@media (min-width:900px){.tj-stabel .tjenester{grid-auto-rows:1fr}}          /* radene like høye (runde 14) */
 @media (min-width:900px){.tj-stabel .tj-kort{grid-template-columns:44px minmax(0,18rem) minmax(0,1fr) auto;align-items:center;gap:28px}
   .tj-stabel .tj-tekst{grid-column:3}.tj-stabel .tj-lenke{grid-column:4}}
 
@@ -635,7 +657,6 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 .sek.skive{--flate:var(--is);--kortflate:var(--hvit);--kort-hover:var(--hvit);background:var(--is)}
 .skive .les > p{color:var(--blekk)}
 .skive .lenkeknapp .pilbrikke{--pb:var(--hvit)}
-.skive .banker img{opacity:.8}
 /* logoens egen flate (runde 13, referansene på forsiden): hel turkis, som sirkelen i merket; hvite kort med hele sitatet, like høye, navnet
    nederst på samme høyde, og seglet i petrol. Tittel og lenke i blekk (4,6:1 på turkis). Står aldri i heroen. */
 .sek.merkeflate{--flate:var(--teal);--kortflate:var(--hvit);background:var(--teal);color:var(--blekk)}
@@ -647,7 +668,7 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 .sitater .sitat{box-shadow:0 1px 2px rgba(6,39,42,.08),0 24px 40px -28px rgba(6,39,42,.55)}
 .merkeflate .sitat{color:var(--blekk)}
 .sitater > li > .sitat{height:100%}
-.sitat blockquote p{text-wrap:pretty}
+.sitat blockquote p{text-wrap:wrap}          /* runde 14: pretty ga korte linjer midt i sitatet som så ut som tvungne skift */
 /* ── om oss ─────────────────────────────────────────────────────────────────────────────────────── */
 /* ingressens tall (runde 13): stort, i den brede skriften og i turkisens mørke tone, uten ring og uten boks (ingen boks i heroen) */
 .ingress-tall{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -657,19 +678,19 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 .fordeler{list-style:none;margin:40px auto 0;padding:0;display:grid;gap:28px;max-width:1000px}
 @media (min-width:760px){.fordeler{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
 .fordeler li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
-.fordel-emblem{display:grid;place-items:center;width:84px;height:84px;background:var(--teal);color:#fff;-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat}
+.fordel-emblem{display:grid;place-items:center;width:84px;height:84px;background:var(--teal);color:#fff;border-radius:50%}
 .fordel-emblem .ikon{width:46%;height:46%;stroke-width:1.8}
 .fordeler p{margin:0;max-width:21ch;font-weight:var(--v-2);font-stretch:var(--bred);font-size:var(--t-3);line-height:1.3;text-wrap:balance}
 @media (max-width:759px){.fordeler{gap:16px;max-width:400px}.fordeler li{flex-direction:row;text-align:left;gap:16px}.fordel-emblem{width:60px;height:60px;flex:none}.fordeler p{max-width:none;font-size:var(--t-4)}}
 /* bildet og hvordan vi jobber: like høye, side om side */
 .omoss-grid{display:grid;gap:22px;max-width:var(--maks);margin:0 auto}
 @media (min-width:900px){.omoss-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:28px}}
-.omoss-foto{margin:0;display:flex}
-.omoss-foto img{width:100%;height:100%;max-height:none;min-height:300px;object-fit:cover;object-position:50% 30%}
+.omoss-foto{margin:0;display:flex;padding:10px;border-radius:var(--r-3);background:var(--kortflate)}          /* runde 14: fotoet i en tonet ramme, så den lyse bakgrunnen i bildet ikke glir inn i siden */
+.omoss-foto img{width:100%;height:100%;max-height:none;min-height:300px;object-fit:cover;object-position:50% 30%;border-radius:var(--r-2)}
 .omoss-liste{padding:32px clamp(22px,3.4vw,44px);display:flex;align-items:center}
 .haker-liste{margin:0}
 .haker-liste li{padding-left:38px;margin-bottom:.9em}
-.haker-liste li::before{content:"";left:0;top:.12em;width:26px;height:26px;-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;
+.haker-liste li::before{content:"";left:0;top:.12em;width:26px;height:26px;border-radius:50%;
   background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.6 3.6L17.5 8.7' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 /* et utsagn: en seksjon som bare er en overskrift og én lenke, midtstilt */
 .les.sentrert > h2:only-child,.utsagn-sek .les.sentrert > h2{font-size:var(--t-2);max-width:26ch;margin-inline:auto}
@@ -684,7 +705,7 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 .kontakt-aapen a,.kontakt-aapen li > div{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 20px 24px;color:var(--blekk);
   text-decoration:none;border-radius:var(--r-2);background:var(--is);transition:background-color .2s}
 .kontakt-aapen a:hover,.kontakt-aapen a:focus-visible{background:var(--is-2)}
-.ka-ikon{display:grid;place-items:center;width:54px;height:54px;background:var(--teal);color:#fff;transition:background-color .2s,color .2s;-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat}
+.ka-ikon{display:grid;place-items:center;width:54px;height:54px;background:var(--teal);color:#fff;transition:background-color .2s,color .2s;border-radius:50%}
 .kontakt-aapen a:is(:hover,:focus-visible) .ka-ikon{background:var(--knapp);color:#fff}
 
 .ka-ikon .ikon{width:24px;height:24px;stroke-width:2}
@@ -731,7 +752,7 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 .refs > li:has(details[open]){grid-column:1/-1}
 .refs summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:26px 28px 22px;border-radius:var(--r-1);position:relative;height:100%}
 .refs summary::-webkit-details-marker{display:none}
-.refs summary::before{content:"";width:44px;height:44px;flex:none;-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;background:var(--is-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2308696C' d='M5 17.5c0-4.6 1.6-7.8 5-9.5l.9 1.5C8.9 10.8 8.2 12.4 8 14h2.8v3.5zM13.2 17.5c0-4.6 1.6-7.8 5-9.5l.9 1.5c-2 1.3-2.7 2.9-2.9 4.5H19v3.5z'/%3E%3C/svg%3E") center/20px no-repeat}
+.refs summary::before{content:"";width:44px;height:44px;flex:none;border-radius:50%;background:var(--is-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2308696C' d='M5 17.5c0-4.6 1.6-7.8 5-9.5l.9 1.5C8.9 10.8 8.2 12.4 8 14h2.8v3.5zM13.2 17.5c0-4.6 1.6-7.8 5-9.5l.9 1.5c-2 1.3-2.7 2.9-2.9 4.5H19v3.5z'/%3E%3C/svg%3E") center/20px no-repeat}
 .ref-navn{font-weight:var(--v-2);font-stretch:var(--bred);font-size:var(--t-3);padding-right:40px}
 .ref-utdrag{color:var(--blekk);display:-webkit-box;-webkit-line-clamp:var(--linjer,3);-webkit-box-orient:vertical;overflow:hidden;min-height:calc(var(--linjer,3) * 1.62em)}
 /* like mange linjer i kortene side om side (runde 8): referansene to linjer (den korteste har to på PC), kundehistoriene tre */
@@ -784,12 +805,24 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 @media (min-width:600px){.poster-liste .post.utvalgt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .poster-liste .post.utvalgt .post-bilde{min-height:300px}.poster-liste .post.utvalgt .post-inn{padding:clamp(24px,3.2vw,40px)}}
 .poster-liste .post.utvalgt{margin-bottom:10px}
+/* runde 14 (kritikeren: liggende kort i én spalte): på PC hovedsaken over hele bredden, så de ni andre i et rutenett med tre spalter (ingen
+   rest). Kortene deler radsporene (subgrid), så dato, tittel, utdrag og pil står på samme høyde i hver rad. Under 1100 px står lista som før. */
+@media (min-width:1100px){
+  .poster-liste{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:var(--maks)}
+  .poster-liste .post{display:grid;grid-template-columns:none;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;margin-bottom:0}
+  .poster-liste .post-bilde{height:auto;min-height:0;aspect-ratio:16/10}
+  .poster-liste .post-inn{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:8px;padding:20px 24px 24px;justify-content:stretch}
+  .poster-liste .post-pil{align-self:end}
+  .poster-liste .post.utvalgt{grid-column:1/-1;grid-row:auto;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto;margin-bottom:0}
+  .poster-liste .post.utvalgt .post-bilde{grid-row:1;height:100%;aspect-ratio:auto;min-height:340px}
+  .poster-liste .post.utvalgt .post-inn{grid-row:1;display:flex;align-self:stretch;justify-content:center;padding:clamp(28px,3.2vw,48px)}}
+@media (max-width:599px){.post h2{text-wrap:pretty}}          /* titlene bruker hele bredden (balance brøt dem ved 60 %) */
 
 /* ── kampanjene ─────────────────────────────────────────────────────────────────────────────────── */
 .ledd-sek{padding-block:clamp(36px,4.6vw,64px)}
 .ledd-sek .les{max-width:760px}
 .ledd-sek .les.sentrert > h2.ledd{max-width:min(100%,32em)}
-.ledd-sek .ledd,.vinner-sek .les > h2.ledd{--fs:var(--t-3);font-size:var(--fs);font-weight:var(--v-1);font-stretch:100%;line-height:1.42;
+.ledd-sek .ledd,.vinner-sek .les > h2.ledd{--fs:var(--t-3);font-size:var(--fs);font-weight:var(--v-1);font-stretch:var(--bred);line-height:1.42;
   letter-spacing:0;max-width:min(100%,30em);margin:0 auto;text-wrap:balance;text-align:center}
 .ledd-sek .ledd strong,.vinner-sek .les > h2.ledd strong{font-weight:var(--v-2);color:var(--lenke)}
 .vinner-sek .les > h2.ledd{margin-bottom:30px}
@@ -904,8 +937,8 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 main{counter-reset:kap}
 .kap.art,.lop > .kap:not(.start-sek),.lop > .faq-sek{counter-increment:kap}
 .kap.art .les > h2::before,.lop > .kap:not(.start-sek) .les > h2::before,.lop > .faq-sek .les > h2::before{content:counter(kap);display:grid;place-items:center;
-  width:50px;height:50px;margin:0 0 18px;font-size:var(--t-4);font-weight:var(--v-3);font-stretch:125%;letter-spacing:0;line-height:1;color:#fff;
-  background:var(--knapp);-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk-fin.svg) center/100% 100% no-repeat}
+  width:50px;height:50px;margin:5px 0 24px 5px;font-size:var(--t-4);font-weight:var(--v-3);font-stretch:125%;letter-spacing:0;line-height:1;color:#fff;
+  background:var(--knapp);border-radius:50%;outline:2px solid var(--knapp);outline-offset:3px}
 @media (min-width:1100px){.kap.art .les,.kap.art .les > h2{position:relative}
   .kap.art .les > h2::before{position:absolute;left:-82px;top:-.04em;margin:0}}
 .toc-art ol{grid-template-columns:minmax(0,1fr)!important;gap:2px}
@@ -926,49 +959,88 @@ main{counter-reset:kap}
   .tjenester .tj-tekst{grid-column:2;font-size:var(--t-5);line-height:1.5}
   .tjenester .tj-lenke{grid-column:2;min-height:44px;margin-top:0}
   .tjenester .pilbrikke{width:32px;height:32px}
-  .tj-fil{grid-template-columns:36px minmax(0,1fr);gap:2px 12px;margin-top:14px;padding:14px var(--tj-inn)}
-  .tj-fil .node{--node:36px;grid-row:1/3}.tj-fil .pilbrikke{grid-column:2;justify-self:start;width:32px;height:32px}
-  .tj-fil-tekst{font-size:var(--t-4);padding-top:6px}}
+  .tj-fil{grid-template-columns:36px minmax(0,1fr) auto;gap:12px;margin-top:14px;padding:14px var(--tj-inn)}
+  .tj-fil .node{--node:36px}.tj-fil .pilbrikke{width:32px;height:32px}          /* pila til høyre på samme linje (runde 14) */
+  .tj-fil-tekst{font-size:var(--t-4)}}
 
-/* ── tjenestesidene (runde 13): ett løp. På PC står innholdslista i en venstrespalte som følger med når man ruller og viser kapitlet du
-   leser; teksten står i spalten ved siden av, og kapitlenes flater går helt ut til kantene (skyggen av flaten, klippet loddrett). På
-   telefon står lista under innledningen, som før, på en plate i is. Bare tjenestesidene har .lop. ───────────────────────────────── */
+/* ── tjenestesidene (runde 14): ett løp med egne komponenter. På PC står innholdslista klebrig i venstre marg hele veien ned og viser
+   hvor du er (lest, her, ikke lest ennå), og lesespalten står midt på siden; kapitlenes flater går helt ut til kantene. På telefon står
+   lista under innledningen, på en plate i is. Seksjonene som har struktur i markupen, får sin egen form (maler.tjeneste_former): spørsmål
+   og svar, tidslinje, sjekkliste og rader. Bare tjenestesidene har .lop og komponentene. ───────────────────────────────────────── */
 .lop-toc{background:var(--papir);padding:0 var(--gutter) var(--pad-kap)}
 .lop-toc .toc{max-width:var(--les);margin:0 auto;padding:clamp(20px,2.6vw,30px) clamp(18px,2.8vw,32px) clamp(16px,2.2vw,24px);border-radius:var(--r-2);
   background:var(--is)}
 .lop-toc .toc .node.node-nr{background:var(--hvit)}
-.lop-toc .toc a:hover .node.node-nr,.lop-toc .toc a[aria-current] .node.node-nr{background:var(--knapp);color:#fff}
 .toc-tj ol{grid-template-columns:minmax(0,1fr)!important;gap:2px}
 .toc-tj a{min-height:44px;padding:5px 0}
+/* veien gjennom kapitlene: en loddrett linje mellom skivene, i teal opp til kapitlet du leser; skivene du har lest i teal, den du leser i
+   petrol (app.js setter data-lest og aria-current) */
+.toc-tj li{position:relative}
+.toc-tj li:not(:last-child)::after{content:"";position:absolute;left:16px;top:41px;bottom:-7px;width:2px;border-radius:1px;background:var(--is-2);
+  transition:background-color .25s}
+.lop-toc .toc-tj li:not(:last-child)::after{background:var(--hvit)}
+.toc-tj li[data-lest]::after{background:var(--lenke)!important}
+.toc-tj li[data-lest] .node.node-nr{background:var(--lenke)!important;color:#fff}          /* turkisens mørke tone: hvitt tall 6,3:1 (teal ga 3,1) */
+.toc-tj a[aria-current] .node.node-nr,.toc-tj a:hover .node.node-nr{background:var(--knapp)!important;color:#fff}
+.toc-tj a[aria-current] .node.node-nr{outline:2px solid var(--knapp);outline-offset:2px}          /* der du er: stempelet med ring */
 .lop > .sek.kap{padding-block:clamp(44px,5vw,80px)}
 .lop > .start-sek{padding-bottom:28px}
 .lop > .lop-toc:first-child{padding-top:var(--pad-kap)}
-/* lister som rader: hvert punkt sin egen rad i den andre tonen, ingen linjer mellom */
-.lop .les > .punkter li{padding:13px 40px;margin:0 0 8px;border-radius:var(--r-1);background:var(--kortflate)}
-.lop .les > .punkter li::before{left:15px;top:calc(13px + .5em)}
+/* svarsetningen under kapitteltittelen: et eget trinn (fet, større), uten pynt foran */
+.lop .les > p.svar{margin-bottom:1.1em}
+/* rader: hvert punkt sin egen rad i den andre tonen, ingen linjer mellom */
+.lop .les > .punkter:not(.sjekk) li{padding:13px 40px;margin:0 0 8px;border-radius:var(--r-1);background:var(--kortflate)}
+.lop .les > .punkter:not(.sjekk) li::before{left:15px;top:calc(13px + .5em)}
 .lop .les > .punkter li.lenke-alene{padding-block:4px}
 .lop .les > .punkter li.lenke-alene::before{top:21px}
 .lop .les > .punkter:last-child > li.lenke-alene:last-child{margin-bottom:0}
-/* steg (nummererte lister) som nummererte rader: seglet til venstre, teksten i raden */
-.lop .les > .nummer li{padding:14px 18px;margin:0 0 8px;border-radius:var(--r-1);background:var(--kortflate);gap:16px}
 /* nøkkelsetningene (hele avsnittet fet i WordPress) løftet ut: et eget trinn, med seglet foran */
 .les > p.loft{position:relative;font-size:var(--t-3);line-height:1.42;padding-left:42px;margin:1.3em 0}
-.les > p.loft::before{content:"";position:absolute;left:0;top:.12em;width:28px;height:28px;background:var(--teal);-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat}
+.les > p.loft::before{content:"";position:absolute;left:0;top:.12em;width:28px;height:28px;background:var(--teal);border-radius:50%}
 .les > p.loft:first-child{margin-top:0}
-/* på tjenestesidene er svarsetningen under hver kapitteltittel nøkkelsetningen: den løftes på samme måte */
-.lop .les > p.svar:not(.svar-lik){position:relative;padding-left:42px}
-.lop .les > p.svar:not(.svar-lik)::before{content:"";position:absolute;left:0;top:.14em;width:28px;height:28px;background:var(--teal);-webkit-mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat;mask:url(/nye-design/gjeldsmeglerennorge/bilder/takk.svg) center/100% 100% no-repeat}
+/* sjekklista (hva en begjæring skal inneholde, vedleggene, hva som trengs): én plate, en hake i en rute per punkt */
+.sjekk{list-style:none;margin:26px 0;padding:clamp(20px,2.4vw,28px) clamp(18px,2.6vw,30px);border-radius:var(--r-2);background:var(--kortflate);display:grid;gap:16px}
+.sjekk li{position:relative;margin:0!important;padding:0 0 0 42px;line-height:1.5}
+.sjekk li::before{content:"";position:absolute;left:0;top:-.05em;width:28px;height:28px;border-radius:8px;
+  background:var(--flate) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.6 3.6L17.5 8.7' fill='none' stroke='%2306272A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;
+  box-shadow:inset 0 0 0 2px var(--teal);-webkit-mask:none;mask:none}
+/* tidslinjen (en nummerert liste: stegene i en prosess): nummerseglet med ring, linjen ned til neste steg, stegets navn som tittel */
+.nummer.tidslinje{margin:28px 0}
+.nummer.tidslinje li{position:relative;gap:20px;margin:0;padding:0 0 26px}
+.nummer.tidslinje li:last-child{padding-bottom:0}
+.nummer.tidslinje li:not(:last-child)::after{content:"";position:absolute;left:19px;top:52px;bottom:8px;width:2px;border-radius:1px;background:var(--teal)}
+.nummer.tidslinje .nr{width:40px;height:40px;margin:2px 0 0 2px;font-size:var(--t-4);outline:2px solid var(--knapp);outline-offset:3px}
+.nummer.tidslinje .nr-tekst{padding-top:5px}
+.nummer.tidslinje .nr-tekst > strong:first-child{display:block;font-size:var(--t-3);font-weight:var(--v-3);font-stretch:var(--bred);letter-spacing:-.01em;
+  line-height:1.25;margin-bottom:6px}
+/* spørsmål og svar: spørsmålet som overskrift med et spørsmålssegl, svaret rett under (åpent, ingenting foldet inn); ett kort per spørsmål */
+.qa{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:20px;margin:26px 0;padding:22px 28px 24px;border-radius:var(--r-2);background:var(--kortflate)}
+.qa:has(+ .qa){margin-bottom:12px}          /* spørsmål etter hverandre står tett, som én gruppe */
+.qa-merke{grid-row:1 / span 2;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--teal);color:#fff}
+.qa > .qa-q,.qa > .qa-svar{grid-column:2;min-width:0}
+.qa-merke .ikon{width:24px;height:24px;stroke-width:2}
+.les .qa-q{margin:0 0 10px;font-size:var(--t-3);line-height:1.3;padding-top:3px;text-wrap:pretty}
+.qa-svar > :last-child,.qa-svar > :last-child > li:last-child{margin-bottom:0}
+.qa-svar .punkter{margin-top:.4em}
+@media (max-width:599px){.qa{grid-template-columns:32px minmax(0,1fr);column-gap:12px;padding:18px 16px 20px}.qa-merke{grid-row:1;width:32px;height:32px}
+  .qa-merke .ikon{width:22px;height:22px}.qa > .qa-svar{grid-column:1/-1}          /* telefon: seglet ved spørsmålet, svaret i full bredde under */
+  .sjekk li{padding-left:40px}.nummer.tidslinje li{gap:16px}}
+/* søknadsknappene inne i teksten: kontur i petrol (sekundær). Heroknappen og avslutningen er de mørke, fylte */
+.knapp.knapp-kontur{background:transparent;color:var(--knapp);box-shadow:inset 0 0 0 2px var(--knapp)}
+.knapp.knapp-kontur:hover,.knapp.knapp-kontur:focus-visible{background:var(--knapp);color:#fff;box-shadow:inset 0 0 0 2px var(--knapp)}
+.knapp.knapp-kontur:active{background:var(--knapp-trykk);color:#fff}
 @media (min-width:1100px){
-  .lop{display:grid;grid-template-columns:minmax(0,272px) minmax(0,660px);column-gap:clamp(56px,5.6vw,96px);justify-content:center;
-    padding-inline:var(--gutter)}
+  /* tre spalter: lista i venstre marg (høyrestilt mot teksten), teksten i midten, luft til høyre i samme bredde */
+  .lop{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,680px) minmax(0,1fr);column-gap:clamp(40px,4.4vw,72px);padding-inline:var(--gutter)}
   .lop > *{grid-column:2;min-width:0}
-  .lop > .lop-toc{grid-column:1;grid-row:1 / span 60;position:relative;z-index:1;background:none;padding:var(--pad-kap) 0 0}
+  .lop > .lop-toc{grid-column:1;grid-row:1 / span 60;justify-self:end;width:min(100%,264px);position:relative;z-index:1;background:none;padding:var(--pad-kap) 0 0}
   .lop > .sek{padding-inline:0;border-image:linear-gradient(var(--flate) 0 0) fill 0/0/0 100vmax}
   .lop > .start-sek{padding-bottom:var(--pad-kap)}
   .lop .sek-inn{max-width:none}
   .lop .les{max-width:none;margin:0}
   .lop-toc .toc{position:sticky;top:var(--toc-topp,104px);margin:0;padding:0;background:none;max-width:none}
   .lop-toc .toc .node.node-nr{background:var(--is-2)}          /* lista står over flater som veksler: is-2 synes på både papir og is */
+  .lop-toc .toc-tj li:not(:last-child)::after{background:var(--is-2)}
   .lop-toc .toc a{font-size:var(--t-5);min-height:40px}
   .lop-toc .toc .toc-tekst{padding-top:calc((34px - 1.3em) / 2)}}
 
