@@ -99,8 +99,8 @@
     window.addEventListener('scroll', fram, {passive: true}); window.addEventListener('resize', fram); fram();
   }
 
-  // dokumentene (personvern og vilkår): innholdslista ved siden av teksten viser hvor du er (merket står ved avsnittet du leser)
-  var dtoc = d.querySelector('.dokument-toc');
+  // dokumentene (personvern og vilkår) og artiklene: innholdslista viser hvor du er (skiva står i petrol ved kapitlet du leser)
+  var dtoc = d.querySelector('.dokument-toc') || d.querySelector('.toc-art');
   if (dtoc && 'IntersectionObserver' in window) {
     var lenker = Array.prototype.slice.call(dtoc.querySelectorAll('a[href^="#"]'));
     var maal = lenker.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
@@ -112,6 +112,28 @@
       if (i >= 0) marker(i);
     }, {rootMargin: '-100px 0px -55% 0px'});
     maal.forEach(function (m) { if (m) io.observe(m); });
+  }
+
+  // tall som teller opp når de kommer inn i bildet (om oss: «20» i ringen). Tallet står ferdig i HTML-en og på skjermen uten skript;
+  // tellingen går bare når leseren ikke har bedt om mindre bevegelse, og ender alltid på tallet fra HTML-en
+  var tellere = d.querySelectorAll('[data-tell]');
+  if (tellere.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var tellIo = new IntersectionObserver(function (oppf) {
+      oppf.forEach(function (o) {
+        if (!o.isIntersecting) return;
+        tellIo.unobserve(o.target);
+        var el = o.target, slutt = el.getAttribute('data-tell'), maal = parseInt(slutt, 10), t0 = null;
+        if (!(maal > 0)) return;
+        var steg = function (t) {
+          if (t0 === null) t0 = t;
+          var x = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - x, 3);
+          el.textContent = x < 1 ? String(Math.round(maal * e)) : slutt;
+          if (x < 1) window.requestAnimationFrame(steg);
+        };
+        window.requestAnimationFrame(steg);
+      });
+    }, {threshold: 0.6});
+    tellere.forEach(function (el) { tellIo.observe(el); });
   }
 
   // dokumentenes innholdsliste: er den høyere enn skjermen, falmer den nederst (ingen linje kuttes midt i), til du har rullet til bunnen
