@@ -123,16 +123,22 @@ main :is(p,.punkter li,.nummer li,.kildeliste li,td,th,figcaption) a:not([class]
   .meny ul{list-style:none;margin:0;padding:0}
   .meny a{display:flex;align-items:center;min-height:48px;padding:6px 4px;color:var(--blekk);font-weight:var(--v-2);font-size:var(--t-4);text-decoration:none}
   .meny a[aria-current]{color:var(--lenke)}
-  .meny-hoved{display:grid;grid-template-columns:minmax(0,1fr);order:2;padding:12px 0 0!important}
-  .meny-gruppe{order:1}
-  .meny-hoved a{padding-left:16px}          /* på samme kant som gruppenes titler */
-  .meny-hoved .dobbel{display:none}          /* «Økonomitips» står som første lenke i gruppen under; lenken er bare skjult her, ikke fjernet */
-  .meny-gruppe{margin-top:10px;border-radius:var(--r-2);background:var(--sand)}
-  .meny-gruppe summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:4px 10px 4px 16px;
-    font-weight:var(--v-2);font-stretch:var(--bred)}
-  .meny-gruppe summary::-webkit-details-marker{display:none}
-  .meny-gruppe ul{padding:0 16px 10px!important}
-  .meny-gruppe a{font-weight:var(--v-1);min-height:44px}
+  /* runde 17: én liste, som på PC. «Tjenester» og «Fagartikler» er trekkspill på sand (som gruppene før), «Om oss» og «Kontakt» under */
+  .meny-hoved{display:grid;grid-template-columns:minmax(0,1fr);padding:2px 0 0!important}
+  .meny-lenke{padding-left:16px!important}
+  .gruppe{margin-top:10px;border-radius:var(--r-2);background:var(--sand)}
+  .gruppe + li:not(.gruppe){margin-top:12px}
+  .gruppe-knapp{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:4px 10px 4px 16px;border:0;
+    background:none;border-radius:var(--r-2);color:var(--blekk);font:inherit;font-size:var(--t-4);font-weight:var(--v-2);text-align:left;cursor:pointer}
+  .gruppe-knapp .ikon{width:38px;height:38px;padding:9px;border-radius:50%;background:var(--papir);stroke-width:2.4;transition:transform .22s,background-color .2s,color .2s}
+  .gruppe-knapp[aria-expanded="true"] .ikon{transform:rotate(180deg);background:var(--knapp);color:#fff}
+  .gruppe-knapp:focus-visible{outline-offset:-3px}
+  .gruppe-liste{display:none;padding:0 12px 10px!important}
+  .gruppe-knapp[aria-expanded="true"] + .gruppe-liste{display:block}
+  .gruppe-liste a{font-weight:var(--v-1);min-height:48px;gap:12px;padding:4px 4px 4px 4px;line-height:1.3}
+  .gruppe-liste:not(.med-tegning) a{padding-left:4px}
+  /* tjenestene med tegningen i en liten hvit skive (på sand: 32 nivåer) */
+  .med-tegning .mg-skive{width:40px;height:40px;border-radius:50%;background:var(--hvit)}
 }
 /* «Søk nå» i toppen også på telefon (samme lenke, samme data-plassering), kompakt; menyknappen til høyre */
 .knapp-topp{display:inline-flex!important;margin-left:auto}.meny-knapp{margin-left:0;order:3}
@@ -140,36 +146,48 @@ main :is(p,.punkter li,.nummer li,.kildeliste li,td,th,figcaption) a:not([class]
 @media (max-width:389px){.logo img{width:118px}.knapp-topp{padding:8px 12px!important}.topp-inn{gap:8px}}
 @media (max-width:359px){.logo img{width:112px}.knapp-topp{padding:8px 10px!important;font-size:var(--t-5)}.topp-inn{gap:8px}}
 .knapp-topp{white-space:nowrap}
-/* menyen er et panel i full høyde under toppen (runde 8), så ingenting står dimmet halvveis */
+/* ── PC (fra 1100 px): «Tjenester ▾», «Fagartikler ▾», «Om oss», «Kontakt» og «Søk nå» på én linje (runde 17). Knappene åpner et panel
+   under seg ved klikk og med tastatur (app.js); det ligger over siden (position:absolute), så ingenting flytter seg. Lenkene og knappene
+   har samme form: en strek i teal under ordet ved peker, når panelet er åpent og der siden man står på hører til. ─────────────────── */
 @media (min-width:1100px){
   .meny-knapp{display:none}
   .meny{display:block;margin-left:auto}
-  .meny-hoved{list-style:none;margin:0;padding:0;display:flex;gap:2px}
-  .meny-hoved a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;color:var(--blekk);font-weight:var(--v-2);font-size:1rem;
-    text-decoration:none;position:relative}
-  .meny-hoved > li > a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:2px;background:var(--teal);transform:scaleX(0);
-    transform-origin:left;transition:transform .2s}
-  .meny-hoved a:hover{color:var(--blekk)}.meny-hoved > li > a:hover::after,.meny-hoved > li > a[aria-current]::after{transform:scaleX(1)}
-  /* runde 16: «Fagartikler» med nedtrekk (Økonomitips og artiklene fra WordPress-nedtrekket). Lenken går til /blogg/; knappen ved siden
-     av åpner lista (app.js). Ved peker åpner den også; uten skript ved fokus. Et hvitt panel med husets skygge, lenkene som rader. */
-  .har-under{position:relative;display:flex;align-items:center}
-  .har-under > a{padding-right:2px}.har-under > a::after{right:2px}
-  .under-knapp{width:30px;height:44px;margin-right:4px;border:0;border-radius:10px;background:none;color:var(--blekk);display:grid;place-items:center;cursor:pointer;
-    transition:background-color .15s}
-  .under-knapp:hover{background:#EBF1EF}
-  .under-knapp .ikon{width:18px;height:18px;stroke-width:2.4;transition:transform .2s}
-  .under-knapp[aria-expanded="true"] .ikon{transform:rotate(180deg)}
-  .undermeny{position:absolute;z-index:50;top:calc(100% + 8px);left:0;min-width:300px;margin:0;padding:10px;list-style:none;display:none;
+  .meny-hoved{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:2px}
+  .meny-hoved > li{position:relative}
+  .meny-lenke,.gruppe-knapp{display:flex;align-items:center;gap:4px;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--blekk);
+    font:inherit;font-weight:var(--v-2);font-size:1rem;line-height:1.2;text-decoration:none;position:relative;cursor:pointer;white-space:nowrap}
+  .gruppe-knapp{padding-right:8px}
+  .meny-lenke::after,.gruppe-knapp > span::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--teal);
+    transform:scaleX(0);transform-origin:left;transition:transform .2s}
+  .gruppe-knapp > span{position:relative}
+  .meny-lenke:hover,.gruppe-knapp:hover{color:var(--blekk)}
+  .meny-lenke::after{left:12px;right:12px;bottom:6px}
+  .meny-lenke:hover::after,.meny-lenke[aria-current]::after,.gruppe-knapp:hover > span::after,.gruppe-knapp[aria-expanded="true"] > span::after,
+    .er-her > .gruppe-knapp > span::after{transform:scaleX(1)}
+  .gruppe-knapp[aria-expanded="true"]{background:#EBF1EF}
+  .gruppe-knapp .ikon{width:18px;height:18px;stroke-width:2.4;transition:transform .2s}
+  .gruppe-knapp[aria-expanded="true"] .ikon{transform:rotate(180deg)}
+  /* panelet: hvitt, husets skygge, lenkene som rader; tjenestene med tegningen i en skive i sjøglass (44 nivåer mot det hvite) */
+  .gruppe-liste{position:absolute;z-index:50;top:calc(100% + 10px);left:0;margin:0;padding:10px;list-style:none;display:none;min-width:260px;
     background:var(--hvit);border-radius:var(--r-2);box-shadow:var(--sk-3)}
-  .undermeny::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}          /* broen, så pekeren ikke slipper lista */
-  .har-under:hover > .undermeny,.under-knapp[aria-expanded="true"] + .undermeny,.meny:not([data-js]) .har-under:focus-within > .undermeny{display:block}
-  .undermeny a{display:flex;align-items:center;min-height:48px;padding:10px 14px;border-radius:12px;color:var(--blekk);font-weight:var(--v-2);font-size:1rem;
-    line-height:1.3;text-decoration:none;white-space:nowrap;transition:background-color .15s}
-  .undermeny a:hover,.undermeny a:focus-visible{background:var(--sjo)}
-  .undermeny a[aria-current]{color:var(--lenke)}
-  .undermeny a:focus-visible{outline-offset:-3px}
-  .meny-gruppe{display:none}
+  .gruppe-liste::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+  .gruppe-knapp[aria-expanded="true"] + .gruppe-liste,.meny:not([data-js]) .gruppe:focus-within > .gruppe-liste{display:block}
+  .gruppe-liste a{display:flex;align-items:center;gap:14px;min-height:48px;padding:8px 16px 8px 14px;border-radius:12px;color:var(--blekk);font-weight:var(--v-2);
+    font-size:1rem;line-height:1.3;text-decoration:none;white-space:nowrap;transition:background-color .15s}
+  .gruppe-liste.med-tegning{padding:10px 10px 12px}
+  .med-tegning a{padding:6px 18px 6px 8px;min-height:56px}
+  .med-tegning .mg-skive{width:44px;height:44px;border-radius:50%;background:var(--sjo-0);transition:background-color .15s,box-shadow .15s}
+  .gruppe-liste a:hover,.gruppe-liste a:focus-visible{background:var(--sjo)}
+  .med-tegning a:hover .mg-skive,.med-tegning a:focus-visible .mg-skive{background:var(--hvit)}
+  .gruppe-liste a[aria-current]{color:var(--lenke)}
+  .gruppe-liste a[aria-current] .mg-skive{box-shadow:0 0 0 2px var(--teal)}
+  .gruppe-liste a:hover .mg-tekst{text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:2px}
+  .gruppe-liste a:focus-visible{outline-offset:-3px}
   .knapp-topp{margin-left:10px}}
+/* tegningene i liten størrelse (menyene): tykkere strek, så de leses like tydelig som de store (stilarket slår attributtet i SVG-en) */
+.mg-skive{display:grid;place-items:center;flex:none}
+.mg-skive .tj-tegning{width:100%;height:auto}
+.mg-skive .tj-tegning g{stroke-width:4.2}
 
 /* lesefremdriften under toppen på artiklene: streken fylles mens du leser, og et lite segl (en prikk i petrol med ring i teal) står i
    forkant. Den ligger i toppens egen luft nederst, så den aldri står over logoen eller knappene. */
@@ -589,26 +607,40 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 @media (max-width:599px){.slutt .knapp,.sok-seksjon .knapp,.sok-bunn .knapp,.vinner-tekst .knapp{width:100%}}
 
 /* ── forsiden ───────────────────────────────────────────────────────────────────────────────────── */
-/* snarveiene: seks fliser, under hverandre på telefon, to og to på nettbrett, tre og tre fra 1100 px; like høye rad for rad */
+/* snarveiene (runde 17): stedet man velger hjelp, rett under heroen. Store fliser i sjøglass på papiret (30 nivåer), tjenestens tegning fra
+   runde 16 fritt på flisen, tittelen og en rund pil; tre og tre fra 900 px, to og to på nettbrett, en rad per tjeneste på telefon. Skilt
+   fra kortene i «Alle tjenester» (hvite, liggende, tegningen i en skive, tekst): snarveiene er valget, kortene er forklaringen. Ved peker
+   skifter flisen tone og pila fylles med knappens petrol; ved trykk et hakk mørkere. Ingenting flytter seg. */
 .snarveier{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:var(--maks)}
-@media (min-width:600px){.snarveier{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
-@media (min-width:1100px){.snarveier{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (min-width:600px){.snarveier{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media (min-width:900px){.snarveier{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.snarveier{gap:20px}}
 .snarveier li{display:flex}
-.snarveier a{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 18px;min-height:68px;
-  color:var(--blekk);font-weight:var(--v-2);font-stretch:var(--bred);text-decoration:none;line-height:1.25;box-shadow:none;--node-bg:var(--flate)}
-.snarveier a:hover,.snarveier a:focus-visible{--fyll:var(--kort-hover,var(--sjo-0))}
-.snarvei-tekst{grid-column:2;grid-row:1}
-.snarvei-pil{grid-column:3;grid-row:1;width:22px;height:22px;color:var(--lenke);stroke-width:2.3;transition:transform .18s}
-.snarveier a:hover .snarvei-pil{transform:translateX(3px)}
+.snarveier a{width:100%;display:grid;grid-template-columns:72px minmax(0,1fr) 44px;align-items:center;gap:14px;padding:10px 14px 10px 10px;min-height:92px;
+  border-radius:var(--r-2);color:var(--blekk);font-weight:var(--v-2);font-stretch:var(--bred);font-size:1.125rem;line-height:1.25;text-decoration:none;box-shadow:none}
+.snarveier a:hover,.snarveier a:focus-visible{--fyll:var(--kort-hover,var(--sjo-0));box-shadow:var(--sk-1)}
+.snarveier a:active{--fyll:var(--sjo-1)}
+.sv-tegning{display:block;width:100%}
+.sv-tegning .tj-tegning{width:100%;height:auto}
+.sv-pil{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--hvit);color:var(--lenke);transition:background-color .18s,color .18s}
+.sv-pil .ikon{width:22px;height:22px;stroke-width:2.3;transition:transform .18s}
+.snarveier a:is(:hover,:focus-visible) .sv-pil{background:var(--knapp);color:#fff}
+.snarveier a:active .sv-pil{background:var(--knapp-trykk)}
+.snarveier a:hover .sv-pil .ikon{transform:translateX(2px)}
 .snarveier a:hover .snarvei-tekst{text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:2px}
-@media (min-width:600px){.snarveier a{padding:18px 24px;min-height:88px}}
-.snar-sek{padding-block:clamp(40px,4.5vw,64px)}
+@media (min-width:600px){
+  .snarveier a{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;text-align:center;gap:12px;padding:26px 20px 24px;min-height:0;
+    border-radius:var(--r-3);font-size:var(--t-3);line-height:1.2}
+  .sv-tegning{width:clamp(104px,9vw,128px)}
+  .snarvei-tekst{margin-top:2px}
+  .sv-pil{margin-top:4px}}
+@media (max-width:359px){.snarveier a{grid-template-columns:60px minmax(0,1fr) 40px;gap:12px;font-size:var(--t-5)}.sv-pil{width:40px;height:40px}}
+/* luft: heroen slutter i sjøglass; flisene starter tett under, så toppen av dem står over folden på PC (1440 × 900) */
+.snar-sek{padding-block:clamp(28px,2.8vw,40px) clamp(48px,5vw,72px)}
 /* noden: en skive (seglet) med ikonet i teal; ved peker på raden eller flisen fylles den med knappens petrol */
 .node{--node:44px;width:var(--node);height:var(--node);border-radius:50%;background:var(--node-bg,var(--kortflate,var(--sjo)));color:var(--lenke);display:grid;
   place-items:center;flex:none;transition:background-color .2s,color .2s}
-.snarveier a:is(:hover,:focus-within,:focus-visible) .node{background:var(--knapp);color:#fff}
 .node .ikon{width:54%;height:54%;stroke-width:2}
-.node-s{--node:44px}
 /* bankene: logoene rett på flaten i ett rolig rutenett (fem og fem på PC, tre og tre på telefon), lik optisk størrelse */
 .banker{list-style:none;margin:40px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px;max-width:1000px}
 @media (min-width:760px){.banker{grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 22px}}
@@ -672,6 +704,12 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
   .tj-tittel{grid-column:2;margin:0!important}
   .tj-tekst,.tj-lenke{grid-column:1/-1}
   .tj-lenke{margin-top:-2px;min-height:44px;justify-self:start}}
+/* runde 17 (funnet ved måling på 320–375 px): «betalingsanmerkning / » kan ikke brytes og stakk opptil 28 px ut av kortet; i et smalt
+   kort (350 px og smalere, altså vinduer under ca. 383 px) er skiva mindre og tittelen ett trinn ned, så det lengste ordet får plass.
+   390 px og bredere står som i runde 16. */
+@container (max-width:350px){
+  .tj-kort{--sk-d:56px;column-gap:12px;padding-inline:14px}
+  .tj-tittel{font-size:var(--t-4)!important}}
 /* budsjettmalen */
 .tj-fil{--sk-d:clamp(72px,9cqi,88px);display:grid;grid-template-columns:var(--sk-d) minmax(0,1fr) auto;align-items:center;gap:clamp(16px,2.6cqi,24px);
   max-width:620px;margin:clamp(24px,3cqi,36px) auto 0;padding:14px;border-radius:64px;background:var(--sjo-1);color:var(--blekk);
@@ -682,6 +720,31 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 .tj-fil:hover,.tj-fil:focus-visible{background:var(--sjo-2);box-shadow:var(--sk-1)}
 .tj-fil:hover .fil-knapp{background:var(--knapp-peker)}.tj-fil:hover .fil-knapp .ikon{transform:translateY(2px)}
 .tj-fil:hover .tj-fil-tekst{text-decoration:underline;text-decoration-color:var(--blekk);text-underline-offset:.22em;text-decoration-thickness:2px}
+
+/* ── tjenestesidene: de andre tjenestene nederst, før bunnteksten (runde 17). Etiketten «Tjenester» (menyens ord, med merket) og et rolig
+   rutenett: en rad per tjeneste med tegningen i en liten skive, tittelen og pila; to spalter når alle titlene får plass på én linje
+   (fra 1060 px spaltebredde), ellers én. Radene er kort på flaten (sjøglass på papir, hvitt på sand), skiva den andre tonen. Flaten følger
+   vekslingen; buen øverst legger seg over skiva i sluttkortet, og bunnteksten stiger over buen nederst. */
+.sek.vei{padding:calc(clamp(40px,4.4vw,64px) + var(--bue)) var(--gutter) calc(clamp(48px,5vw,72px) + var(--bue))}
+.vei-nav{max-width:1100px;margin:0 auto}
+.vei-etikett{display:flex!important;justify-content:center;margin:0 0 20px}
+.vei-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@container (min-width:1060px){.vei-liste{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}}          /* fra 1100 px vindu: den lengste tittelen (375 px) har 23 px å gå på */
+.vei-liste li{display:flex}
+.vei-liste a{--fyll:var(--kortflate,var(--hvit));width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:64px;
+  padding:8px 20px 8px 8px;border-radius:var(--r-2);background-color:var(--fyll);color:var(--blekk);font-weight:var(--v-2);font-size:1.0625rem;line-height:1.3;
+  text-decoration:none;transition:background-color .2s,box-shadow .2s}
+.vei-skive{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--hvit);transition:box-shadow .2s}
+.f2 .vei-skive{background:var(--sjo-0)}
+.vei-skive .tj-tegning{width:100%;height:auto}
+.vei-skive .tj-tegning g{stroke-width:4}
+.vei-pil{width:20px;height:20px;color:var(--lenke);stroke-width:2.3;transition:transform .18s}
+.vei-liste a:hover,.vei-liste a:focus-visible{--fyll:var(--kort-hover,var(--mint));box-shadow:var(--sk-1)}
+.vei-liste a:hover .vei-skive{box-shadow:0 0 0 3px rgba(5,162,164,.35)}
+.vei-liste a:hover .vei-pil{transform:translateX(3px)}
+.vei-liste a:hover .vei-tittel{text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:2px}
+@media (max-width:599px){.vei-liste a{grid-template-columns:44px minmax(0,1fr) auto;gap:12px;min-height:60px;padding:8px 16px 8px 8px;font-size:var(--t-5)}
+  .vei-skive{width:44px;height:44px}}
 
 /* skiva midt på siden (referansene på forsiden, bankene på om oss): seglet igjen. Lys sjøglass som mørkner nedover, buen øverst, seglet
    over tittelen, hvite kort og blekk i teksten. Før en mørk petrolflate; runde 12 holder den mørke fargen til knappen og bunnen. */

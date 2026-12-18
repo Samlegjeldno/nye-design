@@ -5,12 +5,38 @@
   'use strict';
   var d = document;
 
-  // meny på smal skjerm: åpne, lukke, Escape, klikk utenfor, fokus tilbake til knappen
-  var knapp = d.querySelector('.meny-knapp'), meny = d.getElementById('meny');
+  // menyens to nedtrekk (runde 17): «Tjenester» og «Fagartikler» er knapper som åpner hver sin liste. Én av gangen; Escape lukker og gir
+  // fokus tilbake til knappen; klikk utenfor og fokus ut av punktet lukker (på PC). På telefon er de trekkspill i menyen.
+  var meny = d.getElementById('meny'), knapp = d.querySelector('.meny-knapp');
+  var pc = window.matchMedia('(min-width:1100px)');
+  var grupper = Array.prototype.slice.call(d.querySelectorAll('.gruppe-knapp'));
+  var settGruppe = function (b, aapen) { b.setAttribute('aria-expanded', aapen ? 'true' : 'false'); };
+  var lukkGrupper = function (unntak) { grupper.forEach(function (b) { if (b !== unntak) settGruppe(b, false); }); };
+  if (meny) meny.setAttribute('data-js', '');
+  grupper.forEach(function (b) {
+    var li = b.parentNode;
+    b.addEventListener('click', function () {
+      var aapen = b.getAttribute('aria-expanded') !== 'true';
+      lukkGrupper(b); settGruppe(b, aapen);
+    });
+    li.addEventListener('keydown', function (e) {
+      // på telefon lukker Escape hele menyen (lenger ned), ikke bare trekkspillet
+      if (pc.matches && e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { e.stopPropagation(); settGruppe(b, false); b.focus(); }
+    });
+    li.addEventListener('focusout', function (e) { if (pc.matches && e.relatedTarget && !li.contains(e.relatedTarget)) settGruppe(b, false); });
+  });
+  d.addEventListener('click', function (e) {
+    if (!pc.matches) return;
+    grupper.forEach(function (b) { if (!b.parentNode.contains(e.target)) settGruppe(b, false); });
+  });
+
+  // meny på smal skjerm: åpne, lukke, Escape, klikk utenfor, fokus tilbake til knappen. Når den åpnes, står «Tjenester» åpen.
   if (knapp && meny) {
     var sett = function (aapen) {
       knapp.setAttribute('aria-expanded', aapen ? 'true' : 'false');
       d.body.classList.toggle('meny-aapen', aapen);
+      lukkGrupper(null);
+      if (aapen && grupper[0]) settGruppe(grupper[0], true);
     };
     knapp.addEventListener('click', function () { sett(knapp.getAttribute('aria-expanded') !== 'true'); });
     d.addEventListener('keydown', function (e) {
@@ -20,20 +46,10 @@
       if (knapp.getAttribute('aria-expanded') === 'true' && !meny.contains(e.target) && !knapp.contains(e.target)) sett(false);
     });
     meny.addEventListener('click', function (e) { if (e.target.closest('a')) sett(false); });
+    // fra telefon til PC (vinduet gjøres bredere med menyen åpen): menyen lukkes, så siden ikke står låst
+    var bytt = function () { if (pc.matches && knapp.getAttribute('aria-expanded') === 'true') sett(false); };
+    if (pc.addEventListener) pc.addEventListener('change', bytt); else if (pc.addListener) pc.addListener(bytt);
   }
-
-  // nedtrekket under «Fagartikler» på PC (runde 16): knappen åpner og lukker; Escape, klikk utenfor og fokus ut av punktet lukker
-  if (meny) meny.setAttribute('data-js', '');
-  d.querySelectorAll('.under-knapp').forEach(function (b) {
-    var li = b.parentNode;
-    var sett = function (aapen) { b.setAttribute('aria-expanded', aapen ? 'true' : 'false'); };
-    b.addEventListener('click', function () { sett(b.getAttribute('aria-expanded') !== 'true'); });
-    li.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { sett(false); b.focus(); }
-    });
-    li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) sett(false); });
-    d.addEventListener('click', function (e) { if (!li.contains(e.target)) sett(false); });
-  });
 
   // kampanjestripa kan lukkes (som i dag); fokus går til logoen
   var stripe = d.querySelector('[data-stripe]');
