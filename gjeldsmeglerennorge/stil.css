@@ -295,25 +295,28 @@ main :is(p,.punkter li,.nummer li,.kildeliste li,td,th,figcaption) a:not([class]
    på faden. Det er det samme <img> som sto i teksten (src og alt). */
 /* 21.12.2026: bildet svakere der brødsmulene står (rett under båndet): på /kan-du-arve-gjeld/ sto de på kalkulatorens grå taster, 4,1:1 */
 .hero-side.med-bilde{--band:clamp(90px,10.4vw,160px);padding-top:calc(var(--band) + 10px)}
+/* runde 21 (Bendik: «ser amatør ut»): bildet står skarpt og i full styrke i båndet under toppen, og glir så i én jevn, lang overgang (en
+   myk kurve, ingen knekk) ut i heroens egen flate før teksten. Ingen spøkelsesbilde bak teksten og ingen lys flekk rundt den: teksten står
+   på rent papir, og bildet er bakgrunn med lys fade (feedback_hero_bilde_som_bakgrunn). */
 img.hero-foto{position:absolute;z-index:-3;top:0;left:0;width:100%;height:100%;max-width:none;pointer-events:none;object-fit:cover;
   object-position:var(--hp,50% 42%);filter:none;
-  -webkit-mask:linear-gradient(180deg,rgba(0,0,0,.82) 0,#000 22px,#000 calc(var(--band) - 58px),rgba(0,0,0,.4) calc(var(--band) - 8px),
-    rgba(0,0,0,.24) calc(var(--band) + 44px),rgba(0,0,0,.2) 62%,transparent 94%);
-          mask:linear-gradient(180deg,rgba(0,0,0,.82) 0,#000 22px,#000 calc(var(--band) - 58px),rgba(0,0,0,.4) calc(var(--band) - 8px),
-    rgba(0,0,0,.24) calc(var(--band) + 44px),rgba(0,0,0,.2) 62%,transparent 94%)}
-.hero-slor{position:absolute;z-index:-2;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse min(620px,62%) 44% at 50% calc(var(--band) + 27%),rgba(250,246,240,.9) 0,rgba(250,246,240,.8) 50%,rgba(250,246,240,0) 100%),
-    linear-gradient(rgba(250,246,240,.14),rgba(250,246,240,.14))}
+  -webkit-mask:linear-gradient(180deg,#000 0,#000 calc(var(--band) - 70px),rgba(0,0,0,.86) calc(var(--band) - 42px),rgba(0,0,0,.62) calc(var(--band) - 14px),
+    rgba(0,0,0,.36) calc(var(--band) + 14px),rgba(0,0,0,.16) calc(var(--band) + 42px),rgba(0,0,0,.05) calc(var(--band) + 70px),transparent calc(var(--band) + 96px));
+          mask:linear-gradient(180deg,#000 0,#000 calc(var(--band) - 70px),rgba(0,0,0,.86) calc(var(--band) - 42px),rgba(0,0,0,.62) calc(var(--band) - 14px),
+    rgba(0,0,0,.36) calc(var(--band) + 14px),rgba(0,0,0,.16) calc(var(--band) + 42px),rgba(0,0,0,.05) calc(var(--band) + 70px),transparent calc(var(--band) + 96px))}
+.hero-slor{display:none}
+/* et høyere bånd der skjermen har høyde til det (knappen står fortsatt over folden; folden.py) */
+@media (min-width:1100px) and (min-height:860px){.hero-side.med-bilde{--band:clamp(150px,13vw,210px)}}
 @media (min-width:768px) and (max-height:820px){.hero-side.med-bilde{--band:clamp(60px,6vw,96px)}}
 @media (max-width:599px){
   .hero-side.med-bilde{--band:150px;padding-top:calc(var(--band) + 6px)}
-  img.hero-foto{top:calc(-1 * var(--mk,0px));height:calc(var(--band) + 200px + var(--mk,0px));object-position:var(--mx,50%) 50%;
-    -webkit-mask:linear-gradient(180deg,#000 0,#000 calc(var(--mk,0px) + var(--band) - 50px),rgba(0,0,0,.45) calc(var(--mk,0px) + var(--band) - 4px),
-      rgba(0,0,0,.26) calc(var(--mk,0px) + var(--band) + 50px),transparent 100%);
-            mask:linear-gradient(180deg,#000 0,#000 calc(var(--mk,0px) + var(--band) - 50px),rgba(0,0,0,.45) calc(var(--mk,0px) + var(--band) - 4px),
-      rgba(0,0,0,.26) calc(var(--mk,0px) + var(--band) + 50px),transparent 100%)}
-  .hero-slor{background:linear-gradient(180deg,rgba(250,246,240,.14) 0,rgba(250,246,240,.14) calc(var(--band) - 56px),rgba(250,246,240,.74) calc(var(--band) + 6px),
-    rgba(250,246,240,.86) calc(var(--band) + 130px))}}
+  img.hero-foto{top:calc(-1 * var(--mk,0px));height:calc(var(--band) + 120px + var(--mk,0px));object-position:var(--mx,50%) 50%;
+    -webkit-mask:linear-gradient(180deg,#000 0,#000 calc(var(--mk,0px) + var(--band) - 56px),rgba(0,0,0,.8) calc(var(--mk,0px) + var(--band) - 32px),
+      rgba(0,0,0,.5) calc(var(--mk,0px) + var(--band) - 8px),rgba(0,0,0,.22) calc(var(--mk,0px) + var(--band) + 18px),rgba(0,0,0,.06) calc(var(--mk,0px) + var(--band) + 44px),
+      transparent calc(var(--mk,0px) + var(--band) + 64px));
+            mask:linear-gradient(180deg,#000 0,#000 calc(var(--mk,0px) + var(--band) - 56px),rgba(0,0,0,.8) calc(var(--mk,0px) + var(--band) - 32px),
+      rgba(0,0,0,.5) calc(var(--mk,0px) + var(--band) - 8px),rgba(0,0,0,.22) calc(var(--mk,0px) + var(--band) + 18px),rgba(0,0,0,.06) calc(var(--mk,0px) + var(--band) + 44px),
+      transparent calc(var(--mk,0px) + var(--band) + 64px))}}
 @media (max-width:599px) and (max-height:700px){.hero-side.med-bilde{--band:92px}}
 /* bildeteksten til fotografiet i heroen (bare tjenestesidene, maler.hero_bildetekst): de samme ordene som sto under bildet i teksten, en
    liten, rolig linje under teksten i heroen i samme form som bildetekstene i teksten (.figur figcaption), ikke en ny overskrift */
@@ -546,19 +549,20 @@ main > :is(.sek,.lop) + .sek{position:relative;margin-top:calc(-1 * var(--bue));
 .figur-segl > .figur{margin:0}
 .figur-segl > .figur.merkebilde{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 .figur.uten-kile img{object-position:100% 50%}
-/* runde 18: et fotografi i teksten står i sin egen form (ingen 3:2-beskjæring, så ingen hoder kuttes) og uten ramme: kantene falmer mykt
-   inn i flaten (to masker som krysses), så bildet ligger i siden, ikke i en boks. Høyst 640 px bredt og 460 høyt, aldri større enn fila. */
-.figur.foto:not(.omoss-foto) img{width:auto;height:auto;max-width:min(100%,720px);max-height:500px;aspect-ratio:auto;object-fit:contain;border-radius:0;
-  /* runde 20: lengre og mykere fade (to trinn), så kanten løser seg opp i flaten i stedet for å stå som en uskarp firkant */
-  -webkit-mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 4%,#000 11%,#000 89%,rgba(0,0,0,.55) 96%,transparent 100%),
-    linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 5%,#000 13%,#000 87%,rgba(0,0,0,.55) 95%,transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 4%,#000 11%,#000 89%,rgba(0,0,0,.55) 96%,transparent 100%),
-    linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 5%,#000 13%,#000 87%,rgba(0,0,0,.55) 95%,transparent 100%);
-  mask-composite:intersect}
-.figur.foto figcaption{max-width:640px;margin-top:4px}
-.figur.foto.uten-kile img{width:100%;max-width:600px;aspect-ratio:5/4;object-fit:cover}          /* den hvite kilen (opptil 19 % av bredden nederst) står utenfor utsnittet (runde 20: 3:2 kuttet bare 3 %) */
-@media (max-width:599px){.figur.foto:not(.omoss-foto) img{max-height:340px}}
+/* fotografiene i teksten (runde 21, Bendik: «dette er veldig dårlig fade, ser amatør ut ... gjør alle bilder smashing på et profesjonelt
+   vis»): skarpe, i naturlige farger, uten fade, vignett eller ramme, med husets store hjørner. Et bredt, liggende bilde (.bred, maler.figur)
+   bryter ut av lesespalten, inntil 1040 px og aldri bredere enn sin egen seksjon (100cqw), midt over spalten; bildeteksten står i spalten.
+   Et stående, kvadratisk eller lite bilde står i spalten i sin egen størrelse. På tjenestesidene på PC står innholdslista til venstre,
+   så der holder bildet seg i spalten (.lop). */
+.figur.foto:not(.omoss-foto){margin:clamp(36px,4vw,52px) auto}
+.figur.foto:not(.omoss-foto) img{width:auto;height:auto;max-width:min(100%,720px);max-height:620px;aspect-ratio:auto;object-fit:contain;
+  border-radius:var(--r-3);-webkit-mask:none;mask:none}
+.figur.foto.bred{--bb:min(100cqw,1040px);width:var(--bb);max-width:none;margin-left:calc(50% - var(--bb) / 2)}
+.figur.foto.bred img{width:100%;max-width:none;max-height:none}
+@media (min-width:1100px){.lop .figur.foto.bred{--bb:100%;margin-left:0}}
+.figur.foto figcaption{max-width:60ch;margin-top:14px}
+.figur.foto.uten-kile img{width:100%;max-width:600px;aspect-ratio:9/8;object-fit:cover;object-position:100% 40%}          /* den hvite kilen nederst til venstre står helt utenfor utsnittet (runde 21: 5:4 viste fortsatt spissen; 9:8 kutter 28 %) */
+@media (max-width:599px){.figur.foto:not(.omoss-foto) img{max-height:420px;border-radius:var(--r-2)}}
 /* tabeller: på kortflaten; stables under 600 px med kolonnenavnet foran hver verdi */
 .tabell{margin:30px 0;padding:20px clamp(16px,3vw,26px)}
 .tabell figcaption{font-weight:var(--v-2);font-stretch:var(--bred);margin-bottom:10px}
@@ -871,14 +875,11 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 /* bildet og hvordan vi jobber: like høye, side om side */
 .omoss-grid{display:grid;gap:22px;max-width:var(--maks);margin:0 auto}
 @media (min-width:900px){.omoss-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:28px}}
-/* fotoet (runde 20): bildet av kollegene i naturlige farger, uten ramme, boks eller slør, med myk fade i alle kanter inn i sanden, så det
-   ligger i siden og ikke i en boks. Fyller sin spalte (beskåret rundt ansiktene, 30 % ned); på telefon over lista. */
+/* fotoet av kollegene (runde 21): skarpt, i naturlige farger, med husets store hjørner, ingen fade eller ramme; fyller sin spalte
+   (beskåret rundt ansiktene, 30 % ned) ved siden av lista, på telefon over den. */
 .omoss-foto{position:relative;margin:0;display:flex;max-width:none;overflow:visible}
-.omoss-foto img{width:100%;height:100%;max-width:none;max-height:none;min-height:320px;aspect-ratio:auto;object-fit:cover;object-position:56% 30%;border-radius:0;
-  -webkit-mask:linear-gradient(90deg,transparent 0,#000 7%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 90%,transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask:linear-gradient(90deg,transparent 0,#000 7%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 90%,transparent 100%);
-  mask-composite:intersect}
+.omoss-foto img{width:100%;height:100%;max-width:none;max-height:none;min-height:320px;aspect-ratio:auto;object-fit:cover;object-position:56% 30%;
+  border-radius:var(--r-3);-webkit-mask:none;mask:none}
 @media (min-width:900px){.omoss-foto img{min-height:460px}}
 @media (max-width:899px){.omoss-foto img{min-height:0;aspect-ratio:3/2}}
 .omoss-liste{padding:32px clamp(22px,3.4vw,44px);display:flex;align-items:center}
