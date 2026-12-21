@@ -479,41 +479,30 @@ main > :is(.sek,.lop) + .sek{position:relative;margin-top:calc(-1 * var(--bue));
 .nummer .nr-tekst{min-width:0}
 .haker-liste li::before{content:none}
 
-/* figurer (runde 13, beholdt; runde 15 i Seglets palett): ett bildespråk. Alle bilder uten mennesker står i samme ramme (3:2, samme
-   hjørner) med samme duotone (filteret #duo i bunnen av siden: dyp petrol i skyggene, sjøglass #C2DCD7 i lyset). Tegningene og de frilagte
-   fotografiene står inni rammen med luft rundt: bunnen i fila blir rammens egen plate, så sedlene, tegningene og fotografiene leses som én
-   familie. Mennesker står i farge, lett og varm. src og alt er uendret. */
+/* figurer: fotografiene i naturlige farger med myk fade mot flaten (runde 18), tegningene på hvite ark (runde 20). src og alt er uendret. */
 .figur{margin:32px 0}
-.figur img,.post-bilde{filter:url(#duo)}
-.figur.illustrasjon img,.post-bilde.tegning{background:#fff}          /* hvit bunn i rammen; duotonen gjør den til sjøglass */
-.figur.illustrasjon img{filter:url(#duo-t)}
-/* runde 18: tegningene og utklippene også i sine egne farger (Bendik: bildene skal gjøre designet levende), på sin hvite bunn med myk kant */
-.figur.illustrasjon img,.post-bilde.tegning{filter:none}
-.figur.illustrasjon:not(.figur-par .figur) img{width:auto;max-width:min(100%,480px);height:auto;max-height:340px;aspect-ratio:auto;padding:0;background:none}
-.figur-par .figur.illustrasjon img{background:none}
+/* runde 18–19: alle bildene i sine egne farger (duotonen #duo er ikke i bruk lenger); mennesker lett og varmt */
+.figur img,.post-bilde{filter:none}
 .figur.person img,.post-bilde.person,.vinner video,.vinner-foto.person{filter:sepia(.1) saturate(.96) brightness(1.02);background:none}
-/* runde 18 (Bendik 18.12.2026: bildene skal gjøre designet levende): fotografiene står i naturlige farger, ikke i duotone, også de uten
-   mennesker; tegningene og utklippene beholder duotonen i sin plate (én familie, som før). Bloggkortenes fotografier likeså. */
-.figur.foto img,.post-bilde:not(.tegning){filter:none}
+.post-bilde.tegning{background:#fff}
 .figur img{display:block;width:100%;max-width:500px;aspect-ratio:3/2;object-fit:cover;margin:0 auto;border-radius:var(--r-2)}
 .figur a{display:block;border-radius:var(--r-2)}
-.figur figcaption{font-size:var(--t-5);color:var(--blekk-2);margin:10px auto 0;text-align:center;max-width:500px}
+.figur figcaption{font-size:var(--t-5);color:var(--blekk-2);margin:12px auto 0;text-align:center;max-width:500px}
 .figur.smal img{width:auto;max-width:100%;height:auto;aspect-ratio:auto}          /* aldri større enn fila */
 .figur.smalere img{max-width:min(100%,520px)}
-.figur.illustrasjon{width:100%;max-width:500px;margin:32px auto}
-.figur.illustrasjon img{width:100%;max-width:500px;height:auto;max-height:none;aspect-ratio:3/2;object-fit:contain;padding:clamp(14px,3.4%,26px);
-  clip-path:none;border-radius:0;
-  -webkit-mask:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);
-  mask-composite:intersect}
-.figur.illustrasjon figcaption{width:auto;min-width:0}
-/* to tegninger etter hverandre: side om side i samme høyde, toppene og bunnene i flukt */
-.figur-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px);margin:32px auto;max-width:560px;align-items:start}
+/* tegningene (runde 20, én definisjon i stedet for sju lag fra runde 13–18): hver tegning står på sitt eget hvite ark med husets store
+   hjørner og en lett skygge, så den hvite bunnen i fila ER arket og ikke en blek firkant på sanden. Arket følger tegningens egen form
+   (aldri større enn fila, høyst 340 px høyt på PC); to tegninger etter hverandre står på to like ark side om side. */
+.figur.illustrasjon{width:fit-content;max-width:100%;margin:36px auto}
+.figur.illustrasjon img{width:auto;max-width:min(100%,520px);height:auto;max-height:360px;aspect-ratio:auto;object-fit:contain;
+  padding:clamp(14px,2.2vw,24px);background:var(--hvit);border:1px solid rgba(11,43,47,.08);border-radius:var(--r-3);box-shadow:var(--sk-1)}
+.figur.illustrasjon figcaption{max-width:44ch}
+.figur-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,24px);margin:36px auto;max-width:var(--les);align-items:start}
 .figur-par .figur.illustrasjon{margin:0;width:auto;min-width:0}
-.figur-par .figur.illustrasjon img{width:100%;height:auto;aspect-ratio:4/3;padding:14px}
-/* telefon: under hverandre i like brede bokser (to bildetekster side om side i en smal spalte får ulikt linjetall) */
-@media (max-width:599px){.figur-par{grid-template-columns:minmax(0,1fr);gap:20px}.figur-par .figur.illustrasjon img{aspect-ratio:3/2}}
+.figur-par .figur.illustrasjon img{width:100%;max-width:none;max-height:none;aspect-ratio:4/3}
+/* telefon: under hverandre i like brede ark (to bildetekster side om side i en smal spalte får ulikt linjetall) */
+@media (max-width:599px){.figur-par{grid-template-columns:minmax(0,1fr);gap:20px}.figur-par .figur.illustrasjon img{aspect-ratio:3/2}
+  .figur.illustrasjon img{max-height:300px}}
 .les > .figur:first-child{margin-top:0}.les > .figur:last-child,.les > .figur-par:last-child{margin-bottom:0}
 /* logomerket som innholdsbilde: festet som segl inne i hjørnet av bildet etter det (én komposisjon) */
 .figur.merkebilde{max-width:min(200px,50%);margin-inline:auto}
@@ -530,7 +519,7 @@ main > :is(.sek,.lop) + .sek{position:relative;margin-top:calc(-1 * var(--bue));
   mask:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 92%,transparent 100%);
   mask-composite:intersect}
 .figur.foto figcaption{max-width:640px}
-.figur.foto.uten-kile img{width:100%;max-width:640px;aspect-ratio:3/2;object-fit:cover}          /* den hvite kilen i venstre kant står utenfor utsnittet */
+.figur.foto.uten-kile img{width:100%;max-width:600px;aspect-ratio:5/4;object-fit:cover}          /* den hvite kilen (opptil 19 % av bredden nederst) står utenfor utsnittet (runde 20: 3:2 kuttet bare 3 %) */
 @media (max-width:599px){.figur.foto:not(.omoss-foto) img{max-height:340px}}
 /* tabeller: på kortflaten; stables under 600 px med kolonnenavnet foran hver verdi */
 .tabell{margin:30px 0;padding:20px clamp(16px,3vw,26px)}
@@ -637,9 +626,10 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 @media (max-width:599px){.sek.slutt::before{width:1100px;height:1100px;margin-left:-550px;top:calc(var(--bue) + 56% + 20px)}}
 .slutt-tekst{text-wrap:balance}
 .sok-to{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px}
-.slutt-kort{position:relative;max-width:760px;margin:0 auto;padding:clamp(34px,4vw,52px) clamp(20px,5vw,64px) clamp(40px,4.6vw,60px);text-align:center;
+.slutt-kort{position:relative;max-width:760px;margin:0 auto;padding:clamp(36px,4.4vw,56px) clamp(20px,5vw,64px);text-align:center;
   container-type:inline-size;border-radius:var(--r-3);box-shadow:var(--sk-3)}
 .slutt-kort{--fyll:var(--hvit)}
+.slutt-kort:has(.slutt-tlf){padding-bottom:calc(clamp(36px,4.4vw,56px) - 10px)}          /* telefonlenka har 10 px trykkflate under tallet: luften over og under innholdet er lik */
 .f1 .slutt-kort,.f1.slutt .slutt-kort{border:1px solid rgba(6,39,42,.09)}
 .slutt-kort .segl{margin-bottom:20px}
 .slutt-tittel{--fs:var(--t-2);font-size:var(--fs);font-weight:var(--v-3);font-stretch:var(--bred);letter-spacing:-.02em;line-height:1.08;margin:0 0 12px;text-wrap:balance}
@@ -885,6 +875,10 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 @media (max-width:419px){.kontakt-aapen a,.kontakt-aapen li > div{padding:14px;gap:12px}.ka-ikon{width:46px;height:46px}.kk-verdi{font-size:var(--t-5)}}
 .kontakt-aapen a:hover .kk-verdi{text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:2px}
 .kontakt-grid{display:grid;gap:clamp(28px,3.4vw,44px);max-width:760px;margin:0 auto}
+/* runde 20: fra 1024 px teksten til venstre og skjemaet til høyre (som docstringen i maler.side_kontakt alltid har sagt), så skjemaet står
+   i første blikk på seksjonen i stedet for under fire avsnitt */
+@media (min-width:1024px){.kontakt-grid{grid-template-columns:minmax(0,1fr) minmax(0,500px);column-gap:clamp(48px,5vw,80px);max-width:1100px;align-items:start}
+  .kontakt-tekst{padding-top:8px}}
 .kontakt-tekst{max-width:none;margin:0}
 .kontakt-tekst h2{font-size:var(--t-2)}
 /* skjemaene (kontakt og /tvangssalg/): samme hvite kort med feltene i sand, uansett flaten under (sluttkontrollen 17.12.2026) */
@@ -1107,8 +1101,9 @@ main{counter-reset:kap}
 .omoss-liste .haker-liste li{padding-left:42px;margin-bottom:1.1em}
 /* ── tjenestesidene (runde 14, beholdt; runde 15 i Seglets former): ett løp med egne komponenter. På PC står innholdslista som en plate i
    sjøglass, klebrig i venstre spalte hele veien ned, i samme ramme som logoen, og viser hvor du er (lest i teal, der du er i petrol med
-   ring); løpet står på én flate (papir), så ingen søm fra et bånd går gjennom lista. På telefon og nettbrett står lista under innledningen,
-   og kapitlene veksler mellom papir og sand med buen øverst. Seksjonene som har struktur i markupen, får sin egen form
+   ring). Runde 20 (Bendik: «puss kraftig opp resten av sidene»): kapitlene veksler mellom papir og sand med buen øverst på alle bredder,
+   også på PC, så en lang tjenesteside får rytme i stedet for én tekstvegg. Lista ligger over flatene (egen plate i sjøglass), ikke i et
+   bånd. På telefon og nettbrett står lista under innledningen. Seksjonene som har struktur i markupen, får sin egen form
    (maler.tjeneste_former): spørsmål og svar, tidslinje, sjekkliste og rader. Bare tjenestesidene har .lop og komponentene. ──────────── */
 .lop-toc{background:var(--papir);padding:0 var(--gutter) var(--pad-kap)}
 .lop-toc .toc{max-width:var(--les);margin:0 auto;padding:clamp(20px,2.6vw,30px) clamp(18px,2.8vw,32px) clamp(16px,2.2vw,24px);border-radius:var(--r-2);
@@ -1116,8 +1111,7 @@ main{counter-reset:kap}
 .lop-toc .toc .node.node-nr{background:var(--hvit)}
 .lop > .lop-toc:first-child{padding-top:clamp(28px,2.2vw,32px)}
 .lop > .start-sek{padding-bottom:32px}
-@media (max-width:1099px){
-  .lop > .sek + .sek,.lop > .lop-toc + .sek{position:relative;margin-top:calc(-1 * var(--bue));border-radius:50% 50% 0 0/var(--bue) var(--bue) 0 0}}
+.lop > .sek + .sek,.lop > .lop-toc + .sek{position:relative;margin-top:calc(-1 * var(--bue));border-radius:50% 50% 0 0/var(--bue) var(--bue) 0 0}
 .toc-tj ol{grid-template-columns:minmax(0,1fr)!important;gap:2px}
 .toc-tj a{min-height:44px;padding:5px 0 5px 5px}          /* ringen der du er (5 px) innenfor lenka */
 /* veien gjennom kapitlene: en hel linje mellom skivene, i teal opp til kapitlet du leser; skivene du har lest i teal, den du leser i petrol
@@ -1170,19 +1164,20 @@ main{counter-reset:kap}
   .qa-merke .ikon{width:20px;height:20px}.qa > .qa-svar{grid-column:1/-1}          /* telefon: skiva ved spørsmålet, svaret i full bredde under */
   .sjekk li{padding-left:36px}.nummer.tidslinje li{gap:16px}}
 @media (min-width:1100px){
-  /* to spalter i husets ramme (samme som logoen): lista til venstre, lesespalten ved siden av; alle seksjonene i løpet på papir */
-  .lop{display:grid;grid-template-columns:minmax(0,300px) minmax(0,720px);column-gap:clamp(48px,5vw,96px);
-    max-width:var(--maks);margin:0 auto;padding-inline:var(--gutter)}          /* samme ramme som toppen (logoen) */
-  .lop > *{grid-column:2;min-width:0}
-  .lop > .lop-toc{grid-column:1;grid-row:1 / span 60;background:none;padding:clamp(28px,2.2vw,32px) 0 var(--pad-kap)}
-  .lop > .sek{--flate:var(--papir);--kortflate:var(--sjo);--kort-hover:#CCE0D9;background:none;padding-inline:0}
-  .lop > .sek.kap:not(.start-sek),.lop > .faq-sek{padding-block:clamp(40px,3.6vw,56px)}
-  .lop > .sek:last-child{padding-bottom:var(--pad-kap)}
-  .lop .sek-inn{max-width:none}
-  .lop .les{max-width:none;margin:0}
-  .lop-toc .toc{position:sticky;top:var(--toc-topp,104px);margin:0;max-width:none;padding:22px 20px 18px}
+  /* runde 20: kapitlene er flater i full bredde (papir og sand, buen øverst), og teksten står i høyre spalte i husets ramme (samme som
+     logoen). Innholdslista ligger i venstre spalte over flatene: et eget lag (absolutt i løpet, z-index over kapitlene) med plata klebrig
+     hele veien ned. Lista og teksten står der de sto i runde 13–19; bare flatene bak er nye. */
+  .lop{position:relative;--lop-kol:300px;--lop-gap:clamp(48px,5vw,96px)}
+  .lop > .lop-toc{position:absolute;z-index:3;top:0;bottom:0;left:max(var(--gutter),calc((100% - var(--maks)) / 2 + var(--gutter)));width:var(--lop-kol);
+    padding:clamp(28px,2.2vw,32px) 0 var(--pad-kap);background:none;pointer-events:none}
+  .lop-toc .toc{pointer-events:auto;position:sticky;top:var(--toc-topp,104px);margin:0;max-width:none;padding:22px 20px 18px;box-shadow:var(--sk-1)}
   .lop-toc .toc a{font-size:var(--t-5);min-height:40px}
-  .lop-toc .toc .toc-tekst{padding-top:calc((34px - 1.3em) / 2)}}
+  .lop-toc .toc .toc-tekst{padding-top:calc((34px - 1.3em) / 2)}
+  .lop > .sek.kap:not(.start-sek),.lop > .faq-sek{padding-block:calc(clamp(52px,4.6vw,72px) + var(--bue)) clamp(56px,5vw,80px)}
+  .lop > .sek:last-child{padding-bottom:var(--pad-kap)}
+  .lop > .start-sek{padding-bottom:calc(var(--bue) + clamp(40px,3.6vw,56px))}
+  .lop .sek-inn{max-width:calc(var(--maks) - 2 * var(--gutter))}
+  .lop .les{max-width:var(--les);margin:0 0 0 calc(var(--lop-kol) + var(--lop-gap))}}
 
 /* ── bevegelse: bare når leseren ikke har bedt om mindre ─────────────────────────────────────────── */
 @media (prefers-reduced-motion:no-preference){
@@ -1320,8 +1315,20 @@ main{counter-reset:kap}
 .radgiver.rg-liten{background-image:url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-byste-120.webp),radial-gradient(circle at 50% 30%,var(--sjo-0) 0,var(--sjo-1) 48%,var(--sjo-2) 100%);
   background-image:image-set(url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-byste-120.webp) 1x,url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-byste-240.webp) 2x),
     radial-gradient(circle at 50% 30%,var(--sjo-0) 0,var(--sjo-1) 48%,var(--sjo-2) 100%)}
-/* sluttkortet: hun står der seglet sto, som den som sier «Lyst til å vite mer?»; telefonen under knappen */
-.rg-slutt{--rg:clamp(96px,9vw,124px);margin-bottom:22px}
+/* sluttkortet (runde 20, alle sidene med søk): hun er den man snakker med. Halvfiguren (radgiver-sittende) i en stor skive i sjøglass med
+   seglets ring; på telefon over tittelen, fra 900 px til venstre i kortet med teksten, knappen og telefonen ved siden av (venstrestilt i
+   sin spalte). Skiva klipper henne, så ingenting står utenfor kortet. Samme kort etter WordPress' egne avslutningslinjer. */
+.rg-slutt{--rg:clamp(128px,34vw,156px);margin:0 auto 24px;
+  background-image:url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-sittende-560.webp),radial-gradient(circle at 50% 30%,var(--sjo-0) 0,var(--sjo-1) 48%,var(--sjo-2) 100%);
+  background-image:image-set(url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-sittende-560.webp) 1x,url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-sittende-800.webp) 2x),
+    radial-gradient(circle at 50% 30%,var(--sjo-0) 0,var(--sjo-1) 48%,var(--sjo-2) 100%);
+  background-size:122% auto,auto;background-position:42% 12%,0 0}
+@media (min-width:900px){
+  .slutt-kort:has(> .rg-slutt){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:clamp(36px,4.4vw,64px);
+    max-width:960px;padding:clamp(40px,4vw,56px) clamp(40px,4.4vw,64px);text-align:left}
+  .slutt-kort > .rg-slutt{--rg:clamp(216px,20vw,268px);margin:6px}
+  .slutt-kort:has(> .rg-slutt) :is(.slutt-tekst,.slutt-svar){margin-inline:0}
+  .slutt-kort:has(> .rg-slutt) :is(.sok,.slutt-tlf){justify-content:flex-start}}
 .slutt-tlf{margin:14px 0 0;display:flex;justify-content:center}
 .rg-tlf{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border-radius:12px;color:var(--blekk);font-weight:var(--v-2);
   text-decoration:none;transition:background-color .15s}
