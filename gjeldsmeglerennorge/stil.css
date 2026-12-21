@@ -318,6 +318,41 @@ img.hero-foto{position:absolute;z-index:-3;top:0;left:0;width:100%;height:100%;m
       rgba(0,0,0,.5) calc(var(--mk,0px) + var(--band) - 8px),rgba(0,0,0,.22) calc(var(--mk,0px) + var(--band) + 18px),rgba(0,0,0,.06) calc(var(--mk,0px) + var(--band) + 44px),
       transparent calc(var(--mk,0px) + var(--band) + 64px))}}
 @media (max-width:599px) and (max-height:700px){.hero-side.med-bilde{--band:92px}}
+/* runde 22 «Portrett på siden» (Bendik 21.12.2026: «skisse 2 er bra»): portrettet som er for stort for båndet (maler.heroportrett).
+   Under 1024 px et høyt bånd: hele ansiktet står sterkt over brødsmulene (båndet regnes av ansiktet i vw: --py0, --pfh, --pr), og faden er
+   ute før teksten. Fra 1024 px står portrettet i full høyde i høyre del av heroen, uten kanter, og glir ut i papiret mot venstre og nedover;
+   teksten står venstrestilt i husets ramme (samme kant som logoen) på den lyse flaten. Bendiks unntak fra den midtstilte heroen, bare her. */
+@media (max-width:1023px){
+  .hero-side.med-portrett{--band:calc(var(--pfh) + 30px);padding-top:calc(var(--band) + 10px)}
+  .hero-side.med-portrett img.hero-foto{top:calc(16px - var(--py0));height:var(--pr);object-position:50% 0;
+    -webkit-mask:linear-gradient(180deg,#000 0,#000 calc(var(--py0) - 16px + var(--band) - 48px),rgba(0,0,0,.78) calc(var(--py0) - 16px + var(--band) - 26px),
+      rgba(0,0,0,.45) calc(var(--py0) - 16px + var(--band) - 4px),rgba(0,0,0,.18) calc(var(--py0) - 16px + var(--band) + 20px),
+      rgba(0,0,0,.05) calc(var(--py0) - 16px + var(--band) + 42px),transparent calc(var(--py0) - 16px + var(--band) + 60px));
+            mask:linear-gradient(180deg,#000 0,#000 calc(var(--py0) - 16px + var(--band) - 48px),rgba(0,0,0,.78) calc(var(--py0) - 16px + var(--band) - 26px),
+      rgba(0,0,0,.45) calc(var(--py0) - 16px + var(--band) - 4px),rgba(0,0,0,.18) calc(var(--py0) - 16px + var(--band) + 20px),
+      rgba(0,0,0,.05) calc(var(--py0) - 16px + var(--band) + 42px),transparent calc(var(--py0) - 16px + var(--band) + 60px))}}
+@media (min-width:1024px){
+  .hero-side.med-portrett{padding-top:clamp(36px,4.4vw,72px)}
+  .hero-side.med-portrett img.hero-foto{top:0;right:0;left:auto;width:56%;height:100%;object-position:var(--pp,50% 30%);
+    -webkit-mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.18) 12%,rgba(0,0,0,.55) 24%,rgba(0,0,0,.88) 36%,#000 46%),
+                 linear-gradient(180deg,#000 0,#000 58%,rgba(0,0,0,.6) 76%,rgba(0,0,0,.2) 90%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.18) 12%,rgba(0,0,0,.55) 24%,rgba(0,0,0,.88) 36%,#000 46%),
+         linear-gradient(180deg,#000 0,#000 58%,rgba(0,0,0,.6) 76%,rgba(0,0,0,.2) 90%,transparent 100%);
+    mask-composite:intersect}
+  .hero-side.med-portrett .hero-inn{justify-items:start;padding-inline:clamp(0px,calc((100vw - var(--maks)) / 2),var(--gutter))}          /* teksten på logoens kant */
+  .hero-side.med-portrett .hero-tekst{max-width:min(560px,44%);text-align:left}
+  .hero-side.med-portrett .hero-tekst > *,.hero-side.med-portrett .hero-bildetekst{margin-left:0;margin-right:0;text-align:left}
+  .hero-side.med-portrett :is(.smuler ol,.sok){justify-content:flex-start}
+  .hero-side.med-portrett .hero-tittel{--fs:clamp(2rem,1.1rem + 1.9vw,3rem);font-size:var(--fs);max-width:none;text-wrap:balance}
+  .hero-side.med-portrett .hero-bildetekst{max-width:min(560px,44%)}}
+/* lave telefoner (360 × 640): båndet tettere rundt ansiktet og overskriften ett trinn ned, så knappen står over folden */
+@media (max-width:599px) and (max-height:700px){.hero-side.med-portrett{--band:calc(var(--pfh) + 18px)}
+  .hero-side.med-portrett img.hero-foto{top:calc(8px - var(--py0))}
+  .hero-side.med-portrett .hero-tittel{--fs:1.625rem;font-size:var(--fs)}
+  .hero-side.med-portrett .smuler{margin-bottom:6px}}
+@media (min-width:1024px) and (max-height:820px){.hero-side.med-portrett{padding-top:22px}
+  .hero-side.med-portrett .hero-tittel{--fs:clamp(1.75rem,1rem + 1.6vw,2.5rem)}}
 /* bildeteksten til fotografiet i heroen (bare tjenestesidene, maler.hero_bildetekst): de samme ordene som sto under bildet i teksten, en
    liten, rolig linje under teksten i heroen i samme form som bildetekstene i teksten (.figur figcaption), ikke en ny overskrift */
 .hero-bildetekst{margin:clamp(18px,2.2vw,28px) auto 0;max-width:60ch;font-size:var(--t-5);line-height:1.4;color:var(--blekk-2);text-align:center}
@@ -1460,4 +1495,4 @@ main{counter-reset:kap}
 /* lengste ord i overskriftene (bygg.py) */
 .o12{--ord:12}.o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}.o22{--ord:22}.o25{--ord:25}.q12{--ord1:12}.q13{--ord1:13}.q14{--ord1:14}.q15{--ord1:15}.q16{--ord1:16}.q17{--ord1:17}.q18{--ord1:18}.q19{--ord1:19}.q21{--ord1:21}
 /* runde 18: fotografiet i heroen, posisjonen per bilde (bygg.herofokus_css) */
-.hf-2f194f2d{--hp:50% 42%;--mk:0px;--mx:50%}.hf-2f5a8646{--hp:50% 42%;--mk:0px;--mx:50%}.hf-33831e71{--hp:50% 42%;--mk:0px;--mx:50%}.hf-5017a3c4{--hp:50% 50%;--mk:0px;--mx:50%}.hf-53c74337{--hp:50% 20%;--mk:0px;--mx:56%}.hf-5ff63cd8{--hp:50% 50%;--mk:0px;--mx:50%}.hf-7549b577{--hp:50% 42%;--mk:0px;--mx:50%}.hf-8543904a{--hp:50% 50%;--mk:0px;--mx:50%}.hf-a26eb54b{--hp:50% 42%;--mk:0px;--mx:50%}.hf-a7e2c36f{--hp:50% 42%;--mk:0px;--mx:50%}.hf-ad1a4bbe{--hp:50% 42%;--mk:0px;--mx:50%}.hf-ce0620d8{--hp:50% 50%;--mk:0px;--mx:50%}.hf-d0d7d200{--hp:50% 42%;--mk:0px;--mx:50%}.hf-d478a4ac{--hp:50% 42%;--mk:0px;--mx:50%}.hf-e2150b89{--hp:50% 50%;--mk:0px;--mx:50%}.hf-eb05ec05{--hp:50% 42%;--mk:0px;--mx:50%}.hf-f0967b46{--hp:50% 42%;--mk:0px;--mx:50%}
+.hf-01bc8b76p,.hero-side:has(> img.hf-01bc8b76p){--pp:50% 44%;--pr:133.33vw;--py0:45.67vw;--pfh:19.56vw}.hf-03cb2d63p,.hero-side:has(> img.hf-03cb2d63p){--pp:-0% 50%;--pr:66.76vw;--py0:8.96vw;--pfh:18.08vw}.hf-13d29469p,.hero-side:has(> img.hf-13d29469p){--pp:29% 50%;--pr:56.25vw;--py0:3.84vw;--pfh:15.68vw}.hf-2f194f2d{--hp:50% 42%;--mk:0px;--mx:50%}.hf-2f5a8646{--hp:50% 42%;--mk:0px;--mx:50%}.hf-33831e71{--hp:50% 42%;--mk:0px;--mx:50%}.hf-3ab7a529p,.hero-side:has(> img.hf-3ab7a529p){--pp:50% -0%;--pr:100.00vw;--py0:15.85vw;--pfh:35.34vw}.hf-3cf816ecp,.hero-side:has(> img.hf-3cf816ecp){--pp:-0% 50%;--pr:82.35vw;--py0:4.54vw;--pfh:20.50vw}.hf-3dbbc907p,.hero-side:has(> img.hf-3dbbc907p){--pp:29% 50%;--pr:56.25vw;--py0:9.54vw;--pfh:25.43vw}.hf-4d0851d5p,.hero-side:has(> img.hf-4d0851d5p){--pp:50% -0%;--pr:100.00vw;--py0:17.43vw;--pfh:19.10vw}.hf-5017a3c4{--hp:50% 50%;--mk:0px;--mx:50%}.hf-53c74337{--hp:50% 20%;--mk:0px;--mx:56%}.hf-543c73e0p,.hero-side:has(> img.hf-543c73e0p){--pp:55% 50%;--pr:66.64vw;--py0:8.90vw;--pfh:22.50vw}.hf-5a0ec28fp,.hero-side:has(> img.hf-5a0ec28fp){--pp:50% -0%;--pr:116.67vw;--py0:16.22vw;--pfh:30.96vw}.hf-5ff63cd8{--hp:50% 50%;--mk:0px;--mx:50%}.hf-698403c8p,.hero-side:has(> img.hf-698403c8p){--pp:21% 50%;--pr:38.65vw;--py0:7.22vw;--pfh:25.62vw}.hf-6aa647e6p,.hero-side:has(> img.hf-6aa647e6p){--pp:-0% 50%;--pr:56.25vw;--py0:13.82vw;--pfh:15.86vw}.hf-7549b577{--hp:50% 42%;--mk:0px;--mx:50%}.hf-75e46027p,.hero-side:has(> img.hf-75e46027p){--pp:38% 50%;--pr:56.25vw;--py0:11.01vw;--pfh:14.33vw}.hf-8543904a{--hp:50% 50%;--mk:0px;--mx:50%}.hf-a26eb54b{--hp:50% 42%;--mk:0px;--mx:50%}.hf-a7e2c36f{--hp:50% 42%;--mk:0px;--mx:50%}.hf-ad1a4bbe{--hp:50% 42%;--mk:0px;--mx:50%}.hf-b0bdf7b5p,.hero-side:has(> img.hf-b0bdf7b5p){--pp:-0% 50%;--pr:83.88vw;--py0:0.39vw;--pfh:16.88vw}.hf-ce0620d8{--hp:50% 50%;--mk:0px;--mx:50%}.hf-ce53d0e3p,.hero-side:has(> img.hf-ce53d0e3p){--pp:78% 50%;--pr:44.61vw;--py0:7.09vw;--pfh:16.64vw}.hf-d0d7d200{--hp:50% 42%;--mk:0px;--mx:50%}.hf-d290172ap,.hero-side:has(> img.hf-d290172ap){--pp:7% 50%;--pr:66.68vw;--py0:18.14vw;--pfh:14.60vw}.hf-d478a4ac{--hp:50% 42%;--mk:0px;--mx:50%}.hf-d944a01ap,.hero-side:has(> img.hf-d944a01ap){--pp:13% 50%;--pr:66.67vw;--py0:4.11vw;--pfh:20.65vw}.hf-e2150b89{--hp:50% 50%;--mk:0px;--mx:50%}.hf-eb05ec05{--hp:50% 42%;--mk:0px;--mx:50%}.hf-f0967b46{--hp:50% 42%;--mk:0px;--mx:50%}
