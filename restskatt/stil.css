@@ -1004,25 +1004,26 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 .ab-ikon .ikon{width:26px;height:26px;stroke-width:1.9}
 .ab-tittel{font-size:var(--t-4);font-weight:700;line-height:1.3;color:var(--blekk)}
 .ab-tittel :is(h3,h4,strong){font:inherit;color:inherit;margin:0}
-.ab-pluss{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--lime-lys);color:var(--blekk)}
-.ab-pluss .ikon{width:20px;height:20px;stroke-width:2.6}
-.ab[open] .ab-pluss{transform:rotate(45deg);background:var(--lime)}
+.ab-pil{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--lime-lys);color:var(--blekk)}
+.ab-pil .ikon{width:20px;height:20px;stroke-width:2.6;margin-top:1px}
+/* runde 11: en chevron som snur seg når boksen åpnes (plusstegnet er samlegjeld.no sitt merke) */
+.ab[open] .ab-pil{transform:rotate(180deg);background:var(--lime)}
 .ab-tekst{padding:0 22px 12px calc(18px + 56px + 16px)}
 .ab-tekst > * + *{margin-top:.8em}
 .ab-tekst p{font-size:var(--t-4);line-height:1.65;color:var(--blekk-2)}
 .ab[open]{box-shadow:inset 0 4px 0 var(--lime),var(--sk-2)}
 .ab > summary:focus-visible{outline:3px solid var(--gronn-d);outline-offset:3px}
-@media (hover:hover){.ab > summary:hover .ab-pluss{background:var(--lime)}.ab:hover{border-color:#B9DC86}}
-@media (prefers-reduced-motion:no-preference){.ab{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}.ab-pluss{transition:transform .2s ease,background .18s ease}
+@media (hover:hover){.ab > summary:hover .ab-pil{background:var(--lime)}.ab:hover{border-color:#B9DC86}}
+@media (prefers-reduced-motion:no-preference){.ab{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}.ab-pil{transition:transform .2s ease,background .18s ease}
   @media (hover:hover){.ab:hover{transform:translateY(-2px);box-shadow:var(--sk-2)}}}
 @media (max-width:599px){.ab > summary{grid-template-columns:48px minmax(0,1fr) 34px;gap:12px;padding:14px;min-height:76px}
-  .ab-ikon{width:48px;height:48px;border-radius:15px}.ab-pluss{width:34px;height:34px}.ab-tekst{padding:0 16px 10px 16px}}
+  .ab-ikon{width:48px;height:48px;border-radius:15px}.ab-pil{width:34px;height:34px}.ab-tekst{padding:0 16px 10px 16px}}
 /* «Unngå» på lime: mørke bokser med lime ikon */
 .g-mork .ab{background:linear-gradient(165deg,#164A3A 0%,var(--blekk) 60%);border-color:transparent;color:#EAF3EC}
 .g-mork .ab-ikon{background:var(--lime);color:var(--blekk);box-shadow:none}
 .g-mork .ab-tittel{color:#fff}
-.g-mork .ab-pluss{background:rgba(196,240,106,.16);color:var(--lime)}
-.g-mork .ab[open] .ab-pluss{background:var(--lime);color:var(--blekk)}
+.g-mork .ab-pil{background:rgba(196,240,106,.16);color:var(--lime)}
+.g-mork .ab[open] .ab-pil{background:var(--lime);color:var(--blekk)}
 .g-mork .ab-tekst p{color:#D5E6DA}
 .g-mork .ab a{color:#fff;text-decoration-color:var(--lime)}
 .g-mork .ab :focus-visible{outline-color:var(--blekk)}
@@ -1034,7 +1035,7 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 .g-trapp .ab-tekst{padding-left:calc(18px + 44px + 16px)}
 .g-trapp > li:nth-child(4) .ab{background:var(--blekk);border-color:transparent}
 .g-trapp > li:nth-child(4) .ab-tittel,.g-trapp > li:nth-child(4) .ab-tekst p{color:#fff}
-.g-trapp > li:nth-child(4) .ab-pluss{background:rgba(196,240,106,.16);color:var(--lime)}
+.g-trapp > li:nth-child(4) .ab-pil{background:rgba(196,240,106,.16);color:var(--lime)}
 .g-trapp > li:nth-child(4) .ab > summary:focus-visible{outline-color:var(--blekk)}
 @media (max-width:599px){.g-trapp .ab-tekst{padding-left:16px}}
 
@@ -1146,6 +1147,62 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 @media (min-width:900px){.k3-tekst{column-count:auto!important;max-width:780px}}
 /* innholdslista ved ingressen: tettere, så den blir omtrent like høy som ingressen */
 @media (min-width:1024px){.guide-par .toc a{min-height:36px;padding:6px 8px}}
+
+/* ══ runde 11, steg 2 (21.12.2026): resten av forsiden på grunnmuren fra rentesjekk.no ═════════════════════════════════════════
+   Rekkefølgen som rentesjekk.no: løftene, Trustpilot-raden, stegene, «Om tjenesten», så guiden fra WordPress og spørsmålene. Guiden står
+   i artikkelform (klassen «ag»): hvert kapittel har nummeret fra innholdslista i en flaskegrønn mynt over overskriften, svaret i fet
+   skrift, og tekst og komponenter i én lesespalte midt på siden med felles venstrekant. Ting som ikke får like mange linjer side om side,
+   står én boks per rad. Båndene veksler mellom hvitt og dis, med kalkulatoren og refinansieringen på flaskegrønt og to lime bånd. */
+
+/* Trustpilot-raden: merket øverst som overskrift, anmeldelsene som hvite kort med stjernene som merke */
+.sitat-topp{display:flex;justify-content:center;margin-bottom:clamp(22px,1rem + 1.4vw,36px)}
+.sitat-sek .sitater{gap:18px}
+.sitat-sek .sitat-kuttet{background:var(--hvit);border:1px solid var(--kant);border-radius:var(--r);box-shadow:var(--sk-1);padding:24px 24px 22px}
+
+/* guiden: én lesespalte midt på siden */
+.ag .g,.ag.g-sek .les,.ag .guide-par{max-width:720px;margin-inline:auto}
+.ag .g > *,.ag .g-tekst > *,.ag .g-vis > *,.ag.g-sek .les > *,.ag .guide-tekst > *{max-width:none}
+.ag .g > .komp > :is(.komp-tittel,.komp-intro){max-width:none}
+.ag .g-to{display:block}
+.ag .g-to > .g-tekst{position:static}
+.ag .g-to > .g-vis{margin-top:32px!important}
+.ag .illu-par{display:block}
+.ag .illu-par > :is(.illu,.regne,.halvfoto){margin-top:32px}
+.ag .illu-par > .illu{width:min(100%,460px);margin-inline:auto}
+.ag .g-par{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:24px}
+.ag .g-par .figur img{min-height:0;aspect-ratio:3 / 2}
+/* én boks per rad: titlene i de åpne boksene fikk ikke like mange linjer to og to i lesespalta */
+.ag .g-aapne{grid-template-columns:minmax(0,1fr)!important}
+.ag .g-aapne > li:last-child:nth-child(odd){grid-column:auto}
+/* kapittelnummeret: en mynt i flaskegrønt med tallet i lime (myntene i logoen), lime mynt på de mørke båndene */
+.kap-nr{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;margin-bottom:16px;background:linear-gradient(160deg,#1E5A47 0%,var(--blekk) 70%);
+  color:var(--lime);font-size:1rem;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1;
+  box-shadow:inset 0 0 0 3px rgba(196,240,106,.18),0 8px 18px -10px rgba(12,58,45,.6)}
+.baand-mork .kap-nr{background:var(--lime);color:var(--blekk);box-shadow:none}
+.ag :is(.g,.g-tekst,.les,.vindu-tekst) > .kap-nr + :is(h2,h3){margin-top:0}
+.ag .svar{font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);line-height:1.5}
+.ag .svar strong{color:inherit}
+.k3-hode .kap-nr{margin:0}
+/* innledningen til guiden: tittel, forfatterlinje og innledning i spalta, innholdslista som kort under, én kolonne */
+.ag .guide-par{display:block}
+.ag .guide-par > .toc{margin-top:32px}
+.ag.guide-start .byline{justify-content:flex-start}
+.ag .guide-par .toc ol{display:grid!important;columns:auto!important;grid-template-columns:minmax(0,1fr);gap:2px}
+.ag .guide-par .toc a{min-height:44px;padding:8px 10px;font-size:var(--t-4);line-height:1.35;align-items:center}
+.ag .guide-par .toc a::before{content:counter(toc,decimal-leading-zero);display:grid;place-items:center;min-width:34px;height:34px;border-radius:50%;
+  background:var(--lime-lys);color:var(--gronn-d);font-size:.8125rem;font-weight:700}
+/* regnestykket i «Hva er restskatt?»: radene rett på flaten (ingen boks rundt boksene) */
+.regne{padding:0;background:none;border-radius:0}
+.regne .rg-rad{background:var(--mynte);border:1px solid var(--kant);box-shadow:none}
+.regne .rg-10{background:var(--lime)}
+/* fristvelgeren: én gruppe per rad i lesespalta, så de to knappene i hver gruppe står på én linje */
+.ag .fristvelger{grid-template-columns:minmax(0,1fr)!important}
+/* trappa: boksen er <details>-boksen selv; lista rundt har ingen skygge eller polstring (på telefon tegnet den en boks rundt boksen) */
+.g-trapp > li{box-shadow:none;padding:0!important;background:none}
+/* de tre korte kapitlene: luft mellom overskriften og svaret, som i de andre kapitlene */
+.ag .k3-tittel > .svar{margin-top:.75em}
+.regne .rg-rad:not(.rg-10) .rg-strek{background:var(--hvit)}
+.ag .k3 .svar{font-size:var(--t-4);line-height:1.6}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
