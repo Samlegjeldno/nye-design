@@ -39,39 +39,6 @@
       {rootMargin: '-' + (toppH() + 1) + 'px 0px 0px 0px'}).observe(hero);
   }
 
-  // fristlinja (runde 11): på PC velger man en frist på årslinja, og kortet under viser den. Bladene blir knapper (ingen nye ord);
-  // kortene som ikke er valgt, skjules bare for øyet, så skjermlesere og søkemotorer leser alle. Fra start: neste frist fra i dag.
-  var MND = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
-  d.querySelectorAll('[data-fristlinje]').forEach(function (ol) {
-    var li = Array.prototype.slice.call(ol.children), i0 = 0, idag = new Date();
-    // bare lister der hver frist er en dato (et tall i teksten) blir en årslinje; perioder («Juni», «Høsten») står som lista
-    if (li.length < 4 || li.some(function (l) { return !/\d/.test(l.querySelector('.frist-dato').textContent); })) return;
-    li.forEach(function (l, i) {
-      var t = l.querySelector('.frist-dato').textContent.replace(/\s+/g, ' ').trim().match(/(\d+)\. (\w+) (\d{4})/);
-      if (t && !i0 && new Date(+t[3], MND.indexOf(t[2]), +t[1]) >= idag) i0 = i;
-    });
-    var velg = function (k) {
-      li.forEach(function (l, i) { l.classList.toggle('fr-valgt', i === k); var b = l.querySelector('.frist-dato'); b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
-    };
-    // bladene er knapper bare på PC, der kortet under viser den valgte fristen; på smalere skjerm står alle kortene og bladene er tekst
-    var pc = window.matchMedia('(min-width:1024px)');
-    var knapper = function () {
-      li.forEach(function (l) {
-        var b = l.querySelector('.frist-dato');
-        if (pc.matches) { b.setAttribute('role', 'button'); b.tabIndex = 0; } else { b.removeAttribute('role'); b.removeAttribute('tabindex'); b.removeAttribute('aria-pressed'); }
-      });
-      if (pc.matches) velg(valgt);
-    };
-    var valgt = i0;
-    li.forEach(function (l, i) {
-      var b = l.querySelector('.frist-dato');
-      b.addEventListener('click', function () { if (pc.matches) { valgt = i; velg(i); } });
-      b.addEventListener('keydown', function (e) { if (pc.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); valgt = i; velg(i); } });
-    });
-    ol.classList.add('fr-aktiv'); li[i0].classList.add('fr-valgt'); knapper();
-    if (pc.addEventListener) pc.addEventListener('change', knapper);
-  });
-
   // fast søknadsknapp (bare smal skjerm): vises når ingen annen søknadsknapp og ikke bunnen er synlig
   var kleb = d.querySelector('[data-klebrig]');
   if (kleb && 'IntersectionObserver' in window) {
