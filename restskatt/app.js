@@ -213,8 +213,10 @@ document.querySelectorAll('.toc-nedtrekk details[open]').forEach(d => { if (matc
     tall.forEach(function (el) { io.observe(el); });
   }
 
-  // betalingsfristene: velg beløp og når skatteoppgjøret kom, så lyser raden med fristen opp. Valgene er tabellens egne ord (hodet
-  // og cellene i de to første spaltene), så det kommer ingen nye ord; uten JavaScript står tabellen som før.
+  // betalingsfristene (runde 11): to segmentvelgere (beløpet og når skatteoppgjøret kom) og ett svar med fristen(e) i stort på en lime
+  // flate. Den vanligste kombinasjonen er valgt fra start (første verdi i hver spalte: 1 000 kr eller mer, i juni eller tidligere).
+  // Alt er tabellens egne ord (hodet og cellene), så det kommer ingen nye ord; tabellen står under som oversikt, med valgt rad
+  // uthevet. Uten JavaScript står tabellen som før.
   d.querySelectorAll('.fristvelger-her').forEach(function (rot) {
     var tab = rot.querySelector('table');
     if (!tab) return;
@@ -222,31 +224,52 @@ document.querySelectorAll('.toc-nedtrekk details[open]').forEach(d => { if (matc
     var rader = Array.prototype.slice.call(tab.querySelectorAll('tbody tr'));
     var celle = function (r, i) { var c = r.children[i]; return c ? c.textContent.replace(/\s+/g, ' ').trim() : ''; };
     if (hode.length < 3 || rader.length < 2) return;
-    var valgt = [null, null], boks = d.createElement('div');
+    var verdier = [[], []];
+    [0, 1].forEach(function (i) { rader.forEach(function (r) { var v = celle(r, i); if (v && verdier[i].indexOf(v) < 0) verdier[i].push(v); }); });
+    if (verdier[0].length !== 2 || verdier[1].length !== 2) return;
+    var valgt = [verdier[0][0], verdier[1][0]], boks = d.createElement('div'), knapper = [[], []];
     boks.className = 'fristvelger';
+    var svar = d.createElement('div'); svar.className = 'fv-svar'; svar.setAttribute('aria-live', 'polite');
+    var vis = function () {
+      knapper.forEach(function (kk, i) { kk.forEach(function (b) { b.setAttribute('aria-pressed', b.textContent === valgt[i] ? 'true' : 'false'); }); });
+      var rad = null;
+      rader.forEach(function (r) {
+        var treff = celle(r, 0) === valgt[0] && celle(r, 1) === valgt[1];
+        r.classList.toggle('fv-treff', treff); r.classList.toggle('fv-ute', !treff);
+        if (treff) rad = r;
+      });
+      svar.textContent = '';
+      if (!rad) return;
+      // fristcella: én linje per termin («1. termin 20. august 2026»); terminen står som etikett over datoen
+      var c = rad.children[2], linjer = [], bit = '';
+      Array.prototype.forEach.call((c.querySelector('.celle') || c).childNodes, function (n) {
+        if (n.nodeName === 'BR') { linjer.push(bit); bit = ''; } else bit += n.textContent;
+      });
+      linjer.push(bit);
+      linjer = linjer.map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+      svar.classList.toggle('fv-to', linjer.length > 1);
+      linjer.forEach(function (x) {
+        var m = x.match(/^(\d+\. termin)\s+(.+)$/), l = d.createElement('p'); l.className = 'fv-frist';
+        if (m) { var e = d.createElement('span'); e.className = 'fv-termin'; e.textContent = m[1]; l.appendChild(e); l.appendChild(d.createTextNode(' ')); }
+        var t = d.createElement('span'); t.className = 'fv-dato'; t.textContent = m ? m[2] : x; l.appendChild(t);
+        svar.appendChild(l);
+      });
+    };
     [0, 1].forEach(function (i) {
-      var verdier = [];
-      rader.forEach(function (r) { var v = celle(r, i); if (v && verdier.indexOf(v) < 0) verdier.push(v); });
-      if (verdier.length !== 2) return;
       var g = d.createElement('div'); g.className = 'fv-gruppe'; g.setAttribute('role', 'group');
       var navn = d.createElement('span'); navn.className = 'fv-navn'; navn.id = 'fv-' + i; navn.textContent = hode[i];
       g.setAttribute('aria-labelledby', navn.id);
       var valg = d.createElement('div'); valg.className = 'fv-valg';
-      verdier.forEach(function (v) {
-        var b = d.createElement('button'); b.type = 'button'; b.textContent = v; b.setAttribute('aria-pressed', 'false');
-        b.addEventListener('click', function () {
-          valgt[i] = valgt[i] === v ? null : v;
-          valg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.textContent === valgt[i] ? 'true' : 'false'); });
-          rader.forEach(function (r) {
-            var treff = (valgt[0] === null || celle(r, 0) === valgt[0]) && (valgt[1] === null || celle(r, 1) === valgt[1]);
-            var noe = valgt[0] !== null || valgt[1] !== null;
-            r.classList.toggle('fv-treff', noe && treff); r.classList.toggle('fv-ute', noe && !treff);
-          });
-        });
-        valg.appendChild(b);
+      verdier[i].forEach(function (v) {
+        var b = d.createElement('button'); b.type = 'button'; b.textContent = v;
+        b.addEventListener('click', function () { valgt[i] = v; vis(); });
+        knapper[i].push(b); valg.appendChild(b);
       });
       g.appendChild(navn); g.appendChild(valg); boks.appendChild(g);
     });
-    if (boks.children.length === 2) tab.closest('.tabell').parentNode.insertBefore(boks, tab.closest('.tabell'));
+    boks.appendChild(svar);
+    tab.closest('.tabell').parentNode.insertBefore(boks, tab.closest('.tabell'));
+    rot.classList.add('fv-aktiv');
+    vis();
   });
 })();
