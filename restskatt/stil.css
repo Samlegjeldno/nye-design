@@ -1433,6 +1433,32 @@ body.topp-styrt:not(.topp-flate) .topp{box-shadow:none}
 @media (max-width:359px){.hb .sok .knapp-vipps{padding-inline:14px}.knapp-vipps .knapp-tekst{white-space:nowrap}}   /* teksten holdes stor og fet (3:1 på Vipps-oransje gjelder stor tekst) */
 @media (max-width:359px){.ag .tabell:not(.stabel) .tabell-note{font-size:1rem}}
 
+/* ══ steg 3b (koordinatoren 21.12.2026, «artiklene har fortsatt partier med ren tekstvegg») ══════════════════════════════════════
+   Avsnitt som starter med et fet begrep blir kort (maler.forme): to like lange side om side, ellers under hverandre, med begrepet som
+   tittel i mellomtrinnet. Kapitler med bare avsnitt veksler form: annethvert står overskriften til venstre og teksten til høyre på PC. */
+.bpar,.bliste{display:grid;gap:14px}
+.bkort{padding:20px 22px;border-radius:var(--r);background:var(--panel);box-shadow:inset 6px 0 0 var(--lime)}
+.bkort > p{margin:0}
+.bkort > p > strong:first-child{display:block;margin-bottom:8px;font-size:var(--t-3);line-height:1.25;letter-spacing:-.015em;color:var(--blekk)}
+.bpar > .bkort:first-child{background:var(--blekk);color:#EAF3EC;box-shadow:none}
+.bpar > .bkort:first-child > p > strong:first-child{color:var(--lime)}
+.bpar > .bkort:first-child a{color:#fff;text-decoration-color:var(--lime)}
+.bpar > .bkort:first-child :focus-visible{outline-color:var(--lime)}
+:is(.les,.g,.g-tekst) > * + :is(.bpar,.bliste){margin-top:24px}
+:is(.les,.g,.g-tekst) > :is(.bpar,.bliste) + *{margin-top:24px}
+.ag .kap{max-width:720px;margin:0 auto}
+.ag .kap-hode > .kap-nr + :is(h2,h3){margin-top:0}
+.ag .kap-hode > .svar{margin-top:.75em}
+.ag .kap > .les{margin-top:1.05em}
+@media (min-width:1024px){.ag .kap{max-width:var(--bred);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+  .ag .kap > .les{max-width:none;margin:0}
+  .ag .kap-hode{position:sticky;top:110px}}
+.bkort{border:1px solid var(--kant)}.bpar > .bkort:first-child{border-color:transparent}
+.bpar-b > .bkort:first-child{background:var(--lime);color:var(--blekk)}
+.bpar-b > .bkort:first-child > p > strong:first-child{color:var(--blekk)}
+.bpar-b > .bkort:first-child a{color:var(--blekk);text-decoration-color:var(--blekk)}
+.bpar-b > .bkort:first-child :focus-visible{outline-color:var(--blekk)}
+
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
 /* beskjæringen av rådgiverbildene (4:5-utsnittet), regnet fra ansiktet (bygg.py) */
