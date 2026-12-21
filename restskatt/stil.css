@@ -1733,6 +1733,34 @@ main > .sek:has(.figur.dt) .figur.dt img{-webkit-mask-image:none;mask-image:none
 @media (max-width:599px){.hero-om.hs-egetfoto > .hero-inn{margin-top:-20px}}
 @media (min-width:1024px){.side-artikkel main .ag .les > h2{font-size:clamp(1.75rem,1rem + 1.3vw,2.25rem)}}   /* samme H2 som kapittelhodene */
 
+/* ══ runde 12 (21.12.2026): heroen uten engbildet ══════════════════════════════════════════════════════════════════════════════
+   Simen: engbildet med gress og sol leste som kosttilskudd. Nå en rolig, lys flate i husets nøytrale grønntoner med et svakt
+   regnearkrutenett (rader, kolonner og en dobbel linje under «overskriftsraden», som i et regneark eller på en kvittering), og et
+   mykt lys ovenfra (en lysere fremtid, uten stråler). Lime står bare igjen i pilmynten og hakene. Gjelder forsiden (.hb-a) og
+   undersidene uten eget foto (.hs-foto). */
+.hero{background:radial-gradient(70% 60% at 50% -10%,rgba(255,255,255,.96),rgba(255,255,255,0) 70%),
+  linear-gradient(180deg,#E6EEE8 0%,#EFF4F0 55%,var(--hvit) 100%)}
+.hs-foto,.hero-verktoy.hs-foto{background:radial-gradient(70% 60% at 50% -10%,rgba(255,255,255,.96),rgba(255,255,255,0) 70%),
+  linear-gradient(180deg,#E6EEE8 0%,#EFF4F0 55%,var(--hvit) 100%)}
+.hb-ark{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,transparent calc(var(--topp-h) + 83px),rgba(29,107,60,.16) calc(var(--topp-h) + 83px),rgba(29,107,60,.16) calc(var(--topp-h) + 84px),
+      transparent calc(var(--topp-h) + 84px),transparent calc(var(--topp-h) + 87px),rgba(29,107,60,.16) calc(var(--topp-h) + 87px),
+      rgba(29,107,60,.16) calc(var(--topp-h) + 88px),transparent calc(var(--topp-h) + 88px)),
+    repeating-linear-gradient(180deg,transparent 0 31px,rgba(12,58,45,.07) 31px 32px),
+    repeating-linear-gradient(90deg,transparent 0 143px,rgba(12,58,45,.06) 143px 144px);
+  background-position:0 0,0 4px,calc(50% + 72px) 0;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0,#000 calc(var(--topp-h) + 40px),#000 55%,transparent 94%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0,#000 calc(var(--topp-h) + 40px),#000 55%,transparent 94%)}
+.hb-a::after{background:radial-gradient(ellipse 42% 50% at 50% 50%,rgba(246,249,247,.85),rgba(246,249,247,0) 100%),
+  linear-gradient(180deg,rgba(255,255,255,0) calc(100% - 200px),var(--hvit) 100%)}
+.hs-foto::after{background:radial-gradient(ellipse 50% 62% at 50% 58%,rgba(246,249,247,.9),rgba(246,249,247,.35) 100%),
+  linear-gradient(180deg,rgba(255,255,255,0) calc(100% - 160px),var(--hvit) 100%)}
+@media (max-width:599px){.hb-a .hero-inn{padding-top:36px}}
+@media (max-width:599px) and (max-height:739px){.hb-a .hero-inn{padding-top:24px}}
+@media (min-width:1180px){.hb .hero-inn{padding-top:64px}}
+@media (min-width:600px) and (max-height:760px){.hb .hero-inn{padding-top:36px}}
+
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
 /* beskjæringen av rådgiverbildene (4:5-utsnittet), regnet fra ansiktet (bygg.py) */
