@@ -1,5 +1,5 @@
 /* restskatt.no, «Lettelsen» (runde 9, 18.12.2026; valgt av Bendik blant tre retninger, «definitivt B»).
-   Lyst og luftig: heroen er en lys dis som går opp under glasstoppen, forsiden har et ekte bilde fra Zen Finans bak et glasskort,
+   Lyst og luftig: heroen er en lys dis som går opp under glasstoppen (forsidens hero er bygd på nytt i runde 11, se «forsidens hero»),
    og knappen er en flaskegrønn pille med lime pil og et lime skjær under, det sterkeste på hver skjerm. Teksten står som én artikkel
    på hvit flate; komponentene (steg, tabeller, regnestykker, kalkulatoren) står som egne objekter med lime merker. Ingen
    kvitteringspynt (skriver, perforering, prikkelinjer, doble streker) er igjen.
@@ -145,38 +145,59 @@ body.har-klebrig .topp-knapp{visibility:hidden}
 .hero-inn{max-width:var(--maks);margin:0 auto;padding:clamp(22px,1rem + 2.4vw,64px) var(--gutter) clamp(40px,1.5rem + 3vw,84px);position:relative;
   container-type:inline-size;z-index:2}
 
-/* forsiden: bildet bak (bare på PC), lite og langt ute til venstre, speilet så det vender inn mot kortet; det fader ut før kortet,
-   et lett slør demper det, og bunnen glir over i artikkelflaten. Kortet og knappen vinner. */
-.hb{overflow:hidden}
-/* forsiden (runde 10, etter kritikken «bleket ut som et vannmerke, høyre tredjedel tom»): to lag av samme bilde. Bak: hele kontoret,
-   sterkt uskarpt og lyst, som lys og dybde over hele heroen (på telefon bak toppen av kortet). Foran, bare på PC: mannen skarp og
-   tydelig til venstre, speilet så han vender inn mot kortet, og han fader ut mot kortet og nedover. Ingen slør over mannen. */
+/* ══ forsidens hero, runde 11 (18.12.2026): ny start på grunnmuren fra rentesjekk.no ══════════════════════════════════════════════
+   Runde 8–10 ble avvist (mørkt, uskarpt kontorfoto, mannen som tok blikket, omtalekort rundt kortet). Grunnmuren er heroen på
+   rentesjekk.no, som Bendik har godkjent: ett skarpt hvitt kort midt på en lys flate med Trustpilot, tittelen, ingressen, tre haker og
+   knappen i hele kortbredden, og ingenting annet rundt kortet. Restskatts egne grep: knappen er en flaskegrønn pille med pila i en lime
+   mynt (myntene i logoen), hakene står i små lime mynter, og flaten er mynte. Bakgrunnen (.hb-a) er engbildet fra /restskatt-2027/
+   i husets lyse grønntoner over hele heroen, med et lyst slør som er tettest rundt kortet (Bendik valgte den 21.12.2026; retningen
+   uten foto er tatt ut). Heroen glir over i hvitt nederst, der løftene står. Teksten i kortet er ordene fra WordPress, uendret. */
+.hb{overflow:hidden;background:linear-gradient(180deg,#DCEBE0 0%,#E4F0E7 calc(100% - 130px),var(--hvit) 100%)}
+.hb .hero-inn{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px var(--gutter) 48px}
+@media (min-width:600px){.hb .hero-inn{padding-top:44px;padding-bottom:68px}}
+@media (min-width:1180px){.hb .hero-inn{padding-top:60px;padding-bottom:84px}}
+.hb-kort{width:min(100%,640px);padding:16px 20px 24px;border-radius:28px;background:var(--hvit);
+  box-shadow:0 1px 2px rgba(12,58,45,.06),0 12px 24px -16px rgba(12,58,45,.18),0 36px 70px -36px rgba(12,58,45,.52)}
+@media (min-width:600px){.hb-kort{padding:24px 40px 38px}}
+@media (min-width:960px){.hb-kort{padding:28px 44px 42px}}
+.hb-kort > *{margin:0}
+.hb-kort > * + *{margin-top:16px}
+/* Trustpilot øverst: merket med sin egen trykkflate (minst 44 px høy), og kort luft ned til tittelen */
+.hb-kort > .tp{margin-inline:auto}
+.hb-kort > .tp + *{margin-top:8px}
+@media (max-width:599px){.hb .tp-v,.hb .tp-h{flex-wrap:nowrap}}
+.hb .hero-tittel{--fs:clamp(2.25rem,1.55rem + 2.5vw,3.5rem);font-size:var(--fs);line-height:1.02;letter-spacing:-.04em;font-weight:700;color:var(--blekk)}
+.hb-kort > .hero-tittel + .ingress{margin-top:12px}
+.hb .ingress{font-size:var(--t-4);line-height:1.5;color:var(--blekk-2);max-width:31em;margin-inline:auto;text-wrap:balance}
+/* hakene: lista midt i kortet med felles venstrekant, hver hake i en liten lime mynt */
+.hb-kort > .kort-haker{margin-top:22px;margin-inline:auto}
+.kort-haker{display:grid;gap:10px;width:fit-content;max-width:100%;text-align:left;font-size:var(--t-4);font-weight:600;line-height:1.4;color:var(--blekk)}
+.kort-haker li{gap:12px}
+.kort-haker li > span{text-wrap:balance}      /* et punkt over to linjer brytes jevnt, aldri med ett ord alene */
+.kort-haker .hake-mynt{width:26px;height:26px;margin-top:-1px;background:var(--lime-lys);color:var(--gronn-d)}
+.kort-haker .hake-mynt .ikon{width:16px;height:16px;stroke-width:3.2}
+@media (max-width:599px){.kort-haker{font-size:1rem;gap:8px}.kort-haker li{gap:10px}.kort-haker .hake-mynt{width:24px;height:24px;margin-top:-1px}}
+/* knappen: i hele kortets bredde, teksten midt i pilla og pila i en lime mynt helt til høyre (det sterkeste på skjermen) */
+.hb-kort > .sok{margin-top:26px}
+.hb .sok .knapp{position:relative;width:100%;max-width:none;min-height:64px;padding:0 62px;font-size:1.1875rem}
+.hb .sok .knapp-mynt{position:absolute;top:50%;right:11px;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:var(--lime);color:var(--blekk)}
+.hb .sok .knapp-mynt .ikon{width:20px;height:20px;stroke-width:2.6}
+@media (min-width:600px){.hb .sok .knapp{min-height:68px;font-size:1.25rem}.hb .sok .knapp-mynt{width:46px;height:46px;margin-top:-23px}}
+/* lave PC-skjermer (1366 × 648 o.l.): litt tettere, så knappen står godt over folden */
+@media (min-width:600px) and (max-height:760px){.hb .hero-inn{padding-top:28px;padding-bottom:56px}.hb-kort{padding-top:20px;padding-bottom:32px}
+  .hb-kort > .kort-haker{margin-top:18px}.hb-kort > .sok{margin-top:22px}}
+
+/* A: engbildet over hele heroen. Sløret løfter hele bildet og er tettest rundt kortet; nederst glir det over i hvitt. */
+/* telefon: sola står over kortet (fotoet står bare i margene ellers); på lave telefoner mindre, så knappen står over folden */
+@media (max-width:599px){.hb-a .hero-inn{padding-top:88px}}
+@media (max-width:599px) and (max-height:739px){.hb-a .hero-inn{padding-top:72px}}
 .hb-foto{position:absolute;inset:0;z-index:0;overflow:hidden}
-.hb-bak{position:absolute;left:-30px;top:-40px;width:calc(100% + 60px);height:calc(100% + 80px);max-width:none;object-fit:cover;object-position:60% 30%;
-  filter:blur(8px) saturate(1.1) contrast(1.03);opacity:.92;transform:scaleX(-1)}
-.hb-mann{display:none}
-/* mannen står helt (ingen kant kutter ham) mellom vinduskanten og kortet: 640 px høy, venstrekanten regnet fra kortets venstre kant */
-@media (max-width:1023px){.hb-bak{height:70%;opacity:.55;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 100%);mask-image:linear-gradient(180deg,#000 30%,transparent 100%)}}
-.hb::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
-  linear-gradient(180deg,rgba(255,255,255,0) 72%,var(--hvit) 100%),
-  radial-gradient(30% 52% at 50% 48%,rgba(250,253,249,.55),rgba(250,253,249,0) 100%)}
-.hb .hero-inn{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(18px,.5rem + 2.6vw,56px)}
-/* glasskortet: frostet, med en tydelig kant og en lang skygge fra paletten, så det står som et objekt også mot bildet */
-.hb-kort{width:min(100%,var(--kort-b));padding:calc(clamp(22px,.9rem + 2.2vw,46px) - 12px) clamp(18px,.4rem + 3.6vw,56px) clamp(22px,.9rem + 2.2vw,46px);
-  border-radius:32px;background:rgba(255,255,255,.80);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
-  border:1px solid rgba(12,58,45,.12);
-  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(12,58,45,.05),0 12px 26px -14px rgba(12,58,45,.16),0 40px 90px -36px rgba(12,58,45,.48)}
-.hb .hero-tittel{font-size:var(--t-1);line-height:.98;letter-spacing:-.045em}
-.hb .ingress{font-size:var(--t-3);line-height:1.42;color:var(--blekk-2);margin:18px auto 0;max-width:30ch;text-wrap:balance}
-.hb .sok{margin-top:30px}
-.hb .sok .knapp{width:100%;max-width:none;min-height:74px;font-size:1.3125rem;gap:14px}
-.hb .sok .knapp .knapp-mynt .ikon{width:24px;height:24px}
-.hb-kort .tp{margin:0 auto 12px}
-/* hakene i kortet: en ren hake i grønt (ingen sirkel), lista midt i kortet med felles venstrekant */
-.kort-haker{display:grid;gap:10px;width:fit-content;max-width:100%;margin:24px auto 0;text-align:left;font-weight:600;font-size:var(--t-4);line-height:1.35}
-.kort-haker li{gap:10px}
-.kort-haker .hake-mynt{width:24px;height:24px;background:none;color:var(--gronn-d);border-radius:0}
-.kort-haker .hake-mynt .ikon{width:24px;height:24px;stroke-width:3}
+.hb-foto picture,.hb-foto img{display:block;width:100%;height:100%;max-width:none}
+.hb-foto img{object-fit:cover;object-position:50% 0}
+.hb-a::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(ellipse 34% 48% at 50% 52%,rgba(244,249,245,.62),rgba(244,249,245,0) 100%),
+  linear-gradient(180deg,rgba(244,249,245,.06) 0%,rgba(244,249,245,.18) calc(100% - 240px),var(--hvit) 100%)}
+
 
 /* Trustpilot: et merke (stjernene, tallet, antallet og ordmerket), på én linje */
 .tp{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;min-height:44px;padding:4px 10px;color:var(--blekk);
@@ -190,7 +211,6 @@ body.har-klebrig .topp-knapp{visibility:hidden}
 .tp-logo{width:auto;height:20px}
 .tp:hover .tp-antall,.tp:focus-visible .tp-antall{text-decoration:underline;text-decoration-color:var(--gronn)}
 @media (max-width:599px){
-  .hb .tp-v,.hb .tp-h{flex-wrap:nowrap}
   .tp{gap:2px 10px;font-size:.875rem;padding:2px 6px}
   .tp-v,.tp-h{gap:6px}.tp-h{gap:5px}
   .tp-stjerner{width:84px}
@@ -663,16 +683,17 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 .tr-tall{font-size:clamp(2.25rem,1.5rem + 2.4vw,3.25rem);font-weight:700;letter-spacing:-.04em;line-height:.95;color:var(--blekk)}
 .tr-ord{font-size:var(--t-5);font-weight:600;color:var(--dempet)}
 
-/* ── forsiden ovenfra: løftene på flaskegrønt, sitatene med Trustpilot som overskrift, «Slik funker det» med tegningen, «Om tjenesten»
+/* ── forsiden ovenfra: løftene på hvitt med ikonene i flaskegrønne mynter (runde 11), sitatene med Trustpilot som overskrift, «Slik funker det» med tegningen, «Om tjenesten»
    med rådgiveren og hvem som står bak, «Hvorfor restskatt.no?» som et lime utsagn, guiden ───────────────────────────────────── */
-.lofte-sek.baand-mork{padding-block:clamp(22px,1rem + 1.2vw,36px)}
+.lofte-sek{padding-block:clamp(26px,1rem + 1.4vw,40px)}
 .lofter{list-style:none;padding:0;display:grid;gap:16px 32px;max-width:var(--maks);margin:0 auto}
 @media (min-width:600px){.lofter{grid-template-columns:1fr 1fr}}
 @media (min-width:1100px){.lofter{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.lofter > li{display:grid;grid-template-columns:48px 1fr;column-gap:14px;align-items:center}
-.lofte-ikon{color:var(--lime);line-height:0}
-.lofte-ikon .ikon{width:44px;height:44px;stroke-width:1.5}
-.lofte-tittel{font-size:var(--t-4);font-weight:600;line-height:1.3;letter-spacing:-.01em;color:#fff}
+.lofter > li{display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:center}
+.lofte-ikon{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;line-height:0;color:var(--lime);
+  background:linear-gradient(160deg,#1E5A47 0%,var(--blekk) 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 18px -10px rgba(12,58,45,.6)}
+.lofte-ikon .ikon{width:26px;height:26px;stroke-width:1.8}
+.lofte-tittel{font-size:var(--t-4);font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--blekk)}
 .sitat-sek .sitater{gap:28px 48px;max-width:var(--maks)}
 .sitat-kuttet{background:none;border:0;box-shadow:none;padding:0;gap:14px}
 .sitat-stjerner{width:116px;height:auto;display:block}
@@ -916,25 +937,9 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 
 /* telefon: luft og trinn tilpasset */
 @media (max-width:599px){
-  .hb .hero-inn{padding:14px 12px 32px}
-  .hb-kort{padding-inline:14px;padding-top:calc(clamp(22px,.9rem + 2.2vw,46px) - 3px)}
-  .hb-kort{border-radius:26px}
-  .hb .ingress{margin-top:12px}
-  .hb .sok{margin-top:22px}
-  .hb .sok .knapp{min-height:64px;font-size:1.1875rem}
-  .hb-kort .tp{margin-bottom:8px}
-  .kort-haker{margin-top:18px;gap:8px;font-size:1rem}
   .les > * + :is(.frister,.flyt,.kalk,.ark-boks,.komp,.komp-ark,.tabell,.trinn,.tallkvitt,.ikonliste,.toc,figure,.sok){margin-top:24px}
 }
-@media (max-width:379px){.hb-kort{padding-inline:16px}.hb .ingress{font-size:1.0625rem;line-height:1.38}}
 @media (min-width:600px) and (max-height:760px){
-  .hb .hero-inn{padding-top:16px}
-  .hb-kort{padding-top:24px;padding-bottom:28px}
-  .hb .hero-tittel{font-size:min(var(--t-1),3.25rem)}
-  .hb .ingress{margin-top:10px}
-  .kort-haker{margin-top:14px;gap:6px}
-  .hb .sok{margin-top:20px}
-  .hb .sok .knapp{min-height:68px}
   .hk-frist{margin-top:14px!important}
 }
 @media print{.topp,.klebrig,.fot,.slutt{display:none}}
@@ -956,27 +961,9 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
   box-shadow:0 2px 6px rgba(0,0,0,.12),0 40px 80px -36px rgba(0,0,0,.6)}
 .slutt-salg .slutt-kort .sok{justify-content:flex-start}
 @media (max-width:759px){.hvorfor-sek .les-midt{text-align:left}.hvorfor-sek .les > .sok-seksjon,.hvorfor-sek .lenkeknapp-rad{justify-content:flex-start}}
-@media (max-width:599px){.lofte-tittel{max-width:12em;text-wrap:balance}.lofter{gap:14px}.lofte-ikon .ikon{width:38px;height:38px}
+@media (max-width:599px){.lofte-tittel{max-width:12em;text-wrap:balance}.lofter{gap:14px}.lofter > li{grid-template-columns:46px 1fr}.lofte-ikon{width:46px;height:46px}.lofte-ikon .ikon{width:23px;height:23px}
   .g-rader > li,.g-trapp > li,:is(.g,.g-vis) .ikonliste > li{padding:15px 16px;gap:14px}.gf{padding:18px 16px}.g-rader,.g-trapp,.gruppe{gap:10px}}
 
-/* kritikk 4 (18.12.2026): telefon og nettbrett får bildet i et eget felt øverst, skarpt og med hele ansiktet (som rentesjekk.no på
-   telefon), lys fade nederst, og kortet overlapper den nedre delen av feltet. Mannen står midt i feltet: bildet er --bh høyt, issen
-   står 0,17 bildehøyder ned og midten av ham 0,45 bildehøyder inn (speilet). Variantene med portrettet i kortet (foto) og fristen
-   (frist) får ikke knappen over folden på 360 × 640 med feltet, og beholder den lyse bakgrunnen. */
-@media (max-width:1023px){
-  .hb:not(.hk-g-foto):not(.hk-g-frist){--felt:210px;--bh:470px;--luft:24px}
-  .hb:not(.hk-g-foto):not(.hk-g-frist) .hb-bak{filter:none;opacity:1;width:auto;height:var(--bh);max-width:none;
-    top:calc(var(--topp-h) + var(--luft) - var(--bh) * .17);left:min(0px,calc(50% - var(--bh) * .45));
-    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(var(--bh) * .17 - var(--luft) + var(--felt) - 90px),transparent calc(var(--bh) * .17 - var(--luft) + var(--felt) + 10px));
-    mask-image:linear-gradient(180deg,#000 0,#000 calc(var(--bh) * .17 - var(--luft) + var(--felt) - 90px),transparent calc(var(--bh) * .17 - var(--luft) + var(--felt) + 10px))}
-  .hero.hb:not(.hk-g-foto):not(.hk-g-frist) .hero-inn{padding-top:calc(var(--felt) - 70px)}
-  .hb:not(.hk-g-foto):not(.hk-g-frist)::after{background:linear-gradient(180deg,rgba(255,255,255,0) 72%,var(--hvit) 100%)}
-}
-/* kritikk 5: hodet og skuldrene, og kortet begynner ved brystet; på lave telefoner (under 740 px) litt mindre, så knappen står over
-   folden på 360 × 640 */
-@media (max-width:599px) and (min-height:740px){.hb:not(.hk-g-foto):not(.hk-g-frist){--felt:294px}}
-@media (max-width:599px) and (max-height:739px){.hb:not(.hk-g-foto):not(.hk-g-frist){--felt:236px}}
-@media (min-width:600px) and (max-width:1023px){.hb:not(.hk-g-foto):not(.hk-g-frist){--felt:280px;--bh:max(760px,calc(100vw / 1.5 + 2px));--luft:34px}}
 
 /* kritikk 4, kortere telefon: anmeldelsene som en sveiperad (ingen ekstra tabulatorstopp: kortenes egne knapper tar fokus og ruller
    kortet fram), og innholdslista i et nedtrekk */
@@ -998,21 +985,6 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 /* tillitsbåndet i to spalter (600–1099 px): titlene på to linjer hver, så titlene side om side har like mange linjer */
 @media (min-width:600px) and (max-width:1099px){.lofte-tittel{max-width:12em;text-wrap:balance}}
 
-/* Bendik 18.12.2026: «kortet i hero må være midtstilt». Kortet står midt i heroen på alle bredder. På PC står mannen som bakgrunn i
-   venstre marg, hel og med lys fade, aldri kuttet av kortet: han er skalert så han får plass i margen (bredden hans er 0,39 bildehøyder,
-   med 40 px luft på hver side), midt i margen, og laget fader ut før kortets kant. Mellom 1024 og 1180 px er margen for smal for ham,
-   og heroen har bare det lyse kontoret bak. Fra 1024 px er det PC-heroen (ingen bildefelt over kortet). */
-@media (min-width:1180px){
-  .hb{--bh:min(660px,calc(((100vw - var(--kort-b)) / 2 - 80px) / .39))}
-  .hb-mann{display:block;position:absolute;height:var(--bh);width:auto;max-width:none;transform:scaleX(-1);
-    top:calc(var(--topp-h) + 40px - var(--bh) * .17);left:calc((100vw - var(--kort-b)) / 4 - var(--bh) * .45);
-    -webkit-mask-image:linear-gradient(270deg,transparent 0,#000 6%,#000 calc(var(--bh) * .66),transparent calc(var(--bh) * .66 + 30px)),linear-gradient(180deg,transparent 0,#000 48px,#000 62%,transparent 97%);
-    -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(270deg,transparent 0,#000 6%,#000 calc(var(--bh) * .66),transparent calc(var(--bh) * .66 + 30px)),linear-gradient(180deg,transparent 0,#000 48px,#000 62%,transparent 97%);
-    mask-composite:intersect}
-}
-/* PC (kritikk 4): ikke noe hvitdis nederst i heroen, bare det lyse sløret bak kortet */
-@media (min-width:1024px){.hb::after{background:radial-gradient(30% 52% at 50% 48%,rgba(250,253,249,.5),rgba(250,253,249,0) 100%)}}
 
 /* ══ kritikk 5 og Bendik 18.12.2026 («usymmetrisk», «tekstboksen må få boks, kul boks», «mer variasjon», interaktivitet) ════════════
    Symmetri: ting side om side er like brede og like høye med like mange linjer, ellers én boks per rad i full bredde. Teksten står i
