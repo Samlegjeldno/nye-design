@@ -1295,6 +1295,7 @@ main{counter-reset:kap}
   text-decoration-color:transparent;text-underline-offset:.22em;text-decoration-thickness:2px;transition:color .15s,text-decoration-color .15s}
 .smuler a:hover{color:var(--blekk);text-decoration-color:var(--teal)}
 .smule-her{color:var(--blekk-2)}
+.smuler li.smule-her{display:block}          /* runde 22: inline-flex spiste mellomrommet etter <span class="hel"> («Anti-hvitvaskingog kundeerklæring») */
 .smule-her.smule-lang{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:599px){.smuler{margin-bottom:10px}
   .smuler-3 .smule-her{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
@@ -1459,4 +1460,4 @@ main{counter-reset:kap}
 /* lengste ord i overskriftene (bygg.py) */
 .o12{--ord:12}.o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}.o22{--ord:22}.o25{--ord:25}.q12{--ord1:12}.q13{--ord1:13}.q14{--ord1:14}.q15{--ord1:15}.q16{--ord1:16}.q17{--ord1:17}.q18{--ord1:18}.q19{--ord1:19}.q21{--ord1:21}
 /* runde 18: fotografiet i heroen, posisjonen per bilde (bygg.herofokus_css) */
-.hf-2f194f2d{--hp:50% 42%;--mk:0px;--mx:50%}.hf-2f5a8646{--hp:50% 42%;--mk:0px;--mx:50%}.hf-5017a3c4{--hp:50% 50%;--mk:0px;--mx:50%}.hf-5ff63cd8{--hp:50% 50%;--mk:0px;--mx:50%}.hf-ad1a4bbe{--hp:50% 42%;--mk:0px;--mx:50%}.hf-ce0620d8{--hp:50% 50%;--mk:0px;--mx:50%}.hf-d478a4ac{--hp:50% 42%;--mk:0px;--mx:50%}.hf-e2150b89{--hp:50% 50%;--mk:0px;--mx:50%}.hf-eb05ec05{--hp:50% 42%;--mk:0px;--mx:50%}.hf-f0967b46{--hp:50% 42%;--mk:0px;--mx:50%}
+.hf-2f194f2d{--hp:50% 42%;--mk:0px;--mx:50%}.hf-2f5a8646{--hp:50% 42%;--mk:0px;--mx:50%}.hf-33831e71{--hp:50% 42%;--mk:0px;--mx:50%}.hf-5017a3c4{--hp:50% 50%;--mk:0px;--mx:50%}.hf-53c74337{--hp:50% 20%;--mk:0px;--mx:56%}.hf-5ff63cd8{--hp:50% 50%;--mk:0px;--mx:50%}.hf-7549b577{--hp:50% 42%;--mk:0px;--mx:50%}.hf-8543904a{--hp:50% 50%;--mk:0px;--mx:50%}.hf-a26eb54b{--hp:50% 42%;--mk:0px;--mx:50%}.hf-a7e2c36f{--hp:50% 42%;--mk:0px;--mx:50%}.hf-ad1a4bbe{--hp:50% 42%;--mk:0px;--mx:50%}.hf-ce0620d8{--hp:50% 50%;--mk:0px;--mx:50%}.hf-d0d7d200{--hp:50% 42%;--mk:0px;--mx:50%}.hf-d478a4ac{--hp:50% 42%;--mk:0px;--mx:50%}.hf-e2150b89{--hp:50% 50%;--mk:0px;--mx:50%}.hf-eb05ec05{--hp:50% 42%;--mk:0px;--mx:50%}.hf-f0967b46{--hp:50% 42%;--mk:0px;--mx:50%}
