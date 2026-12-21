@@ -30,6 +30,15 @@
     });
   }
 
+  // toppen (runde 11): gjennomsiktig over heroen, så engbildet går helt opp; en lys flate først når heroen er rullet forbi
+  var hero = d.querySelector('.hero');
+  if (hero && 'IntersectionObserver' in window) {
+    d.body.classList.add('topp-styrt');
+    var toppH = function () { var t = d.querySelector('.topp'); return t ? t.offsetHeight : 64; };
+    new IntersectionObserver(function (oo) { oo.forEach(function (o) { d.body.classList.toggle('topp-flate', !o.isIntersecting); }); },
+      {rootMargin: '-' + (toppH() + 1) + 'px 0px 0px 0px'}).observe(hero);
+  }
+
   // fast søknadsknapp (bare smal skjerm): vises når ingen annen søknadsknapp og ikke bunnen er synlig
   var kleb = d.querySelector('[data-klebrig]');
   if (kleb && 'IntersectionObserver' in window) {

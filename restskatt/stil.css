@@ -992,7 +992,7 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 /* åpne bokser (årsakene, «Unngå» og trappa): tittelen og ikonet i boksen, teksten når den åpnes. Like brede, like høye. */
 .g-aapne{display:grid;gap:16px}
 @media (min-width:1024px){.g-aapne{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .g-aapne > li:last-child:nth-child(odd){grid-column:1 / -1}}
+}
 .g-aapne > li{display:flex}
 .ab{flex:1;background:var(--hvit);border:1px solid var(--kant);border-radius:var(--r);box-shadow:var(--sk-1)}
 .ab > summary{list-style:none;display:grid;grid-template-columns:56px minmax(0,1fr) 38px;gap:16px;align-items:center;padding:16px 18px;min-height:88px;
@@ -1159,7 +1159,6 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 .ag .g-par .figur img{min-height:0;aspect-ratio:3 / 2}
 /* én boks per rad: titlene i de åpne boksene fikk ikke like mange linjer to og to i lesespalta */
 .ag .g-aapne{grid-template-columns:minmax(0,1fr)!important}
-.ag .g-aapne > li:last-child:nth-child(odd){grid-column:auto}
 /* kapittelnummeret: en mynt i flaskegrønt med tallet i lime (myntene i logoen), lime mynt på de mørke båndene */
 .kap-nr{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;margin-bottom:16px;background:linear-gradient(160deg,#1E5A47 0%,var(--blekk) 70%);
   color:var(--lime);font-size:1rem;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1;
@@ -1262,8 +1261,6 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
   /* komponenter i full bredde */
   .ag .g > :is(.komp:has(.g-aapne),.gruppe.g-par,.gruppe.g-aapne),.ag .g > .g-to,.ag .g > .illu-par{max-width:none}
   .ag .g > .komp:has(:is(.steg-rekke,.raad-rekke)){max-width:720px}
-  .ag .g-aapne{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
-  .ag .g-aapne > li:last-child:nth-child(odd){grid-column:1 / -1}
   .ag .g > .komp:has(.g-aapne) > :is(.komp-tittel,.komp-intro){max-width:720px;margin-inline:auto;text-align:center}
   .ag .g > .komp:has(.g-aapne) + .sok-midt,.ag .g > .komp:has(.g-aapne) ~ .sok{max-width:none;justify-content:center}
   .ag .g > .komp:has(.g-aapne) > .komp-tittel{margin-top:0}
@@ -1323,6 +1320,118 @@ figcaption{font-size:var(--t-5);color:var(--dempet);margin-top:10px;text-align:c
 @media (max-width:599px){.fv-valg{grid-template-columns:auto auto}.fv-valg button{padding:8px 10px}}
 .ag .tabell-note{color:var(--blekk)}
 @media (max-width:599px){.stabel tr.fv-treff > th{color:#fff}}
+
+/* rutenett med et oddetall bokser (Bendik 21.12.2026: «for mye tomrom i den nederste her, usymmetrisk også»): ingen boks strekker seg
+   for å fylle en rad. To like brede spalter fra 1024 px, og en siste boks alene står midt under, like bred som de andre. */
+@media (min-width:1024px){.g-aapne{display:flex!important;flex-wrap:wrap;justify-content:center;gap:16px}
+  .g-aapne > li{flex:0 0 calc(50% - 8px);min-width:0}}
+
+/* løse avsnitt (bygg.loese_avsnitt): uthevet linje, innledning til komponenten under, og merknaden */
+.utheving{position:relative;padding:4px 0 4px 22px;font-size:var(--t-3);font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--blekk);
+  box-shadow:inset 6px 0 0 var(--lime);text-wrap:pretty}
+.baand-mork .utheving{color:#fff}
+.leder{font-weight:700}
+:is(.g,.les,.g-tekst,.komp) > .leder + *{margin-top:12px!important}
+.merk,.ag .note,.fristvelger-her > .note{padding:14px 18px;border-radius:var(--r-s);background:var(--lime-lys);border:1px solid #D3EBA4;
+  color:var(--blekk)!important;font-size:var(--t-4)!important}
+.ag .tabell-note{margin-top:14px}
+.frister > li::before{z-index:0}
+.frist-dato{position:relative;z-index:1}      /* streken mellom datoene går under platene, ikke gjennom teksten */
+/* et oddetall åpne bokser (5 i «Unngå»): én spalte midt på, like brede (3 + 2 ga titler på ulikt antall linjer, 2 + 2 + 1 én alene) */
+@media (min-width:1024px){.g-aapne:has(> li:last-child:nth-child(odd)){flex-direction:column;align-items:center}
+  .g-aapne:has(> li:last-child:nth-child(odd)) > li{flex:0 0 auto;width:min(100%,720px)}}
+/* fokusringen på LinkedIn-mynten står inni mynten (utenfor gikk den over den lime ringen rundt portrettet) */
+.forf-li:focus-visible{outline:3px solid var(--lime);outline-offset:-7px}
+.slutt-forf .forf-li:focus-visible{outline-color:var(--blekk)}
+.forf:not(.slutt-forf){border:1px solid var(--kant)}
+
+/* ══ runde 11, steg 3 (Bendik 21.12.2026: «ikke ha noe bakgrunnsfarge i header … bakgrunnen i hero gå bak headeren også»): toppen er
+   gjennomsiktig over heroen, så engbildet med sola går helt opp bak logoen og menyen. Den lyse glassflaten kommer først når heroen er
+   rullet forbi (app.js setter topp-flate), med en myk overgang. Uten skript står flaten som før. */
+.topp::before{transition:opacity .3s ease}
+body.topp-styrt:not(.topp-flate):not(.meny-aapen) .topp::before{opacity:0}
+body.topp-styrt:not(.topp-flate) .topp{box-shadow:none}
+@media (prefers-reduced-motion:reduce){.topp::before{transition:none}}
+/* undersidene: engbildet bak heroen, med et lyst slør som er tettest bak teksten og glir over i hvitt nederst */
+.hs-foto{background:#E4F0E6}
+.hero-verktoy.hs-foto{background:var(--hvit)}      /* flaten bak bildet: aldri lik seksjonen under (kalkulatorsida har dis under) */
+.hs-foto::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(ellipse 46% 62% at 50% 62%,rgba(246,250,247,.80),rgba(246,250,247,.30) 100%),
+  linear-gradient(180deg,rgba(246,250,247,.05) 0%,rgba(246,250,247,.25) calc(100% - 160px),var(--hvit) 100%)}
+/* forsiden på PC: kortet litt lenger ned, så sola står over det */
+@media (min-width:1180px){.hb .hero-inn{padding-top:96px}}
+@media (min-width:600px) and (max-height:760px){.hb .hero-inn{padding-top:44px}}
+/* artiklene (steg 3): innholdslista i én spalte med nummeret i en lime mynt (to spalter ga ulikt antall linjer side om side) */
+.ag .toc ol{display:grid!important;columns:auto!important;grid-template-columns:minmax(0,1fr)!important;gap:2px}
+.ag .toc a{min-height:44px;padding:8px 10px;font-size:var(--t-4);line-height:1.35;align-items:center}
+.ag .toc a::before{content:counter(toc,decimal-leading-zero);display:grid;place-items:center;min-width:34px;height:34px;border-radius:50%;
+  background:var(--lime-lys);color:var(--gronn-d);font-size:var(--t-4);font-weight:700}
+/* rammeboksens tittel som en vanlig mellomtittel, ikke en liten etikett i versaler */
+.ag .komp-ark > .komp-tittel{font-size:var(--t-3);--fs:var(--t-3);text-transform:none;letter-spacing:-.015em;color:var(--blekk)}
+
+/* steg 3, riggen over alle sidene: ikonflisene i artiklene i flaskegrønt med lime ikon (lime-lys og hvitt smeltet inn i flatene),
+   sluttkortet i artiklene på lime-lys, nøkkeltallene som egne rader uten skillestrek, og portrettet på Stian-sida med ringen inni */
+.ag :is(.ikonliste,.flyt,.kort-grid) .flis{background:var(--blekk)!important;color:var(--lime)!important}
+.ag .slutt-kort,.sek .slutt-kv .slutt-kort{background:var(--lime-lys);border:1px solid #D3EBA4}
+.ag .tallkvitt{background:none;border:0;box-shadow:none;padding:0}
+.ag .tallplate{display:grid;gap:10px}
+.ag .tallplate li{padding:14px 18px;border:1px solid var(--kant)!important;border-radius:var(--r-s);background:var(--panel)}
+.ag .tall-merk{font-size:var(--t-4);color:var(--blekk-2)}
+.hs-portrett{padding:8px}
+.hs-portrett img{box-shadow:0 0 0 4px var(--hvit),0 0 0 8px var(--lime)}
+.ag .scen > li:not(.scen-god){background:var(--dugg-2)}
+.faq details{background:var(--panel)}
+/* teksten i undersidenes hero står rett på bildet: tettere slør bak teksten på telefon, og datolinja i blekk */
+@media (max-width:759px){.hs-foto::after{background:radial-gradient(ellipse 80% 62% at 50% 58%,rgba(246,250,247,.88),rgba(246,250,247,.5) 100%),
+  linear-gradient(180deg,rgba(246,250,247,.1) 0%,rgba(246,250,247,.35) calc(100% - 120px),var(--hvit) 100%)}}
+.hs-foto .byline,.hs-foto .byline :is(.bl-skille,.bl-lang,.bl-kort,.bl-etikett){color:var(--blekk-2)}
+.forf:not(.slutt-forf){background:var(--panel)}
+.ag .scen > li:not(.scen-god){background:var(--panel)}
+.ag .tabell table{background:var(--panel)}
+/* malene uten artikkelrekke (Om oss, Stian, kampanjene): seksjonene veksler mellom hvitt og dis */
+:is(.side-enkel,.side-person,.side-kampanje) main > section.sek:nth-of-type(odd):not([class*="baand-"]){--flate:var(--baand-dugg);--panel:var(--hvit);--flis:var(--hvit)}
+.ag .kalk-svar .scen > li:not(.scen-god){background:var(--mynte)}
+/* sluttkortets knapp som heroens: teksten midt i pilla og pila i en lime mynt helt til høyre */
+.slutt-kort .sok .knapp{position:relative;width:100%;max-width:none;min-height:64px;padding:8px 62px;font-size:1.1875rem}
+.slutt-kort .sok .knapp-mynt{position:absolute;top:50%;right:11px;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:var(--lime);color:var(--blekk)}
+.slutt-kort .sok .knapp-mynt .ikon{width:20px;height:20px;stroke-width:2.6}
+@media (min-width:600px){.slutt-kort .sok .knapp{min-height:68px;font-size:1.25rem}.slutt-kort .sok .knapp-mynt{width:46px;height:46px;margin-top:-23px}}
+/* bokser på hvite seksjoner får mynte (dis var for nær hvitt til å skille seg ut); på disbåndet er de hvite */
+:is(.ag,.faq-sek,.kamp-sek):not([class*="baand-"]){--panel:var(--mynte)}
+.ag .les > .ark-boks,.ag .les > .komp.ark-boks{background:var(--panel)}
+.slutt-kort > .sok:first-child{margin-top:0}
+.kalk-svar .scen > li:not(.scen-god){background:var(--mynte)}
+/* spørsmålene og kalkulatorradene står på egen flate uten ramme (flaten skiller seg nok fra bakgrunnen) */
+.faq details{border:0}
+.faq details[open]{background:var(--panel)}
+.ag .les > .ark-boks .scen > li:not(.scen-god){background:var(--hvit)}
+
+/* personvern og vilkår (steg 3): de juridiske delene veksler mellom hvitt og dis, og mellomtitlene («1. Generelt» o.l.) står som tydelige
+   titler med lime strek, så teksten brytes opp i lesbare biter i stedet for én lang vegg */
+.side-dokument main > section.sek.juridisk:nth-of-type(odd){--flate:var(--baand-dugg);--panel:var(--hvit)}
+.juridisk :is(.mellomtittel,p:has(> strong:only-child)){margin-top:2em!important;padding-left:16px;box-shadow:inset 5px 0 0 var(--lime);
+  font-size:var(--t-3);font-weight:700;line-height:1.3;color:var(--blekk)}
+.juridisk p:has(> strong:only-child) > strong{font-weight:inherit}
+.juridisk :is(h3,h4,h5){padding-left:16px;box-shadow:inset 5px 0 0 var(--lime)}
+
+/* 320–359 px og fokus over bildet (riggen på variantene, 7 bredder): ingenting skal gi vannrett rulling eller brytes skjevt */
+.k3{container-type:inline-size}
+@media (max-width:599px){.tallkort{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:359px){.sitat-kuttet .sitat-tittel{font-size:var(--t-4)}
+  .fv-valg{gap:2px}.fv-valg button{padding:6px;font-size:1rem}
+  .kalk :is(.scen-belop,.scen-ekstra,.lan-sum,.lan-per){white-space:normal}}
+.topp :focus-visible{outline-color:var(--blekk)}
+.hb .sok .knapp-vipps{padding:8px 30px}
+/* knappen midt i guiden som heroens: teksten midt i pilla og pila i en lime mynt til høyre */
+.sok-midt .knapp{position:relative;min-height:64px;padding:8px 62px}
+.sok-midt .knapp-mynt{position:absolute;top:50%;right:11px;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:var(--lime);color:var(--blekk)}
+.sok-midt .knapp-mynt .ikon{width:20px;height:20px;stroke-width:2.6}
+@media (max-width:359px){.sitat-sek .sitat-kuttet{padding-inline:16px}}
+@media (max-width:359px){.ag .tabell:not(.stabel) table{font-size:1rem}.ag .tabell:not(.stabel) :is(th,td){padding:10px 10px}}
+.fv-valg button:focus-visible{outline-offset:-5px}
+.fv-valg button[aria-pressed="true"]:focus-visible{outline-color:var(--lime)}
+@media (max-width:359px){.hb .sok .knapp-vipps{padding-inline:14px}.knapp-vipps .knapp-tekst{white-space:nowrap}}   /* teksten holdes stor og fet (3:1 på Vipps-oransje gjelder stor tekst) */
+@media (max-width:359px){.ag .tabell:not(.stabel) .tabell-note{font-size:1rem}}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
