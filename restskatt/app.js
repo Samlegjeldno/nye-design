@@ -175,7 +175,6 @@
 })();
 
 // forsiden (kritikk 4): innholdslista står i et nedtrekk som er åpent i HTML-en, så lenkene alltid er der; på telefon lukkes det
-document.querySelectorAll('.toc-nedtrekk details[open]').forEach(d => { if (matchMedia('(max-width: 759px)').matches) d.open = false; });
 
 // ── kritikk 5 og Bendik 18.12.2026 («få inn interaktivitet»). Alt innholdet står i HTML-en og virker uten JavaScript; dette legger bare
 // til liv. Ingenting her sender søknadsskjemaet (alle knappene er type="button").
