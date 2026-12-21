@@ -1742,16 +1742,21 @@ main > .sek:has(.figur.dt) .figur.dt img{-webkit-mask-image:none;mask-image:none
   linear-gradient(180deg,#E6EEE8 0%,#EFF4F0 55%,var(--hvit) 100%)}
 .hs-foto,.hero-verktoy.hs-foto{background:radial-gradient(70% 60% at 50% -10%,rgba(255,255,255,.96),rgba(255,255,255,0) 70%),
   linear-gradient(180deg,#E6EEE8 0%,#EFF4F0 55%,var(--hvit) 100%)}
-.hb-ark{position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:
-    linear-gradient(180deg,transparent calc(var(--topp-h) + 83px),rgba(29,107,60,.16) calc(var(--topp-h) + 83px),rgba(29,107,60,.16) calc(var(--topp-h) + 84px),
-      transparent calc(var(--topp-h) + 84px),transparent calc(var(--topp-h) + 87px),rgba(29,107,60,.16) calc(var(--topp-h) + 87px),
-      rgba(29,107,60,.16) calc(var(--topp-h) + 88px),transparent calc(var(--topp-h) + 88px)),
-    repeating-linear-gradient(180deg,transparent 0 31px,rgba(12,58,45,.07) 31px 32px),
-    repeating-linear-gradient(90deg,transparent 0 143px,rgba(12,58,45,.06) 143px 144px);
-  background-position:0 0,0 4px,calc(50% + 72px) 0;
-  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0,#000 calc(var(--topp-h) + 40px),#000 55%,transparent 94%);
-  mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0,#000 calc(var(--topp-h) + 40px),#000 55%,transparent 94%)}
+/* runde 12b (Bendik 21.12.2026): myntene i stedet for rutenettet. Restskatts egne mynter (flaskegrønn med lime ring og hake, som i
+   logoen), dempet, i margene og delvis bak kortet; aldri over teksten, og klippet inne i heroen. Bare forsiden. */
+.hb-ark{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hb-ark svg.m{position:absolute;display:block;height:auto;opacity:.2;transform:rotate(var(--r,0deg))}
+.hb-ark .m1{width:118px;left:7%;top:34%;--r:-16deg}
+.hb-ark .m2{width:58px;left:19%;top:66%;--r:12deg;opacity:.16}
+.hb-ark .m3{width:96px;left:calc(50% - 372px);top:20%;--r:8deg}
+.hb-ark .m4{width:84px;right:8%;top:24%;--r:14deg}
+.hb-ark .m5{width:150px;right:11%;top:58%;--r:-6deg}
+.hb-ark .m6{width:46px;right:23%;top:13%;--r:-22deg;opacity:.15}
+@media (max-width:1179px){.hb-ark .m1{left:2%}.hb-ark .m2{left:6%}.hb-ark .m4{right:2%}.hb-ark .m5{right:3%}.hb-ark svg.m6{display:none}}
+@media (max-width:599px){.hb-ark svg:is(.m1,.m3,.m6){display:none}
+  .hb-ark .m2{width:38px;left:14px;top:auto;bottom:10px}
+  .hb-ark .m4{width:40px;right:auto;left:calc(50% - 20px);top:auto;bottom:6px;opacity:.14}
+  .hb-ark .m5{width:64px;right:14px;top:auto;bottom:4px}}
 .hb-a::after{background:radial-gradient(ellipse 42% 50% at 50% 50%,rgba(246,249,247,.85),rgba(246,249,247,0) 100%),
   linear-gradient(180deg,rgba(255,255,255,0) calc(100% - 200px),var(--hvit) 100%)}
 .hs-foto::after{background:radial-gradient(ellipse 50% 62% at 50% 58%,rgba(246,249,247,.9),rgba(246,249,247,.35) 100%),
