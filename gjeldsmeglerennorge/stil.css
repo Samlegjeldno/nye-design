@@ -315,11 +315,7 @@ img.hero-foto{position:absolute;z-index:-3;top:0;left:0;width:100%;height:100%;m
   padding:42px 52px 48px;box-shadow:var(--sk-3)}
 /* runde 15: Trustpilot-raden står der den sto i C3 (ingen negativ marg over den) */
 .kort-hero .hero-tittel{--fs:2.875rem;font-size:var(--fs);font-weight:640;line-height:1.07;letter-spacing:-.025em;margin-top:12px;max-width:14.6em}
-/* Tonje: sentrert under tittelen, på midtaksen; ringen er seglets (hvit luft og en tynn ring i teal) */
-.ansikt{display:block;width:64px;height:64px;margin:20px auto 0;border-radius:50%;
-  background:var(--sjo-0) url(/nye-design/gjeldsmeglerennorge/bilder/hero-kontor-portrett-240.webp) 50% 30%/cover no-repeat;box-shadow:0 0 0 3px var(--hvit),0 0 0 5px var(--teal)}
 .kort-hero .hero-under{--fs:clamp(1.03rem,.92rem + .45vw,1.25rem);margin-top:12px;font-size:var(--fs);line-height:1.3;font-weight:480}
-.kort-hero .ansikt + .hero-under{margin-top:10px}
 .hero-kort .haker{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 26px;width:auto;margin-top:20px}
 .hero-kort .haker li{font-size:1rem}
 .hero-kort .sok-hero{width:100%;max-width:380px;margin:30px auto 0}
@@ -333,7 +329,6 @@ img.hero-foto{position:absolute;z-index:-3;top:0;left:0;width:100%;height:100%;m
   .hero-kort{--sol:1100px;--sol-topp:36px;--rand:28px;padding:64px var(--gutter) 40px;place-items:start center}     /* runde 15: 16 px som resten (C3: 12) */
   .kort-hero{border-radius:28px;padding:22px 18px 24px}
   .kort-hero .hero-tittel{--fs:1.8125rem;font-size:var(--fs);margin-top:8px;line-height:1.07}
-  .ansikt{margin-top:14px}
   .kort-hero .hero-under{--fs:1.03rem;font-size:var(--fs);margin-top:8px}
   .hero-kort .haker{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;margin:14px auto 0;gap:8px}
   .hero-kort .sok-hero{margin-top:20px;max-width:none}.hero-kort .sok-hero .knapp{min-height:60px;padding-inline:20px}}
@@ -341,11 +336,11 @@ img.hero-foto{position:absolute;z-index:-3;top:0;left:0;width:100%;height:100%;m
 @media (max-width:599px) and (max-height:700px){
   .hero-kort{--sol-topp:18px;--rand:14px;padding-top:34px}
   .kort-hero{padding-top:16px;padding-bottom:22px}.kort-hero .hero-tittel{line-height:1.05}
-  .ansikt{width:56px;height:56px;margin-top:10px}.kort-hero .hero-under{margin-top:6px}
+  .kort-hero .hero-under{margin-top:6px}
   .hero-kort .haker{gap:5px;margin-top:12px}.hero-kort .sok-hero{margin-top:16px}
   .stripe-tekst{line-height:1.3;padding:4px 0}}
 @media (min-width:1100px) and (max-height:720px){.hero-kort{padding-top:22px;padding-bottom:56px}.kort-hero{padding-top:24px;padding-bottom:28px}
-  .kort-hero .hero-tittel{--fs:2.75rem;font-size:var(--fs);margin-top:10px}.ansikt{width:56px;height:56px;margin-top:14px}.hero-kort .haker{margin-top:14px}
+  .kort-hero .hero-tittel{--fs:2.75rem;font-size:var(--fs);margin-top:10px}.hero-kort .haker{margin-top:14px}
   .hero-kort .sok-hero{margin-top:20px}}
 /* Trustpilot øverst i kortet */
 .tp{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;min-height:44px;color:var(--blekk);text-decoration:none;
@@ -1223,14 +1218,15 @@ main{counter-reset:kap}
 /* ── Runde 18 (Bendik 18.12.2026): søket, brødsmulene, filteret på /blogg/ og nedtrekkene ved peker ──────────────────────────────── */
 .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* brødsmulene: en diskret linje øverst i heroen, midtstilt, over H1. Lenkene har 44 px trykkflate (polstring som ikke flytter linja).
+/* brødsmulene: en diskret linje øverst i heroen, midtstilt, over H1. Lenkene har 44 px trykkflate (polstring som ikke flytter linja;
+   11 px over og under linjehøyden 22,4 gir 44,4, runde 19: 10 px ga 42,4).
    Siden selv (som også er H1 rett under) er skjult for øyet når stien har tre ledd på telefon, og når navnet er langt; skjermlesere og
    søkemotorer leser den (clip). Skilletegnet er pynt (alt-teksten tom). */
 .smuler{margin:0 auto clamp(12px,1.4vw,18px);font-size:var(--t-5);line-height:1.4;color:var(--blekk-2)}
 .smuler ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;row-gap:2px}
 .smuler li{display:inline-flex;align-items:center;min-width:0}
 .smuler li + li::before{content:"›";content:"›" / "";margin:0 .55em;color:var(--blekk-2);font-weight:var(--v-1)}
-.smuler a{display:inline-block;padding:10px 2px;margin:-10px 0;color:var(--blekk-2);font-weight:var(--v-2);text-decoration:underline;
+.smuler a{display:inline-block;padding:11px 2px;margin:-11px 0;color:var(--blekk-2);font-weight:var(--v-2);text-decoration:underline;
   text-decoration-color:transparent;text-underline-offset:.22em;text-decoration-thickness:2px;transition:color .15s,text-decoration-color .15s}
 .smuler a:hover{color:var(--blekk);text-decoration-color:var(--teal)}
 .smule-her{color:var(--blekk-2)}
@@ -1364,6 +1360,24 @@ main{counter-reset:kap}
 .finn-ingen::before{content:"";flex:none;width:44px;height:44px;border-radius:50%;
   background:url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-byste-120.webp) 50% 100%/100% auto no-repeat,radial-gradient(circle at 50% 30%,var(--sjo-0) 0,var(--sjo-1) 48%,var(--sjo-2) 100%);
   box-shadow:0 0 0 3px var(--hvit),0 0 0 5px var(--teal)}
+
+/* ── Runde 19 A «I skiva» (Bendik 21.12.2026: «a, kjør på»): rådgiveren står stor i forsidens skive. Bryter med vilje regelen om at
+   ingenting står ved siden av herokortet, fordi Bendik vil ha henne sentral. Ren pynt (aria-hidden, CSS-bakgrunn; på PC
+   forhåndslastet i <head>, bygg.portrett_preload), naturlige farger, og bak kortet: .bak ligger under kortet og klipper henne (ingen sidescroll, ingenting utenfor
+   heroen). PC (fra 1100): hun står til høyre med armen bak kortets kant og falmer ned i skiva. Telefon og nettbrett: hode og skuldre
+   stiger opp bak kortets overkant. Klassen hero-rg settes bare når hun står der (ikke i splittestvarianten «uten bilde»). ──────── */
+.hero-rg .bak .rg-figur{position:absolute;z-index:1;bottom:0;left:calc(50% + 330px);height:min(96%,700px);aspect-ratio:693 / 1378;
+  background:url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-staende-960.webp) 50% 0/100% auto no-repeat;
+  background-image:image-set(url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-staende-640.webp) 1x,url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-staende-960.webp) 2x);
+  -webkit-mask:linear-gradient(180deg,#000 0,#000 58%,rgba(0,0,0,.35) 80%,transparent 97%);mask:linear-gradient(180deg,#000 0,#000 58%,rgba(0,0,0,.35) 80%,transparent 97%)}
+.rg-topp{display:none}
+@media (max-width:1099px){
+  .hero-rg .bak .rg-figur{display:none}
+  .hero-rg .rg-topp{display:block;position:relative;z-index:0;width:clamp(132px,34vw,176px);aspect-ratio:1;margin:0 auto calc(clamp(132px,34vw,176px) * -.3);
+    background:url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-byste-480.webp) 50% 100%/100% auto no-repeat}
+  .hero-rg .kort-hero{z-index:1}
+  .hero-kort.hero-rg{padding-top:18px}}
+@media (max-width:599px) and (max-height:700px){.hero-rg .rg-topp{width:118px;margin-bottom:-34px}.hero-kort.hero-rg{padding-top:8px}}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o12{--ord:12}.o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}.o22{--ord:22}.o25{--ord:25}.q12{--ord1:12}.q13{--ord1:13}.q14{--ord1:14}.q15{--ord1:15}.q16{--ord1:16}.q17{--ord1:17}.q18{--ord1:18}.q19{--ord1:19}.q21{--ord1:21}
