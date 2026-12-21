@@ -1510,7 +1510,7 @@ html body .hs-egetfoto .hs-eget{max-width:var(--hw,none);margin-inline:auto;heig
 html body .hs-egetfoto .hs-eget.hs-smal{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,rgba(0,0,0,.25) 0,#000 42%,#000 58%,transparent 100%);
 -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,rgba(0,0,0,.25) 0,#000 42%,#000 58%,transparent 100%);mask-composite:intersect}
 }
-html body .hero-person .hs-eget.hs-person{margin-top:0;aspect-ratio:4 / 3;height:auto;width:100%;max-width:540px;
+html body .hero-person .hs-eget.hs-person{margin:0 auto;aspect-ratio:1 / 1;height:auto;width:100%;max-width:300px;
 -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,#000 0,#000 72%,transparent 100%);
 -webkit-mask-composite:source-in;
 mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,#000 0,#000 72%,transparent 100%);mask-composite:intersect}
@@ -1528,14 +1528,14 @@ box-shadow:0 4px 0 var(--blekk),0 10px 18px -8px rgba(12,58,45,.5);transition:tr
 .hp-li:focus-visible{outline:3px solid var(--gronn-d);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.hp-li-mynt{transition:none}.hp-li:hover .hp-li-mynt{transform:none}}
 @media (min-width:1024px){
-html body .hero-person .hs-eget.hs-person{position:absolute;top:calc(var(--topp-h) + 4px);right:0;left:auto;width:min(48%,540px);height:auto;
+html body .hero-person .hs-eget.hs-person{position:absolute;top:calc(var(--topp-h) + 4px);right:max(var(--gutter),calc((100% - 1180px) / 2));left:auto;width:min(40%,300px);height:auto;
 -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 14%,#000 32%),linear-gradient(180deg,transparent 0,#000 14%,#000 74%,transparent 100%);
 mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 14%,#000 32%),linear-gradient(180deg,transparent 0,#000 14%,#000 74%,transparent 100%)}
 html body .hero-person.hs-egetfoto > .hero-inn{min-height:420px;padding-bottom:24px}
 .hero-person .hs-tekst{align-items:flex-start}
 .hero-person .hb-ark :is(.m1,.m3,.m4,.m6){display:none}
 .hero-person .hb-ark .m2{left:calc(var(--gutter) + 4px);top:auto;bottom:14%;width:54px}
-.hero-person .hb-ark .m5{left:auto;right:calc(min(48%,540px) - 70px);top:auto;bottom:6%;width:120px;z-index:1}
+.hero-person .hb-ark .m5{left:auto;right:calc(max(var(--gutter),calc((100% - 1180px) / 2)) + min(40%,300px) - 70px);top:auto;bottom:6%;width:120px;z-index:1}
 }
 @media (max-width:1023px){
 .hero-person.hs-egetfoto > .hero-inn{margin-top:-8px}
@@ -1598,6 +1598,6 @@ html body .baand-mork#kort-oppsummert .les,html body .baand-mork #kort-oppsummer
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
 /* beskjæringen av rådgiverbildene (4:5-utsnittet), regnet fra ansiktet (bygg.py) */
-img.fy0{object-position:50% 0%}img.fy7{object-position:50% 7%}img.fy9{object-position:50% 9%}img.fy28{object-position:50% 28%}img.fy29{object-position:50% 29%}img.fy100{object-position:50% 100%}.hw274{--hw:274px}.hw308{--hw:308px}.hw506{--hw:506px}.hw540{--hw:540px}.hw666{--hw:666px}.hw720{--hw:720px}.hw728{--hw:728px}
+img.fy0{object-position:50% 0%}img.fy7{object-position:50% 7%}img.fy9{object-position:50% 9%}img.fy28{object-position:50% 28%}img.fy29{object-position:50% 29%}img.fy100{object-position:50% 100%}.hw300{--hw:300px}.hw548{--hw:548px}.hw616{--hw:616px}.hw1012{--hw:1012px}
 /* rutenettets rader på forsiden: spaltene så brede som teksten i kortet er lang (maler.flett) */
 @media (min-width:1100px){}
