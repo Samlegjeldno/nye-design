@@ -1845,6 +1845,10 @@ html body main .sek ul:not([class]) > li::before{content:"";position:absolute;le
 html body .liste-innl .les{display:block!important;columns:auto!important}
 html body .liste-innl .les > p{max-width:72ch!important}
 html body .liste-innl .les > p + p{margin-top:1em}
+/* forfatterkortet under innledningen (maler: flytt_forf) */
+.start-tekst > .forf{margin-top:36px}
+@media (min-width:1024px){.start-par > .toc{position:static}.start-par{align-items:stretch}}
+@media (min-width:1024px){.start-tekst:has(> .forf){display:flex;flex-direction:column}.start-tekst > .forf{flex:1 1 auto}}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
