@@ -1594,6 +1594,7 @@ html body .baand-mork .bkort:not(.bpar > :first-child) :is(strong,a){color:var(-
 html body .baand-mork#kort-oppsummert .les,html body .baand-mork #kort-oppsummert .les{background:var(--skog-2);border-color:rgba(196,240,106,.4)}
 @media (min-width:1024px){html body .hs-egetfoto .hs-tekst{container-type:inline-size;width:min(560px,44%)}}
 @media (min-width:1024px){html body .fr-aktiv .frist-dato{width:calc(100% - 4px);padding-inline:2px}html body .fr-aktiv .frist-dato .fd-mnd{font-size:1rem}}
+.hero + .sek.baand-dugg{background:linear-gradient(180deg,#fff 0,var(--flate) 220px)}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
