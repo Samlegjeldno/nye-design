@@ -52,6 +52,36 @@
     grupper.forEach(function (b) { if (!b.parentNode.contains(e.target)) settGruppe(b, false); });
   });
 
+  // runde 23: fotografiene i heroen bytter med en rolig krysstoning, 6 s per bilde og 1,5 s overgang (stilarket). Bare når leseren ikke
+  // har bedt om redusert bevegelse, og først etter «load», så de andre bildene ikke konkurrerer med det første. Står stille når fanen er
+  // skjult, og hopper over et bilde som ikke er lastet ennå. Bildeteksten følger bildet.
+  var rot = d.querySelector('.hero-side.med-rotasjon');
+  if (rot && window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('load', function () {
+      var alle = Array.prototype.slice.call(rot.querySelectorAll('img.hero-foto'));
+      var smal = window.matchMedia('(max-width:1023px)');
+      // runde 23b: bildene som er for mørke til telefonbåndet (.mork-mobil), er ikke med i rotasjonen der
+      var bilder = alle.filter(function (b) { return !(smal.matches ? b.classList.contains('mork-mobil') : b.classList.contains('mork-pc')); });
+      if (bilder.length < 2) return;
+      var tekster = Array.prototype.slice.call(rot.querySelectorAll('.hero-bildetekst[data-i]'));
+      var i = 0;
+      bilder[0].classList.add('aktiv');
+      rot.classList.add('rot-klar');
+      var vis = function (n) {
+        bilder[i].classList.remove('aktiv'); i = n; bilder[i].classList.add('aktiv');
+        var di = bilder[i].getAttribute('data-i') || '0';
+        tekster.forEach(function (t) { t.classList.toggle('vis', t.getAttribute('data-i') === di); });
+      };
+      setInterval(function () {
+        if (d.hidden) return;
+        for (var k = 1; k < bilder.length; k++) {
+          var n = (i + k) % bilder.length;
+          if (bilder[n].complete && bilder[n].naturalWidth) { vis(n); return; }
+        }
+      }, 6000);
+    });
+  }
+
   // meny på smal skjerm: åpne, lukke, Escape, klikk utenfor, fokus tilbake til knappen. Når den åpnes, står «Tjenester» åpen.
   if (knapp && meny) {
     var sett = function (aapen) {
