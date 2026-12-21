@@ -137,6 +137,12 @@ main :is(p,.punkter li,.nummer li,.kildeliste li,td,th,figcaption) a:not([class]
   .gruppe-knapp[aria-expanded="true"] + .gruppe-liste{display:block}
   .gruppe-liste a{font-weight:var(--v-1);min-height:48px;gap:12px;padding:4px 4px 4px 4px;line-height:1.3}
   .gruppe-liste:not(.med-tegning) a{padding-left:4px}
+  /* runde 20: «Fagartikler» er en lenke til /blogg/ med pila som egen knapp til høyre på samme rad; lista under i hele bredden */
+  .gruppe.med-lenke{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .gruppe.med-lenke > .gruppe-liste{grid-column:1 / -1}
+  .meny .gruppe-lenke{min-height:52px;padding:4px 8px 4px 16px;border-radius:var(--r-2)}
+  .gruppe.med-lenke > .gruppe-pil{width:auto;min-height:52px;padding:4px 10px 4px 8px}
+  .gruppe-lenke:focus-visible{outline-offset:-3px}
   /* tjenestene med tegningen i en liten hvit skive (på sand: 32 nivåer) */
   .med-tegning .mg-skive{width:40px;height:40px;border-radius:50%;background:var(--hvit)}
 }
@@ -167,6 +173,20 @@ main :is(p,.punkter li,.nummer li,.kildeliste li,td,th,figcaption) a:not([class]
   .gruppe-knapp[aria-expanded="true"]{background:#EBF1EF}
   .gruppe-knapp .ikon{width:18px;height:18px;stroke-width:2.4;transition:transform .2s}
   .gruppe-knapp[aria-expanded="true"] .ikon{transform:rotate(180deg)}
+  /* runde 20: «Fagartikler» er en lenke til /blogg/ (samme form og strek som de andre lenkene) med pila som egen, smal knapp rett ved
+     ordet; pekeren over punktet åpner lista som før, og bakgrunnen når lista er åpen ligger rundt begge */
+  .gruppe.med-lenke{display:flex;align-items:center;border-radius:10px;transition:background-color .15s}
+  .gruppe.med-lenke:has(> .gruppe-pil[aria-expanded="true"]){background:#EBF1EF}
+  .gruppe-lenke{display:flex;align-items:center;min-height:44px;padding:8px 5px 8px 12px;border-radius:10px;color:var(--blekk);font-weight:var(--v-2);
+    font-size:1rem;line-height:1.2;text-decoration:none;position:relative;white-space:nowrap}
+  .gruppe-lenke::after{content:"";position:absolute;left:12px;right:5px;bottom:6px;height:2px;border-radius:2px;background:var(--teal);
+    transform:scaleX(0);transform-origin:left;transition:transform .2s}
+  .gruppe-lenke:hover{color:var(--blekk)}
+  .gruppe-lenke:hover::after,.gruppe-lenke[aria-current]::after,.er-her > .gruppe-lenke::after,
+    .gruppe.med-lenke:has(> .gruppe-pil[aria-expanded="true"]) > .gruppe-lenke::after{transform:scaleX(1)}
+  .gruppe.med-lenke > .gruppe-pil{padding:8px 8px 8px 4px;min-width:30px;justify-content:center}
+  .gruppe.med-lenke > .gruppe-pil[aria-expanded="true"]{background:none}
+  .gruppe.med-lenke > :is(.gruppe-lenke,.gruppe-pil):focus-visible{outline-offset:-3px}          /* ringen står inne i sitt eget element, ikke over naboens bokstav */
   /* panelet: hvitt, husets skygge, lenkene som rader; tjenestene med tegningen i en skive i sjøglass (44 nivåer mot det hvite) */
   .gruppe-liste{position:absolute;z-index:50;top:calc(100% + 10px);left:0;margin:0;padding:10px;list-style:none;display:none;min-width:260px;
     background:var(--hvit);border-radius:var(--r-2);box-shadow:var(--sk-3)}
