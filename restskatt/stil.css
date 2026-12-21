@@ -1766,6 +1766,86 @@ main > .sek:has(.figur.dt) .figur.dt img{-webkit-mask-image:none;mask-image:none
 @media (min-width:1180px){.hb .hero-inn{padding-top:64px}}
 @media (min-width:600px) and (max-height:760px){.hb .hero-inn{padding-top:36px}}
 
+/* ══ runde 12b (Bendik 21.12.2026) ══════════════════════════════════════════════════════════════════════════════════════════════
+   1) «bildene til høyre i heroene er for små»: fotoet fyller høyre halvdel av heroen fra 1024 px, i full høyde fra toppen, og fader
+      mot venstre og nedover inn i den lyse flaten. Teksten står til venstre på innholdets venstrekant og når aldri personen.
+      På telefon: en høy stripe øverst bak toppen, ikke et frimerke. */
+.hs-egetfoto .hs-eget{height:clamp(260px,72vw,400px);max-height:none}
+.hs-egetfoto .hs-eget img{height:100%;object-position:62% 28%}
+@media (min-width:1024px){
+  .hs-egetfoto .hs-eget{position:absolute;top:0;right:0;left:auto;margin:0;width:58%;height:100%;max-width:none;aspect-ratio:auto;z-index:0;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.2) 12%,rgba(0,0,0,.6) 24%,rgba(0,0,0,.9) 36%,#000 46%),
+                       linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.55) 80%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.2) 12%,rgba(0,0,0,.6) 24%,rgba(0,0,0,.9) 36%,#000 46%),
+               linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.55) 80%,transparent 100%);mask-composite:intersect}
+  .hs-egetfoto .hs-eget img{height:100%;object-position:70% 25%}
+  .hs-egetfoto > .hero-inn{position:relative;z-index:2;min-height:clamp(460px,38vw,560px);display:flex;align-items:center;
+    max-width:var(--maks,1200px);margin-inline:auto;padding-inline:var(--gutter)}
+  .hs-egetfoto .hs-tekst{max-width:min(560px,44%)!important;margin:0;text-align:left;align-items:flex-start}
+  .hs-egetfoto .hs-tekst > *{margin-left:0;margin-right:0;text-align:left}
+  .hs-egetfoto .hs-tekst :is(.sok-hero,.byline){justify-content:flex-start}
+  .hs-egetfoto .hero-tittel{font-size:clamp(2.25rem,1.2rem + 2.2vw,3.5rem);max-width:none;text-wrap:balance}
+  .hs-egetfoto .ingress{text-wrap:pretty}
+}
+
+/* 2) «ingressen skal heller ikke være på to kolonner, en kolonne for hver»: løpende tekst står aldri i spalter (spalter er for kort
+      og bokser). Seksjonens ytterkanter er like brede som før; teksten har en lesbar linjelengde og står på venstrekanten. */
+html body :is(.tekst2,.k3-tekst,.oppslag-tekst){columns:auto!important;column-count:auto!important}
+@media (min-width:1024px){
+  html body main .sek :is(.les,.g,.g-tekst,.kap-kropp,.start-tekst) > :is(p,.tekst2),html body :is(.tekst2,.oppslag-tekst,.k3-tekst){max-width:72ch!important}
+}
+/* innholdslista: én kolonne, jevne rader med nummer og tittel, samme luft og en tynn skillelinje */
+html body .toc.toc ol{display:grid!important;columns:auto!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+html body .toc.toc li{break-inside:avoid}
+html body .toc.toc li + li{border-top:1px solid var(--kant)}
+html body .toc.toc a{min-height:46px;padding:9px 8px;align-items:center}
+.start-par{display:grid;gap:32px}
+@media (min-width:1024px){
+  .start-par{grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:clamp(40px,4vw,72px);align-items:start}
+  .start-par > .toc{position:sticky;top:96px}
+}
+/* sola over teksten, ikke over ansiktet i fotoet */
+@media (min-width:1024px){html body .hs-egetfoto{--sol-x:24%}}
+
+/* 3) forfatterkortet (Bendik 21.12.2026): navnet og bioteksten på nøyaktig samme venstrekant, og «Les mer om …» brekker aldri */
+html body .forf .forf-tekst{width:100%;text-align:left}
+html body .forf .forf-tekst > *{margin-inline:0!important;max-width:40em;text-align:left}
+html body .forf .forf-tekst a[href^="/om-oss/"]:not(.forf-navn a){white-space:nowrap}
+
+/* 4) variasjon (Bendik 21.12.2026, «mer variasjon … hold det profesjonelt»): fem former i fast rotasjon (maler.variasjon), og myntene
+      fra forsiden som dempet motiv i margen. Myntene ligger bak innholdet (z-index), aldri over tekst eller knapp, og færre på mobil. */
+:root{--mynt:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2068%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2236%22%20r%3D%2229%22%20fill%3D%22%230C3A2D%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229%22%20fill%3D%22%231D6B3C%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22%23C4F06A%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M23%2032.5l6%206%2012-13%22%20fill%3D%22none%22%20stroke%3D%22%23C4F06A%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E");--stabel:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2096%2086%22%3E%3Cg%20fill%3D%22%231D6B3C%22%20stroke%3D%22%230C3A2D%22%20stroke-width%3D%222.5%22%3E%3Cpath%20d%3D%22M8%2066v8c0%206%2018%2010%2040%2010s40-4%2040-10v-8%22/%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%2266%22%20rx%3D%2240%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M8%2050v8c0%206%2018%2010%2040%2010s40-4%2040-10v-8%22/%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%2250%22%20rx%3D%2240%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M8%2034v8c0%206%2018%2010%2040%2010s40-4%2040-10v-8%22/%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%2234%22%20rx%3D%2240%22%20ry%3D%2210%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%2234%22%20rx%3D%2228%22%20ry%3D%226.5%22%20fill%3D%22none%22%20stroke%3D%22%23C4F06A%22%20stroke-width%3D%222.5%22/%3E%3Cg%20transform%3D%22translate%2846%200%29%20rotate%2814%2025%2020%29%22%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2222%22%20r%3D%2219%22%20fill%3D%22%230C3A2D%22/%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2219%22%20r%3D%2219%22%20fill%3D%22%231D6B3C%22/%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2219%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23C4F06A%22%20stroke-width%3D%222.5%22/%3E%3C/g%3E%3C/svg%3E")}
+html body .sek.rot-0{--flate:var(--hvit)}
+html body .sek.rot-1{--flate:var(--dugg-2);--panel:var(--hvit)}
+html body .sek.rot-2{--flate:var(--hvit);--panel:var(--dugg)}
+html body .sek.rot-4{--flate:#F3FAE4;--panel:var(--hvit)}
+.sek:is(.rot-1,.rot-3,.rot-4){position:relative;overflow:clip;isolation:isolate}
+.sek:is(.rot-1,.rot-3,.rot-4)::before,.sek:is(.rot-1,.rot-3,.rot-4)::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:no-repeat center/contain}
+.sek.rot-1::before{background-image:var(--stabel);width:150px;aspect-ratio:96/86;left:max(16px,calc((100vw - 1116px) / 2));bottom:48px;opacity:.12}
+.sek.rot-3::before{background-image:var(--mynt);width:220px;aspect-ratio:64/68;right:-60px;top:-50px;opacity:.12;transform:rotate(14deg)}
+.sek.rot-3::after{background-image:var(--mynt);width:90px;aspect-ratio:64/68;left:max(12px,calc((100vw - 1240px) / 2 - 100px));bottom:36px;opacity:.1;transform:rotate(-12deg)}
+.sek.rot-4::before{background-image:var(--mynt);width:120px;aspect-ratio:64/68;left:max(16px,calc((100vw - 1116px) / 2 + 20px));bottom:48px;opacity:.13;transform:rotate(-10deg)}
+@media (max-width:1023px){.sek.rot-1::before,.sek.rot-3::after,.sek.rot-4::before{display:none}.sek.rot-3::before{width:120px;right:-40px;top:-30px;opacity:.1}}
+/* form 0: lime-markør på svarsetningen; form 2: tekstspalta som et kort i dis på den hvite flaten */
+html body .sek.rot-0 .svar{border-left:4px solid var(--lime);padding-left:18px}
+html body .sek.rot-2 .svar{background:var(--dugg-2);border-radius:var(--r);padding:clamp(18px,1.6vw,26px) clamp(18px,2vw,30px)}
+
+/* sluttkortet: en dempet myntstabel og to mynter i hjørnene bak kortet, innenfor seksjonen */
+.slutt{position:relative;overflow:clip;isolation:isolate}
+.slutt::before,.slutt::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:no-repeat center/contain}
+.slutt::before{background-image:var(--stabel);width:clamp(84px,9vw,140px);aspect-ratio:96/86;left:max(8px,calc((100vw - 1116px) / 2 - 150px));bottom:24px;opacity:.18}
+.slutt::after{background-image:var(--mynt);width:clamp(56px,6vw,96px);aspect-ratio:64/68;right:max(8px,calc((100vw - 1116px) / 2 - 120px));top:24px;opacity:.16;transform:rotate(16deg)}
+@media (max-width:1279px){.slutt::after,.slutt::before{display:none}}
+/* enkle lister i kapitlene: ikonrader med en liten mynt i stedet for prikker */
+html body main .sek ul:not([class]){list-style:none;padding:0;display:grid;gap:10px}
+html body main .sek ul:not([class]) > li{position:relative;padding-left:34px}
+html body main .sek ul:not([class]) > li::before{content:"";position:absolute;left:0;top:.2em;width:22px;aspect-ratio:64/68;background:var(--mynt) no-repeat center/contain}
+.hs .hb-ark .m3{left:calc(50% - 500px)}
+html body .liste-innl .les{display:block!important;columns:auto!important}
+html body .liste-innl .les > p{max-width:72ch!important}
+html body .liste-innl .les > p + p{margin-top:1em}
+
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
 /* beskjæringen av rådgiverbildene (4:5-utsnittet), regnet fra ansiktet (bygg.py) */
