@@ -411,6 +411,13 @@ main:has(> .hero-side:last-child) + .fot{margin-top:0;border-radius:0;padding-to
 .hero-404{padding-top:clamp(56px,8vw,120px)}
 .feil-lenker{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;margin-top:22px}
 .feil-lenker .lenkeknapp-rad{margin:0}
+/* runde 20: 404 tar imot med henne stort (halvfiguren i skiva, som i sluttkortet) og lenkene som to knapper i mint */
+.hero-404 .rg-hero{--rg:clamp(150px,15vw,196px);background-image:url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-sittende-560.webp),radial-gradient(circle at 50% 30%,var(--sjo-0) 0,var(--sjo-1) 48%,var(--sjo-2) 100%);
+  background-image:image-set(url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-sittende-560.webp) 1x,url(/nye-design/gjeldsmeglerennorge/bilder/radgiver/radgiver-sittende-800.webp) 2x),
+    radial-gradient(circle at 50% 30%,var(--sjo-0) 0,var(--sjo-1) 48%,var(--sjo-2) 100%);background-size:122% auto,auto;background-position:42% 12%,0 0}
+.feil-lenker{gap:12px 14px;margin-top:28px}
+.feil-lenker .lenkeknapp{min-height:52px;padding:6px 8px 6px 24px;border-radius:30px;background:var(--mint);text-decoration:none;transition:background-color .18s}
+.feil-lenker .lenkeknapp:hover,.feil-lenker .lenkeknapp:focus-visible{background:var(--mint-2)}
 @media (max-width:599px){.feil-lenker{display:grid;grid-template-columns:minmax(0,210px);justify-content:center;gap:2px}
   .feil-lenker .lenkeknapp{width:100%;justify-content:space-between}}
 
@@ -495,8 +502,16 @@ main > :is(.sek,.lop) + .sek{position:relative;margin-top:calc(-1 * var(--bue));
    (aldri større enn fila, høyst 340 px høyt på PC); to tegninger etter hverandre står på to like ark side om side. */
 .figur.illustrasjon{width:fit-content;max-width:100%;margin:36px auto}
 .figur.illustrasjon img{width:auto;max-width:min(100%,520px);height:auto;max-height:360px;aspect-ratio:auto;object-fit:contain;
-  padding:clamp(14px,2.2vw,24px);background:var(--hvit);border:1px solid rgba(11,43,47,.08);border-radius:var(--r-3);box-shadow:var(--sk-1)}
+  padding:clamp(14px,2.2vw,24px);background:var(--ark,var(--hvit));border:1px solid rgba(11,43,47,.08);border-radius:var(--r-3);box-shadow:var(--sk-1)}
 .figur.illustrasjon figcaption{max-width:44ch}
+/* på papir (runde 20c): tegningen står fritt, uten ark, og bunnen i fila løser seg opp i papiret med en myk fade (hvit bunn er 15 nivåer
+   fra papiret, de farget lyse 10–12, så et ark der ville vært en flate lik bakgrunnen). På sand står den på arket, i bunnens egen farge.
+   Én regel per flate: på papir fritt, på sand på ark. */
+.f1 .figur.illustrasjon img{border-color:transparent;box-shadow:none;background:none;padding:0;
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+  mask-composite:intersect}
 .figur-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,24px);margin:36px auto;max-width:var(--les);align-items:start}
 .figur-par .figur.illustrasjon{margin:0;width:auto;min-width:0}
 .figur-par .figur.illustrasjon img{width:100%;max-width:none;max-height:none;aspect-ratio:4/3}
@@ -513,12 +528,15 @@ main > :is(.sek,.lop) + .sek{position:relative;margin-top:calc(-1 * var(--bue));
 .figur.uten-kile img{object-position:100% 50%}
 /* runde 18: et fotografi i teksten står i sin egen form (ingen 3:2-beskjæring, så ingen hoder kuttes) og uten ramme: kantene falmer mykt
    inn i flaten (to masker som krysses), så bildet ligger i siden, ikke i en boks. Høyst 640 px bredt og 460 høyt, aldri større enn fila. */
-.figur.foto:not(.omoss-foto) img{width:auto;height:auto;max-width:min(100%,640px);max-height:460px;aspect-ratio:auto;object-fit:contain;border-radius:0;
-  -webkit-mask:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+.figur.foto:not(.omoss-foto) img{width:auto;height:auto;max-width:min(100%,720px);max-height:500px;aspect-ratio:auto;object-fit:contain;border-radius:0;
+  /* runde 20: lengre og mykere fade (to trinn), så kanten løser seg opp i flaten i stedet for å stå som en uskarp firkant */
+  -webkit-mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 4%,#000 11%,#000 89%,rgba(0,0,0,.55) 96%,transparent 100%),
+    linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 5%,#000 13%,#000 87%,rgba(0,0,0,.55) 95%,transparent 100%);
   -webkit-mask-composite:source-in;
-  mask:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+  mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 4%,#000 11%,#000 89%,rgba(0,0,0,.55) 96%,transparent 100%),
+    linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 5%,#000 13%,#000 87%,rgba(0,0,0,.55) 95%,transparent 100%);
   mask-composite:intersect}
-.figur.foto figcaption{max-width:640px}
+.figur.foto figcaption{max-width:640px;margin-top:4px}
 .figur.foto.uten-kile img{width:100%;max-width:600px;aspect-ratio:5/4;object-fit:cover}          /* den hvite kilen (opptil 19 % av bredden nederst) står utenfor utsnittet (runde 20: 3:2 kuttet bare 3 %) */
 @media (max-width:599px){.figur.foto:not(.omoss-foto) img{max-height:340px}}
 /* tabeller: på kortflaten; stables under 600 px med kolonnenavnet foran hver verdi */
@@ -833,12 +851,16 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 /* bildet og hvordan vi jobber: like høye, side om side */
 .omoss-grid{display:grid;gap:22px;max-width:var(--maks);margin:0 auto}
 @media (min-width:900px){.omoss-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:28px}}
-/* fotoet: avrundet beskjæring og en myk petrolmaske over den overeksponerte bakgrunnen (vinduet), så den ikke glir inn i papiret; ingen
-   ramme rundt (boks rundt boks, runde 15) */
-.omoss-foto{position:relative;margin:0;display:flex;border-radius:var(--r-3);overflow:hidden;isolation:isolate}
-.omoss-foto img{width:100%;height:100%;max-height:none;min-height:300px;object-fit:cover;object-position:50% 30%;border-radius:0}
-.omoss-foto::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(13,58,62,.24) 0,rgba(13,58,62,.10) 38%,rgba(13,58,62,0) 68%)}
+/* fotoet (runde 20): bildet av kollegene i naturlige farger, uten ramme, boks eller slør, med myk fade i alle kanter inn i sanden, så det
+   ligger i siden og ikke i en boks. Fyller sin spalte (beskåret rundt ansiktene, 30 % ned); på telefon over lista. */
+.omoss-foto{position:relative;margin:0;display:flex;max-width:none;overflow:visible}
+.omoss-foto img{width:100%;height:100%;max-width:none;max-height:none;min-height:320px;aspect-ratio:auto;object-fit:cover;object-position:56% 30%;border-radius:0;
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 7%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 90%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent 0,#000 7%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 90%,transparent 100%);
+  mask-composite:intersect}
+@media (min-width:900px){.omoss-foto img{min-height:460px}}
+@media (max-width:899px){.omoss-foto img{min-height:0;aspect-ratio:3/2}}
 .omoss-liste{padding:32px clamp(22px,3.4vw,44px);display:flex;align-items:center}
 /* runde 18: bildet av kollegene står i heroen; lista står alene, midt i */
 .omoss-grid.omoss-uten-foto{grid-template-columns:minmax(0,1fr);max-width:680px}
@@ -916,6 +938,14 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 .ref-utdrag{color:var(--blekk);display:-webkit-box;-webkit-line-clamp:var(--linjer,3);-webkit-box-orient:vertical;overflow:hidden;min-height:calc(var(--linjer,3) * 1.62em)}
 /* like mange linjer i kortene side om side (runde 8): referansene to linjer (den korteste har to på PC), kundehistoriene tre */
 #referanser .refs{--linjer:2}#kundehistorier .refs{--linjer:3}
+/* runde 20: i «Referanser» leses kortet som et sitat: sitattegnet i skiva, kundens egne ord stort, navnet under i teal (samme ord,
+   bare rekkefølgen for øyet; markupen er uendret) */
+#referanser .refs summary{gap:10px;padding-top:28px}
+#referanser .ref-utdrag{order:1;font-size:var(--t-3);line-height:1.5;font-weight:var(--v-1);letter-spacing:-.005em}
+#referanser .ref-navn{order:2;font-size:var(--t-4);color:var(--lenke);padding-right:0;margin-top:2px}
+#referanser .ref-mer{order:3}
+#referanser .ref-mer-inne{font-size:var(--t-4);letter-spacing:0}          /* står inne i utdraget (lenka der teksten er klippet): ikke sitatets størrelse */
+#referanser .refs summary::before{width:52px;height:52px;background-size:24px;margin-bottom:2px}
 .ref-mer{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:auto;font-weight:var(--v-2);color:var(--blekk);text-decoration:underline;
   text-decoration-color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:2px}
 .ref-mer .ikon,.ref-mer-inne .ikon{width:20px;height:20px;stroke-width:2.3}
@@ -953,18 +983,34 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 .post-pil{margin-top:auto;padding-top:8px;color:var(--blekk)}
 .post-pil .ikon{width:36px;height:36px;padding:8px;border-radius:50%;background:var(--flate);stroke-width:2.3;transition:background-color .18s,color .18s}
 .post:hover .post-pil .ikon,.post:focus-within .post-pil .ikon{background:var(--knapp);color:#fff}
-/* lista: bildet til venstre og teksten til høyre, ett innlegg per rad på alle bredder. Runde 15: ingen tekster står side om side, så regelen
-   om like mange linjer (Bendik 08.12.2026) holder per konstruksjon, uansett titlenes lengde (runde 14s rutenett hadde titler side om side) */
-.poster-liste{gap:16px;max-width:1000px}
-@media (min-width:600px){.poster-liste .post{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr)}
-  .poster-liste .post-bilde{height:100%;aspect-ratio:auto;min-height:180px;clip-path:none}
-  .poster-liste .post-inn{padding:20px 26px;justify-content:center}}
+/* lista (runde 20, Bendik: «ikke en lang stabel med like kort»): det nyeste innlegget som et stort kort øverst; de andre som åpne rader
+   rett på papiret, uten boks: bildet med store hjørner og teksten ved siden av, og fra 900 px bytter bildet side for hver rad (telt blant
+   radene som vises, så filteret beholder vekslingen). Ett innlegg per rad, så ingen tekster står side om side (regelen om like mange
+   linjer holder per konstruksjon). Hele raden er lenka; ved peker løftes bildet og pila fylles. */
+.poster-liste{gap:clamp(30px,3.6vw,52px);max-width:1040px}
 .poster-sek{padding-top:clamp(28px,4vw,56px)}
-/* det nyeste innlegget: første rad, større (bildet bredere og tittelen et trinn opp, i en bredde som gir tre–fire linjer) */
-.poster-liste .post.utvalgt h2{--fs:clamp(1.25rem,1.05rem + .6vw,1.625rem);font-size:var(--fs)!important;font-weight:var(--v-3);letter-spacing:-.02em;line-height:1.14;max-width:24ch}
-@media (min-width:600px){.poster-liste .post.utvalgt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .poster-liste .post.utvalgt .post-bilde{min-height:300px}.poster-liste .post.utvalgt .post-inn{padding:clamp(24px,3.2vw,40px)}}
-.poster-liste .post.utvalgt{margin-bottom:10px}
+.poster-liste .post:not(.utvalgt){--fyll:transparent;background:none;box-shadow:none;overflow:visible;border-radius:var(--r-3)}
+.poster-liste .post:not(.utvalgt):is(:hover,:focus-within){--fyll:transparent;box-shadow:none}
+.poster-liste .post:not(.utvalgt) .post-bilde{aspect-ratio:3/2;border-radius:var(--r-3);box-shadow:var(--sk-2);transition:box-shadow .25s}
+.poster-liste .post:not(.utvalgt) .post-bilde.tegning{border:1px solid rgba(11,43,47,.08)}          /* hvit bunn på papir: kanten bærer den */
+.poster-liste .post:not(.utvalgt):hover .post-bilde{transform:none;box-shadow:var(--sk-3)}
+.poster-liste .post:not(.utvalgt) .post-inn{padding:18px 2px 0;gap:10px}
+.poster-liste .post:not(.utvalgt) .post-meta{font-size:1.0625rem;line-height:1.55}
+.poster-liste .post:not(.utvalgt) .post-pil .ikon{background:var(--sjo)}
+@media (min-width:600px){
+  .poster-liste .post:not(.utvalgt){display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);column-gap:clamp(24px,3.4vw,48px);align-items:center}
+  .poster-liste .post:not(.utvalgt) .post-inn{padding:0}
+  .poster-liste .post:not(.utvalgt) h2{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem)!important}}
+@media (min-width:900px){
+  .poster-liste .post:not(.utvalgt){grid-template-columns:minmax(0,23rem) minmax(0,1fr)}
+  .poster-liste .post:not(.utvalgt):nth-child(even of .post:not(.utvalgt):not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,23rem)}
+  .poster-liste .post:not(.utvalgt):nth-child(even of .post:not(.utvalgt):not([hidden])) .post-bilde{order:2}}
+/* det nyeste innlegget: første rad, et stort kort (bildet og teksten i to like spalter, tittelen et trinn opp) */
+.poster-liste .post.utvalgt h2{--fs:clamp(1.375rem,1.1rem + .8vw,1.875rem);font-size:var(--fs)!important;font-weight:var(--v-3);letter-spacing:-.02em;line-height:1.14;max-width:24ch}
+@media (min-width:600px){.poster-liste .post.utvalgt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .poster-liste .post.utvalgt .post-bilde{height:100%;aspect-ratio:auto;min-height:340px}
+  .poster-liste .post.utvalgt .post-inn{padding:clamp(26px,3.4vw,44px);justify-content:center}}
+.poster-liste .post.utvalgt{margin-bottom:clamp(8px,1.6vw,20px)}
 @media (max-width:599px){.post h2{text-wrap:pretty}}          /* titlene bruker hele bredden (balance brøt dem ved 60 %, runde 14) */
 
 /* ── kampanjene ─────────────────────────────────────────────────────────────────────────────────── */
@@ -979,6 +1025,9 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
 /* stegene i «Slik deltar du»: tre like plater, nummeret i et segl (en skive i petrol med ring) */
 .trinn{list-style:none;margin:30px auto 0;padding:0;display:grid;gap:12px;max-width:760px}
 .trinn > li{display:flex;align-items:center;gap:18px;padding:16px 22px;min-height:78px}
+.trinn{position:relative}
+.trinn::before{content:"";position:absolute;left:44px;top:39px;bottom:39px;width:2px;border-radius:1px;background:var(--sjo-2)}          /* runde 20 */
+.trinn > li{position:relative;z-index:1}
 .trinn .node.node-nr,.stegkort .node.node-nr{width:44px;height:44px;color:#fff;font-size:var(--t-4);background:var(--knapp);box-shadow:0 0 0 3px var(--fyll,var(--hvit)),0 0 0 5px var(--sjo-2)}
 .trinn-tekst{font-weight:var(--v-2);line-height:1.4}
 .delta-sek .les > h2{text-align:center}
@@ -1085,12 +1134,12 @@ details[open] > summary .faq-ikon,:is(.faq,.trekk) summary:hover .faq-ikon{backg
    kommer inn i bildet, stempler seglet seg rolig inn (ringen går fra sjøglass til teal); tallet står hele tiden. Innholdslista har de
    samme numrene i skiver, og viser hvilket kapittel du leser (app.js, aria-current). */
 main{counter-reset:kap}
-.kap.art,.lop > .kap:not(.start-sek),.lop > .faq-sek{counter-increment:kap}
-:is(.kap.art,.lop > .kap:not(.start-sek),.lop > .faq-sek) .les > h2::before{content:counter(kap);display:grid;place-items:center;width:44px;height:44px;margin:0 0 18px 6px;border-radius:50%;
+.kap.art,.kap.faq-kat,.lop > .kap:not(.start-sek),.lop > .faq-sek{counter-increment:kap}
+:is(.kap.art,.kap.faq-kat,.lop > .kap:not(.start-sek),.lop > .faq-sek) .les > h2::before{content:counter(kap);display:grid;place-items:center;width:44px;height:44px;margin:0 0 18px 6px;border-radius:50%;
   font-size:var(--t-5);font-weight:var(--v-3);font-stretch:100%;letter-spacing:0;line-height:1;color:#fff;background:var(--knapp);
   box-shadow:0 0 0 4px var(--flate),0 0 0 6px var(--sjo-2)}
-@media (min-width:1100px){.kap.art:not(.lop > *) .les,.kap.art:not(.lop > *) .les > h2{position:relative}
-  .kap.art:not(.lop > *) .les > h2::before{position:absolute;left:-78px;top:-.04em;margin:0}}
+@media (min-width:1100px){:is(.kap.art,.kap.faq-kat):not(.lop > *) .les,:is(.kap.art,.kap.faq-kat):not(.lop > *) .les > h2{position:relative}
+  :is(.kap.art,.kap.faq-kat):not(.lop > *) .les > h2::before{position:absolute;left:-78px;top:-.04em;margin:0}}
 .toc-art ol{grid-template-columns:minmax(0,1fr)!important;gap:2px}
 .toc-art a{min-height:0;gap:14px;padding:5px 0}   /* 44 px trykkflate (skiva og polstringen), så luften under siste punkt er seksjonens */
 .toc-art .toc-tekst{padding-top:calc((34px - 1.3em) / 2)}
@@ -1200,8 +1249,8 @@ main{counter-reset:kap}
     .hero-side::after{animation:bue-stig linear both;animation-timeline:--helt;animation-range:exit 0% exit 100%}
     @keyframes bue-stig{to{transform:translateY(-28px)}}
     /* kapitlenes segl stempler seg inn når kapitlet kommer inn i bildet */
-    :is(.kap.art,.lop > .kap:not(.start-sek),.lop > .faq-sek) .les > h2{view-timeline:--kap block}
-    :is(.kap.art,.lop > .kap:not(.start-sek),.lop > .faq-sek) .les > h2::before{animation:segl-inn linear both;animation-timeline:--kap;animation-range:entry 0% entry 100%}
+    :is(.kap.art,.kap.faq-kat,.lop > .kap:not(.start-sek),.lop > .faq-sek) .les > h2{view-timeline:--kap block}
+    :is(.kap.art,.kap.faq-kat,.lop > .kap:not(.start-sek),.lop > .faq-sek) .les > h2::before{animation:segl-inn linear both;animation-timeline:--kap;animation-range:entry 0% entry 100%}
     @keyframes segl-inn{from{transform:scale(.82);box-shadow:0 0 0 4px var(--flate),0 0 0 6px var(--sjo-1)}
       to{transform:scale(1);box-shadow:0 0 0 4px var(--flate),0 0 0 6px var(--teal)}}
     /* sluttkortets skive stiger opp bak kortet når seksjonen kommer inn */
