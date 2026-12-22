@@ -7,13 +7,39 @@
   var d = document;
   d.documentElement.classList.add('js');
 
-  // innholdsraden (runde 16): «Innhold»-brikka viser og skjuler kapitlene etter de tre første
-  Array.prototype.forEach.call(d.querySelectorAll('.toc-rad .toc-alle'), function (b) {
-    b.addEventListener('click', function () {
-      var aapen = b.getAttribute('aria-expanded') !== 'true';
-      b.setAttribute('aria-expanded', aapen ? 'true' : 'false');
-      b.closest('.toc-rad').classList.toggle('apen', aapen);
-    });
+  // innholdsknappen (runde 16b): folder ut lista; Escape lukker og gir fokuset tilbake til knappen. På store skjermer følger en liten
+  // knapp med i venstremargen (laget her, ikke i HTML-en) med nummeret på kapitlet du leser; den åpner den samme lista i et panel.
+  Array.prototype.forEach.call(d.querySelectorAll('.toc-knapp'), function (nav) {
+    var b = nav.querySelector('.tk-knapp'), liste = nav.querySelector('.tk-liste');
+    if (!b || !liste) return;
+    var sett = function (aapen) { b.setAttribute('aria-expanded', aapen ? 'true' : 'false'); nav.classList.toggle('apen', aapen); };
+    b.addEventListener('click', function () { sett(b.getAttribute('aria-expanded') !== 'true'); });
+    nav.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('apen')) { sett(false); b.focus(); } });
+    var lenker = Array.prototype.slice.call(liste.querySelectorAll('a[href^="#"]'));
+    var maal = lenker.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
+    if (!lenker.length || !('IntersectionObserver' in window)) return;
+    var flyt = d.createElement('div'); flyt.className = 'tk-flyt';
+    var fk = d.createElement('button'); fk.type = 'button'; fk.className = 'tk-flyt-knapp'; fk.setAttribute('aria-expanded', 'false');
+    fk.setAttribute('aria-label', b.textContent.replace(/\d+/g, '').trim());
+    fk.innerHTML = '<span class="toc-merke" aria-hidden="true">' + b.querySelector('.toc-merke').innerHTML + '</span><span class="tk-nr" aria-hidden="true"></span>';
+    var pop = d.createElement('div'); pop.className = 'tk-pop'; pop.hidden = true;
+    var kopi = liste.cloneNode(true); kopi.removeAttribute('id'); pop.appendChild(kopi);
+    flyt.appendChild(fk); flyt.appendChild(pop); d.body.appendChild(flyt);
+    var aapne = function (ja) { pop.hidden = !ja; fk.setAttribute('aria-expanded', ja ? 'true' : 'false'); if (ja) { var f = pop.querySelector('a'); if (f) f.focus(); } };
+    fk.addEventListener('click', function () { aapne(pop.hidden); });
+    flyt.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { aapne(false); fk.focus(); } });
+    d.addEventListener('click', function (e) { if (!pop.hidden && !flyt.contains(e.target)) aapne(false); });
+    kopi.addEventListener('click', function (e) { if (e.target.closest('a')) aapne(false); });
+    var nr = fk.querySelector('.tk-nr'), n = lenker.length, naa = 0;
+    var vis = function () { nr.textContent = String(naa + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+      Array.prototype.forEach.call(kopi.querySelectorAll('a'), function (a, i) { if (i === naa) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { var i = maal.indexOf(e.target); if (i >= 0) { naa = i; vis(); } } });
+    }, {rootMargin: '-20% 0px -70% 0px'});
+    maal.forEach(function (m) { if (m) io.observe(m); });
+    var synlig = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      var forbi = !e.isIntersecting && e.boundingClientRect.top < 0; flyt.classList.toggle('vis', forbi); if (!forbi) aapne(false); }); });
+    synlig.observe(nav); vis();
   });
 
   // meny på smal skjerm: åpne, lukke, Escape, klikk utenfor, fokus tilbake til knappen

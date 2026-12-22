@@ -2176,6 +2176,45 @@ html body .sok.sok-seksjon::after{left:calc(50% + 300px)!important;width:56px!im
 }
 html body .sok.sok-seksjon,html body .sok.sok-seksjon.sok-midt{display:flex!important;justify-content:center!important;align-items:center}
 html body .tallbokser p{padding:34px 20px 26px!important}
+html body .toc.toc.toc-knapp{background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:none}
+html body .toc-knapp .tk-knapp{display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:8px 14px 8px 10px;border:0;border-radius:999px;
+background:var(--hvit);color:var(--blekk);font:inherit;font-size:var(--t-4);font-weight:700;cursor:pointer;box-shadow:var(--sk-loft)}
+html:not(.js) body .toc-knapp .tk-knapp{display:none}
+html body .toc-knapp .tk-knapp .toc-merke,html body .tk-flyt-knapp .toc-merke{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--blekk);color:var(--lime)}
+html body :is(.toc-knapp .tk-knapp,.tk-flyt-knapp) .toc-merke .ikon{width:22px;height:22px;stroke-width:2}
+html body .toc-knapp .tk-antall{display:grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border-radius:999px;background:var(--lime);color:var(--blekk);font-size:var(--t-5);font-weight:700;font-variant-numeric:tabular-nums}
+html body .toc-knapp .toc-pil{display:grid;place-items:center;width:32px;height:32px;color:var(--gronn-d)}
+html body .toc-knapp .toc-pil .ikon{width:22px;height:22px;stroke-width:2.4}
+@media (prefers-reduced-motion:no-preference){html body .toc-knapp .toc-pil .ikon{transition:transform .18s ease}html body .toc-knapp .tk-knapp{transition:background-color .15s ease}}
+html body .toc-knapp.apen .toc-pil .ikon{transform:rotate(180deg)}
+html body .toc-knapp .tk-knapp:hover{background:var(--lime-lys)}
+html body .toc-knapp .tk-knapp:focus-visible,html body .tk-flyt-knapp:focus-visible{outline:3px solid var(--blekk);outline-offset:3px}
+html body .baand-dugg .toc-knapp .tk-knapp{background:var(--hvit)}
+html body :is(.toc-knapp,.tk-pop) .tk-liste{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%;max-width:760px;counter-reset:none}
+html.js body .toc-knapp:not(.apen) .tk-liste{display:none!important}
+html body :is(.toc-knapp,.tk-pop) .tk-liste a{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 16px 8px 10px;border-radius:var(--r-s);
+background:var(--mynte);color:var(--blekk);font-size:var(--t-4);font-weight:700;line-height:1.35;text-decoration:none}
+html body :is(.toc-knapp,.tk-pop) .tk-liste a::before{content:none!important;display:none!important}
+html body :is(.toc-knapp,.tk-pop) .tk-liste .toc-nr{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--lime);color:var(--blekk);font-size:var(--t-5);font-weight:700;font-variant-numeric:tabular-nums}
+html body :is(.toc-knapp,.tk-pop) .tk-liste a:hover,html body .tk-pop .tk-liste a[aria-current]{background:var(--blekk);color:var(--hvit)}
+html body :is(.toc-knapp,.tk-pop) .tk-liste a:focus-visible{outline:3px solid var(--blekk);outline-offset:2px}
+html body .baand-dugg .toc-knapp .tk-liste a{background:var(--hvit)}
+html body .tk-flyt{display:none}
+@media (min-width:1400px){
+html body .tk-flyt{display:block;position:fixed;z-index:40;left:max(16px,calc((100vw - 1180px) / 2 - 128px));top:50%;transform:translateY(-50%);opacity:0;visibility:hidden}
+html body .tk-flyt.vis{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:no-preference){html body .tk-flyt{transition:opacity .2s ease,visibility .2s}}
+html body .tk-flyt-knapp{display:flex;flex-direction:column;align-items:center;gap:8px;width:96px;padding:12px 8px;border:0;border-radius:var(--r);background:var(--hvit);
+color:var(--blekk);font:inherit;font-size:var(--t-5);font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;box-shadow:var(--sk-loft)}
+html body .tk-flyt-knapp:hover{background:var(--lime-lys)}
+html body .tk-pop{position:absolute;left:0;top:calc(100% + 10px);width:360px;max-height:60vh;overflow:auto;padding:12px;border-radius:var(--r);background:var(--hvit);box-shadow:var(--sk-loft)}
+html body .tk-pop .tk-liste a{font-size:var(--t-5);min-height:48px}
+html body .tk-pop .tk-liste .toc-nr{width:32px;height:32px}
+}
+@media (min-width:1400px){html body .tk-pop{left:calc(100% + 12px);top:50%;transform:translateY(-50%)}}
+html body .toc-knapp .tk-knapp{padding:8px 10px!important;border:1px solid var(--kant)}
+html body .tk-flyt-knapp{border:1px solid var(--kant)!important}
+html body .tk-flyt-knapp:focus-visible{outline-offset:-5px!important}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
