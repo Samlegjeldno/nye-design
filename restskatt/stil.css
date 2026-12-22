@@ -1581,17 +1581,17 @@ html body :is(.oppslag-sek .oppslag-tekst,.liste-innl .les) > p + p{margin-top:.
 @media (min-width:760px){html body :is(.oppslag-sek .oppslag-tekst,.liste-innl .les) > p{text-align:center}}
 @media (max-width:759px){html body :is(.oppslag-sek .oppslag-tekst,.liste-innl .les) > p{text-wrap:pretty}}
 @media (max-width:599px){.zen-plate{grid-template-columns:minmax(0,1fr);gap:14px}}
-html body :is(.oppslag-sek .oppslag-tekst,.liste-innl .les){background:var(--dugg);border:1px solid var(--kant);border-radius:var(--r);padding:clamp(24px,1rem + 2.4vw,48px) clamp(20px,1rem + 3vw,64px)}
+html body :is(.oppslag-sek .oppslag-tekst,.liste-innl .les){background:var(--lime-lys);border:1px solid #D3EBA4;border-radius:var(--r);padding:clamp(24px,1rem + 2.4vw,48px) clamp(20px,1rem + 3vw,64px)}
 html body .kontakt-sek .kontakt-par{max-width:none;display:grid;gap:clamp(28px,1rem + 1.5vw,44px)}
 html body .kontakt-sek .kp-om > p{margin-top:10px;font-size:var(--t-3);line-height:1.45;color:var(--blekk-2)}
 html body .kontakt-sek .kp-lenker > h2{margin-bottom:22px}
 .veier{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-@media (min-width:1024px){.veier{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media (min-width:1200px){.veier{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 html body .veier > li{margin:0;padding:0}
 html body .veier > li::before{content:none!important}
 .vei{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) 44px;align-items:center;gap:16px;min-height:96px;height:100%;padding:20px 22px;
 border-radius:var(--r);background:var(--hvit);border:1px solid var(--kant);box-shadow:var(--sk-1);color:var(--blekk);text-decoration:none}
-@media (min-width:1024px){.vei{grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:auto auto;row-gap:30px;min-height:184px;padding:26px 26px 24px;align-items:center}
+@media (min-width:1200px){.vei{grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:auto auto;row-gap:30px;min-height:184px;padding:26px 26px 24px;align-items:center}
 .vei-ikon{grid-column:1 / -1;align-self:start}}
 .vei-ikon{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--blekk);color:var(--lime);box-shadow:0 4px 0 var(--skog-2)}
 .vei-ikon .ikon{width:26px;height:26px;stroke-width:1.9}
@@ -1687,9 +1687,7 @@ box-shadow:none!important;padding:0!important}
 html body :is(.slutt,.sek) .slutt-kv > .slutt-kort:has(> .sok:only-child) > .sok{width:min(100%,460px);justify-content:center}
 html body :is(.slutt,.sek) .slutt-kv > .slutt-kort:has(> .sok:only-child) .knapp{width:100%}
 html body .g-par .gp > .figur img{border-radius:0;box-shadow:none;
--webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);
--webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);
-mask-composite:intersect}
+-webkit-mask-image:radial-gradient(ellipse 62% 60% at 56% 50%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 56% 50%,#000 52%,transparent 100%)}
 html body .g-par .gp > .figur{border-radius:0;box-shadow:none;background:none}
 html body :is(.baand-lime,.rot-4) .slutt-kv > .slutt-kort:not(:has(> .sok:only-child)){background:var(--hvit);border-color:#D3EBA4}
 html body .baand-mork .slutt-kort:has(> .sok:only-child) .knapp:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
@@ -1725,7 +1723,7 @@ html body .baand-mork :is(.merk,.note,.bkort) :is(strong,a){color:var(--blekk)!i
 html body .sek.ag .svar.svar{background:none!important;border:0!important;border-left:4px solid var(--lime)!important;border-radius:0!important;padding:0 0 0 18px!important}
 html body .forf-sek{background:var(--salvie)!important}
 html body .forf-sek .forf{background:var(--hvit)!important}
-html body .sek.rot-0 :is(.bkort,.merk,.note){background:var(--dugg)!important}
+html body .sek.rot-0 :is(.bkort,.merk,.note){background:var(--mynte)!important}
 @media (min-width:1024px){
 html body .dokument{max-width:var(--maks)}
 html body .dokument.med-toc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:clamp(44px,4vw,72px);align-items:start}
@@ -1733,21 +1731,59 @@ html body .dokument.med-toc > .dokument-toc{position:sticky;top:calc(var(--topp-
 background:var(--dugg);border:1px solid var(--kant)}
 html body .dokument.med-toc > .dokument-toc .toc ol{display:grid;gap:4px}
 html body .dokument.med-toc > .dokument-toc .toc a{font-weight:700;line-height:1.3}
-html body .dokument:not(.med-toc) .les{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:clamp(44px,4vw,72px);row-gap:0;max-width:none}
-html body .dokument:not(.med-toc) .les > *{grid-column:2}
-html body .dokument:not(.med-toc) .les > :is(h2,h3,h4){grid-column:1;align-self:start;margin:0;font-size:var(--t-3);line-height:1.3;position:sticky;top:calc(var(--topp-h) + 32px)}
-html body .dokument:not(.med-toc) .les > * + :is(h2,h3,h4),html body .dokument:not(.med-toc) .les > * + :is(h2,h3,h4) + *{margin-top:40px}
 html body .dokument .dokument-tekst :is(p,li,.tekst2){max-width:72ch}
 }
-@media (min-width:1024px){
-html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:clamp(44px,4vw,72px);row-gap:0;max-width:none}
-html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les > *{grid-column:2}
-html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les > :is(h2,h2 + p){grid-column:1 / -1}
-html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les > h3{grid-column:1;align-self:start;margin:0;position:sticky;top:calc(var(--topp-h) + 32px)}
-html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les > h3 + *{margin-top:0}
-html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les > * + h3,html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les > * + h3 + *{margin-top:40px}
-html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les :is(p,li){max-width:72ch}
+:root{--mynt-tom:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2068%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2236%22%20r%3D%2229%22%20fill%3D%22%230C3A2D%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229%22%20fill%3D%22%231D6B3C%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22%23C4F06A%22%20stroke-width%3D%223%22/%3E%3C/svg%3E");--mynt-varsel:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2068%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2236%22%20r%3D%2229%22%20fill%3D%22%230C3A2D%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229%22%20fill%3D%22%231D6B3C%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22%23C4F06A%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M32%2021v14%22%20fill%3D%22none%22%20stroke%3D%22%23C4F06A%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2243%22%20r%3D%223.2%22%20fill%3D%22%23C4F06A%22/%3E%3C/svg%3E")}
+html body .frister > li::before{background-image:var(--mynt-tom)}
+html body .frister > li.fr-varsel::before{background-image:var(--mynt-varsel)}
+@media (min-width:760px){html body .frist-dato .fd-for{display:inline;margin:0 .3em 0 0}html body .frist-dato .fd-for + .fd-dag{display:inline}
+html body .frist-dato .fd-for ~ .fd-mnd{display:block;margin-top:4px}}
+html body .bkort > p > strong:first-child{display:inline;margin:0;font-size:inherit;letter-spacing:0}
+html body .kk-lys{background:var(--lime-lys);border-color:#D3EBA4}
+html body .kk-linje{font-size:var(--t-3)}
+html body .vinner-sek .vinner{background:var(--lime-lys);border-color:#D3EBA4}
+@media (max-width:599px){
+html body .stabel tbody th{background:none!important;color:var(--blekk)!important;padding:0!important;border-radius:0;font-size:var(--t-3);box-shadow:none!important}
+html body .stabel tbody tr.fv-treff{box-shadow:inset 6px 0 0 var(--lime)}
+html body .stabel tbody tr.fv-treff > *{padding-left:10px!important}
+html body .stabel tbody tr > *{border:0!important}
 }
+html body .baand-mork#kort-oppsummert .les,html body .baand-mork #kort-oppsummert .les{background:none!important;border-color:transparent!important;padding:0!important;box-shadow:none!important}
+html body .start-tekst > * + h3{margin-top:36px}
+html body .start-tekst > h3 + .komp-intro{margin-top:6px}
+@media (max-width:639px){
+html body .post{display:flex;flex-direction:column}
+html body .post .post-bilde{width:100%!important;height:auto!important;aspect-ratio:16 / 9;max-height:none;margin:0!important;object-fit:cover;border-radius:0;
+-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+html body .post-meta{-webkit-line-clamp:4}
+}
+@media (min-width:640px){html body .post .post-bilde{-webkit-mask-image:linear-gradient(90deg,#000 60%,transparent);mask-image:linear-gradient(90deg,#000 60%,transparent)}}
+html body .k3-hode .kap-nr{font-size:var(--t-4)}
+@media (min-width:1024px){
+html body .k3-liste > .k3{display:grid!important;grid-template-columns:minmax(0,320px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(40px,4vw,64px);align-items:start}
+html body .k3 > .k3-hode,html body .k3 > .k3-hode > .k3-tittel{display:contents}
+html body .k3 > .k3-hode > .kap-nr{grid-column:1;grid-row:1;margin:0 0 14px}
+html body .k3 > .k3-hode h2{grid-column:1;grid-row:2;align-self:start;--fs:var(--t-3);font-size:var(--t-3)}
+html body .k3 > .k3-hode .svar{grid-column:2;grid-row:1;margin:0!important;max-width:none}
+html body .k3 > .k3-tekst{grid-column:2;grid-row:2;margin-top:16px!important;columns:auto!important}
+html body .k3 > .k3-tekst :is(p,.tekst2){max-width:none}
+}
+html body .k3-hode .kap-nr{background:var(--lime);color:var(--blekk);box-shadow:none}
+@media (max-width:599px){html body .hs-egetfoto .hs-eget{aspect-ratio:2 / 1;max-height:none}}
+@media (min-width:1024px){
+html body .dok-punkt{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:clamp(44px,4vw,72px);align-items:start}
+html body .dok-punkt > *{grid-column:2;margin-top:0}
+html body .dok-punkt > * + *{margin-top:1em}
+html body .dok-punkt > :is(h3,h4){grid-column:1;grid-row:1 / span 20;align-self:start;margin:0;font-size:var(--t-3);line-height:1.3;position:sticky;top:calc(var(--topp-h) + 32px)}
+html body .dok-punkt > :is(h3,h4) + *{margin-top:0}
+html body .les > .dok-punkt,html body .les > * + .dok-punkt{margin-top:40px}
+html body .dok-punkt :is(p,li){max-width:72ch}
+html body .dokument:not(.med-toc) .les{max-width:none}
+}
+html body .start-tekst > * + .tekst2{margin-top:1em}
+html body :is(.oppslag-sek .oppslag-tekst,.liste-innl .les) > p{text-align:left!important;text-wrap:pretty}
+@media (min-width:1024px){html body .k3 > .k3-hode h2{--fs:clamp(1.5rem,1rem + 1vw,2rem);font-size:clamp(1.5rem,1rem + 1vw,2rem)}}
+@media (max-width:419px){.vei-tittel{font-size:var(--t-4)}}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
