@@ -1697,6 +1697,57 @@ html body .baand-mork .slutt-kort:has(> .sok:only-child) .knapp:focus-visible{ou
 html body .vinner-sek .vinner{background:var(--hvit);border:1px solid var(--kant);border-radius:var(--r);box-shadow:var(--sk-1);padding:clamp(24px,1rem + 2vw,44px)}
 html body .blad-sek .blad > .lenkeknapp-rad:last-child .lenkeknapp{min-height:40px}
 html body .blad-sek .blad:has(> .lenkeknapp-rad:last-child){padding-bottom:calc(clamp(24px,1rem + 2vw,44px) - 10px)}
+html body .baand-mork .slutt-kort:has(> .sok:only-child) .knapp{background:var(--lime);color:var(--blekk);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+html body .baand-mork .slutt-kort:has(> .sok:only-child) .knapp .knapp-mynt{background:var(--blekk);color:var(--lime)}
+html body .baand-mork .slutt-kort:has(> .sok:only-child) .knapp:hover{background:#fff;color:var(--blekk)}
+html body .kort-notat{font-size:var(--t-4);font-weight:600;color:var(--blekk-2)}
+@media (max-width:1023px){
+html body .hs-egetfoto .hs-eget{margin-top:0!important;height:auto!important;aspect-ratio:4 / 3;max-height:min(75vw,440px)}
+html body .hs-egetfoto .hs-eget img{height:100%!important}
+html body .hs-egetfoto .hs-eget,html body .hs-egetfoto .hs-eget.hs-smal{
+-webkit-mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%);
+-webkit-mask-composite:source-over;mask-composite:add}
+}
+@media (min-width:600px) and (max-width:1023px){
+html body .hs-egetfoto .hs-eget,html body .hs-egetfoto .hs-eget.hs-smal{
+-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,#000 0,#000 70%,transparent 100%);
+-webkit-mask-composite:source-in;
+mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,#000 0,#000 70%,transparent 100%);mask-composite:intersect}
+}
+html body :is(.merk,.ag .note,.fristvelger-her > .note),html body .bkort,html body .bpar > .bkort:first-child{
+background:var(--panel)!important;color:var(--blekk)!important;border:1px solid var(--kant)!important;border-radius:var(--r)!important;
+box-shadow:inset 6px 0 0 var(--lime)!important;padding:20px 24px}
+html body .bpar > .bkort:first-child > p > strong:first-child{color:var(--blekk)}
+html body .bpar > .bkort:first-child a{color:var(--blekk);text-decoration-color:var(--gronn)}
+html body .baand-mork :is(.merk,.note,.bkort),html body .baand-mork .bpar > .bkort:first-child{background:var(--hvit)!important;border-color:transparent!important}
+html body .baand-mork :is(.merk,.note,.bkort) :is(p,li){color:var(--blekk-2)!important}
+html body .baand-mork :is(.merk,.note,.bkort) :is(strong,a){color:var(--blekk)!important}
+html body .sek.ag .svar.svar{background:none!important;border:0!important;border-left:4px solid var(--lime)!important;border-radius:0!important;padding:0 0 0 18px!important}
+html body .forf-sek{background:var(--salvie)!important}
+html body .forf-sek .forf{background:var(--hvit)!important}
+html body .sek.rot-0 :is(.bkort,.merk,.note){background:var(--dugg)!important}
+@media (min-width:1024px){
+html body .dokument{max-width:var(--maks)}
+html body .dokument.med-toc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:clamp(44px,4vw,72px);align-items:start}
+html body .dokument.med-toc > .dokument-toc{position:sticky;top:calc(var(--topp-h) + 32px);margin:0;padding:24px 26px;border-radius:var(--r);
+background:var(--dugg);border:1px solid var(--kant)}
+html body .dokument.med-toc > .dokument-toc .toc ol{display:grid;gap:4px}
+html body .dokument.med-toc > .dokument-toc .toc a{font-weight:700;line-height:1.3}
+html body .dokument:not(.med-toc) .les{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:clamp(44px,4vw,72px);row-gap:0;max-width:none}
+html body .dokument:not(.med-toc) .les > *{grid-column:2}
+html body .dokument:not(.med-toc) .les > :is(h2,h3,h4){grid-column:1;align-self:start;margin:0;font-size:var(--t-3);line-height:1.3;position:sticky;top:calc(var(--topp-h) + 32px)}
+html body .dokument:not(.med-toc) .les > * + :is(h2,h3,h4),html body .dokument:not(.med-toc) .les > * + :is(h2,h3,h4) + *{margin-top:40px}
+html body .dokument .dokument-tekst :is(p,li,.tekst2){max-width:72ch}
+}
+@media (min-width:1024px){
+html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:clamp(44px,4vw,72px);row-gap:0;max-width:none}
+html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les > *{grid-column:2}
+html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les > :is(h2,h2 + p){grid-column:1 / -1}
+html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les > h3{grid-column:1;align-self:start;margin:0;position:sticky;top:calc(var(--topp-h) + 32px)}
+html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les > h3 + *{margin-top:0}
+html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les > * + h3,html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les > * + h3 + *{margin-top:40px}
+html body .sek[id^="vilkar-for-kampanje"] > .sek-inn > .les :is(p,li){max-width:72ch}
+}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
