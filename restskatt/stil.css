@@ -2215,6 +2215,28 @@ html body .tk-pop .tk-liste .toc-nr{width:32px;height:32px}
 html body .toc-knapp .tk-knapp{padding:8px 10px!important;border:1px solid var(--kant)}
 html body .tk-flyt-knapp{border:1px solid var(--kant)!important}
 html body .tk-flyt-knapp:focus-visible{outline-offset:-5px!important}
+@media (min-width:760px){html body :is(.gf,.merk,.note,.bkort){padding-left:clamp(18px,2.2vw,28px)!important;padding-right:clamp(18px,2.2vw,28px)!important}
+html body :is(.gf,.merk,.note,.bkort)::after{content:none!important;display:none!important}}
+html body :is(.gf,.merk,.note,.bkort)::before{content:"";float:left;width:34px;height:34px;margin:0 14px 4px 6px;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2034%2034%22%3E%3Ccircle%20cx=%2217%22%20cy=%2217%22%20r=%2217%22%20fill=%22%230C3A2D%22/%3E%3Cg%20stroke=%22%23C4F06A%22%20stroke-width=%222.6%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M17%2015.5v8%22/%3E%3Cpath%20d=%22M17%2010.5v.4%22/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+html body :is(.gf,.merk,.note,.bkort) > :first-child{margin-top:0}
+html body .slutt-kv > .slutt-kort:not(.slutt-forf):not(:has(> .video)){display:flex!important;flex-direction:column!important;align-items:center!important;gap:14px;max-width:680px;margin-inline:auto!important}
+html body .slutt-kv > .slutt-kort:not(.slutt-forf):not(:has(> .video)) > *{grid-column:auto!important;grid-row:auto!important;margin:0!important;width:auto}
+html body .slutt-kv > .slutt-kort:not(.slutt-forf):not(:has(> .video)) .sok{width:100%;justify-content:center!important;margin-top:6px!important}
+html body .slutt-kv > .slutt-kort.lang:not(:has(> .video)){align-items:flex-start!important}
+html body .slutt-kv > .slutt-kort.lang:not(:has(> .video)) .sok{justify-content:flex-start!important}
+html body .forf{max-width:820px!important;margin-inline:auto!important}
+html body .forf :is(.forf-tekst,.forf-tekst *){text-wrap:pretty!important}
+html body main :is(.les,.g,.start-tekst) > :is(.frister,.trinn,.komp,.faq,.tallkvitt,.fristvelger-her,.gruppe.g-trapp,.flyt){max-width:820px!important;margin-inline:auto!important}
+html body .g-sek .les > .faq,html body .faq-sek .les > .faq{max-width:820px!important;margin-inline:auto!important}
+html body .kalk{max-width:640px;margin-inline:auto}
+html body .kk-disk .kk-kort{grid-template-columns:auto auto auto!important;justify-content:center!important}
+html body .kk-info .kk-linje{justify-content:center}
+html body .vinner-sek .vinner{max-width:680px!important}
+@media (min-width:1024px){html body.side-dokument .hero-dokument .lenkeknapp-rad{text-align:left!important;justify-content:flex-start!important;display:flex}}
+html body :is(div.gf,div.bkort){display:grid!important;grid-template-columns:34px minmax(0,1fr);column-gap:14px;align-content:center}
+html body :is(div.gf,div.bkort) > *{grid-column:2;margin-top:0}
+html body :is(div.gf,div.bkort) > * + *{margin-top:.75em}
+html body :is(div.gf,div.bkort)::before{float:none!important;grid-column:1;grid-row:1 / span 12;align-self:start;margin:0!important}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
