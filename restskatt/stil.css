@@ -2203,7 +2203,6 @@ html body .tk-flyt{display:none}
 @media (min-width:1400px){
 html body .tk-flyt{display:block;position:fixed;z-index:40;left:max(16px,calc((100vw - 1180px) / 2 - 128px));top:50%;transform:translateY(-50%);opacity:0;visibility:hidden}
 html body .tk-flyt.vis{opacity:1;visibility:visible}
-@media (prefers-reduced-motion:no-preference){html body .tk-flyt{transition:opacity .2s ease,visibility .2s}}
 html body .tk-flyt-knapp{display:flex;flex-direction:column;align-items:center;gap:8px;width:96px;padding:12px 8px;border:0;border-radius:var(--r);background:var(--hvit);
 color:var(--blekk);font:inherit;font-size:var(--t-5);font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;box-shadow:var(--sk-loft)}
 html body .tk-flyt-knapp:hover{background:var(--lime-lys)}
@@ -2237,6 +2236,14 @@ html body :is(div.gf,div.bkort){display:grid!important;grid-template-columns:34p
 html body :is(div.gf,div.bkort) > *{grid-column:2;margin-top:0}
 html body :is(div.gf,div.bkort) > * + *{margin-top:.75em}
 html body :is(div.gf,div.bkort)::before{float:none!important;grid-column:1;grid-row:1 / span 12;align-self:start;margin:0!important}
+@media (max-width:759px){html body .tallkort::after{display:none}}
+@media (max-width:419px){html body .knapp:not(.knapp-topp):has(> .knapp-mynt){padding-inline:16px!important}}
+html body .sok.sok-seksjon:last-child{padding-bottom:0}
+html body .toc-knapp .tk-knapp:focus-visible{outline-offset:-4px!important}
+@media (min-width:600px) and (max-width:1023px){html body .hs-egetfoto .hs-eget{
+-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 2%,#000 16%,#000 84%,transparent 98%,transparent 100%),linear-gradient(180deg,#000 0,#000 62%,transparent 94%,transparent 100%)!important;
+-webkit-mask-composite:source-in!important;
+mask-image:linear-gradient(90deg,transparent 0,transparent 2%,#000 16%,#000 84%,transparent 98%,transparent 100%),linear-gradient(180deg,#000 0,#000 62%,transparent 94%,transparent 100%)!important;mask-composite:intersect!important}}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
