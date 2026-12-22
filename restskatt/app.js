@@ -286,6 +286,10 @@
       });
       g.appendChild(navn); g.appendChild(valg); boks.appendChild(g);
     });
+    // runde 16 (Bendik 22.12.2026): tabellens merknad om beløp under 100 kroner hører til beløpsvalget; den flyttes rett under
+    // knappene for «Beløp» (samme element, samme ord). Uten JavaScript står den under tabellen som før.
+    var note = rot.querySelector('.tabell-note');
+    if (note) { note.classList.add('fv-merk'); boks.insertBefore(note, boks.children[1] || null); }
     boks.appendChild(svar);
     tab.closest('.tabell').parentNode.insertBefore(boks, tab.closest('.tabell'));
     rot.classList.add('fv-aktiv');
