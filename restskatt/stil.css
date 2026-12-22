@@ -1226,13 +1226,16 @@ border-radius:0!important;box-shadow:none!important;border:0!important;backgroun
 .sitat-topp{margin-bottom:clamp(18px,.8rem + 1vw,28px)}
 .sitat-merke{display:block;width:clamp(44px,2rem + 2vw,64px);height:auto;fill:var(--gronn)}
 @media (min-width:1024px){
-.ag .les.les-kap{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);column-gap:clamp(44px,4vw,72px);align-items:start}
-.ag .les.les-kap > *{grid-column:2}
-.ag .les.les-kap > .kap-hode{grid-column:1;grid-row:1 / span 90;position:sticky;top:calc(var(--topp-h) + 32px)}
-.ag.g-sek .les.les-kap > .kap-hode + *{margin-top:0!important}
-.ag.g-sek .les.les-kap > :is(h2,h3,.svar,.komp-tittel,.komp-intro,.leder,.utheving,p){max-width:none!important}
-.ag .les.les-kap .tekst2{columns:auto!important}
-.ag .les.les-kap > .kap-hode h2{font-size:clamp(1.75rem,1rem + 1.3vw,2.25rem);text-wrap:balance}
+html body .ag .les.les-kap{display:block}
+html body .ag .les.les-kap > *{grid-column:auto}
+html body .ag .les.les-kap > .kap-hode{position:static;grid-row:auto;display:block}
+html body .ag .les.les-kap > .kap-hode h2{font-size:var(--t-2);--fs:var(--t-2);max-width:none!important;text-wrap:balance}
+html body .ag .les.les-kap > .kap-hode + *{margin-top:18px!important}
+html body .ag .les.les-kap > .svar,html body .ag .les.les-kap > .svar strong{font-size:var(--t-3);line-height:1.45}
+html body .ag .les.les-kap > .svar{max-width:60ch!important}
+html body .ag .les.les-kap > .svar + *{margin-top:24px}
+html body .ag .les.les-kap > :is(p:not(.svar),.tekst2 > p,ul:not([class]) > li){max-width:72ch!important}
+html body .ag .les.les-kap .tekst2{columns:auto!important}
 }
 .ag .kap-hode > .kap-nr + :is(h2,h3){margin-top:0}
 .frister{--fr-mynt:30px;--fr-pad:20px;position:relative;list-style:none;margin:0;padding:0;display:grid;gap:14px;isolation:isolate}
@@ -1620,12 +1623,12 @@ html body .k3-hode{grid-template-columns:52px minmax(0,1fr)}
 html body .start-tekst > * + :is(.frister,.flyt,.kalk,.ark-boks,.komp,.komp-ark,.tabell,.trinn,.tallkvitt,.ikonliste,figure,.nokkeltall,.nk){margin-top:32px}
 html body .start-tekst > :is(.frister,.flyt,.kalk,.ark-boks,.komp,.komp-ark,.tabell,.trinn,.tallkvitt,.ikonliste,figure,.nokkeltall,.nk) + *{margin-top:32px}
 @media (min-width:760px){
-html body .flyt:not(.les-kap .flyt){grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative}
-html body .flyt:not(.les-kap .flyt)::before{content:"";position:absolute;left:16%;right:16%;top:46px;height:3px;border-radius:2px;background:var(--salvie);z-index:0}
-html body .flyt:not(.les-kap .flyt) > .flyt-rad{grid-template-columns:minmax(0,1fr);row-gap:14px;align-content:start;padding:22px 24px;border-radius:var(--r);background:var(--panel);border:1px solid var(--kant);z-index:1}
-html body .flyt:not(.les-kap .flyt) > .flyt-rad::before{content:none!important}
-html body .flyt:not(.les-kap .flyt) > .flyt-rad > .flis{width:48px;height:48px}
-html body .flyt:not(.les-kap .flyt) .flyt-inn{padding-top:0}
+html body .flyt{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative}
+html body .flyt::before{content:"";position:absolute;left:16%;right:16%;top:46px;height:3px;border-radius:2px;background:var(--salvie);z-index:0}
+html body .flyt > .flyt-rad{grid-template-columns:minmax(0,1fr);row-gap:14px;align-content:start;padding:22px 24px;border-radius:var(--r);background:var(--panel);border:1px solid var(--kant);z-index:1}
+html body .flyt > .flyt-rad::before{content:none!important}
+html body .flyt > .flyt-rad > .flis{width:48px;height:48px}
+html body .flyt .flyt-inn{padding-top:0}
 }
 @media (min-width:1024px){html body .sek.ag:is(.rot-1,.rot-4)::before{display:none}}
 html body .start-tekst > .komp-tittel + .tallkvitt,html body .les > .komp-tittel + .tallkvitt{margin-top:14px}
@@ -1681,7 +1684,8 @@ html body .sek.rot-0 :is(.tabell table,.bkort){background:var(--dugg)}
 html body .start-tekst > * + .komp-tittel{margin-top:36px}
 html body .start-tekst > :is(.komp-tittel,.komp-intro) + :is(.frister,.flyt,.tallkvitt){margin-top:18px}
 html body .start-tekst > .komp-tittel + .komp-intro{margin-top:6px}
-html body .baand-mork .flyt:not(.les-kap .flyt) > .flyt-rad{background:var(--skog-2);border-color:rgba(220,235,224,.16)}
+@media (min-width:760px){html body .baand-mork .flyt > .flyt-rad{background:var(--skog-2);border-color:rgba(220,235,224,.16)}
+html body .baand-mork .flyt > .flyt-rad > .flis{background:var(--lime)!important;color:var(--blekk)!important}}
 html body :is(.slutt,.sek) .slutt-kv > .slutt-kort:has(> .sok:only-child){display:flex!important;justify-content:center;background:none!important;border:0!important;
 box-shadow:none!important;padding:0!important}
 html body :is(.slutt,.sek) .slutt-kv > .slutt-kort:has(> .sok:only-child) > .sok{width:min(100%,460px);justify-content:center}
@@ -1760,13 +1764,13 @@ html body .post-meta{-webkit-line-clamp:4}
 @media (min-width:640px){html body .post .post-bilde{-webkit-mask-image:linear-gradient(90deg,#000 60%,transparent);mask-image:linear-gradient(90deg,#000 60%,transparent)}}
 html body .k3-hode .kap-nr{font-size:var(--t-4)}
 @media (min-width:1024px){
-html body .k3-liste > .k3{display:grid!important;grid-template-columns:minmax(0,320px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(40px,4vw,64px);align-items:start}
-html body .k3 > .k3-hode,html body .k3 > .k3-hode > .k3-tittel{display:contents}
-html body .k3 > .k3-hode > .kap-nr{grid-column:1;grid-row:1;margin:0 0 14px}
-html body .k3 > .k3-hode h2{grid-column:1;grid-row:2;align-self:start;--fs:var(--t-3);font-size:var(--t-3)}
-html body .k3 > .k3-hode .svar{grid-column:2;grid-row:1;margin:0!important;max-width:none}
-html body .k3 > .k3-tekst{grid-column:2;grid-row:2;margin-top:16px!important;columns:auto!important}
-html body .k3 > .k3-tekst :is(p,.tekst2){max-width:none}
+html body .k3-liste > .k3{display:block!important}
+html body .k3 > .k3-hode{display:block}
+html body .k3 > .k3-hode > .k3-tittel{display:block}
+html body .k3 > .k3-hode > .kap-nr{margin:0 0 14px}
+html body .k3 > .k3-hode .svar{margin-top:14px!important;max-width:60ch}
+html body .k3 > .k3-tekst{margin-top:18px!important;columns:auto!important}
+html body .k3 > .k3-tekst :is(p,.tekst2 > p){max-width:72ch}
 }
 html body .k3-hode .kap-nr{background:var(--lime);color:var(--blekk);box-shadow:none}
 @media (max-width:599px){html body .hs-egetfoto .hs-eget{aspect-ratio:2 / 1;max-height:none}}
@@ -1782,12 +1786,25 @@ html body .dokument:not(.med-toc) .les{max-width:none}
 }
 html body .start-tekst > * + .tekst2{margin-top:1em}
 html body :is(.oppslag-sek .oppslag-tekst,.liste-innl .les) > p{text-align:left!important;text-wrap:pretty}
-@media (min-width:1024px){html body .k3 > .k3-hode h2{--fs:clamp(1.5rem,1rem + 1vw,2rem);font-size:clamp(1.5rem,1rem + 1vw,2rem)}}
 @media (max-width:419px){.vei-tittel{font-size:var(--t-4)}}
+@media (min-width:1024px){
+html body.side-person main .sek:not(.person-kontakt-sek) .les:has(> h2:first-child){display:block}
+html body.side-person main .sek .sek-inn > .les > h2{font-size:var(--t-2)!important;--fs:var(--t-2);max-width:none!important}
+html body.side-person main .sek:not(.person-kontakt-sek) .les{max-width:none!important;width:100%}
+html body.side-person main .sek .ps-sitat,html body.side-person main .sek .les > :is(blockquote,figure){max-width:72ch}
+html body.side-person main .sek:not(.person-kontakt-sek) .les:has(> h2:first-child) > * + *{margin-top:18px}
+html body.side-person main .sek .les > p{max-width:72ch}
+html body.side-person .lenkerader:has(> li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px}
+}
+html body .hero-person .hs-eget.hs-person{-webkit-mask-image:none!important;mask-image:none!important;border-radius:50%;overflow:visible;z-index:2;
+width:min(40%,280px)!important;max-width:280px}
+html body .hero-person .hs-eget.hs-person img{border-radius:50%;box-shadow:0 0 0 6px var(--hvit),0 0 0 10px var(--lime),var(--sk-2)}
+html body .hero-person .hb-ark .m5{display:none}
+@media (min-width:1024px){html body .hero-person .hs-eget.hs-person{top:calc(var(--topp-h) + (100% - var(--topp-h)) / 2)!important;transform:translateY(-50%)}}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
 /* beskjæringen av rådgiverbildene (4:5-utsnittet), regnet fra ansiktet (bygg.py) */
-img.fy0{object-position:50% 0%}img.fy7{object-position:50% 7%}img.fy9{object-position:50% 9%}img.fy28{object-position:50% 28%}img.fy29{object-position:50% 29%}img.fy100{object-position:50% 100%}.hw300{--hw:300px}.hw548{--hw:548px}.hw616{--hw:616px}.hw1012{--hw:1012px}
+img.fy0{object-position:50% 0%}img.fy2{object-position:50% 2%}img.fy7{object-position:50% 7%}img.fy9{object-position:50% 9%}img.fy12{object-position:50% 12%}img.fy28{object-position:50% 28%}img.fy100{object-position:50% 100%}.hw300{--hw:300px}.hw616{--hw:616px}.hw1012{--hw:1012px}
 /* rutenettets rader på forsiden: spaltene så brede som teksten i kortet er lang (maler.flett) */
 @media (min-width:1100px){}
