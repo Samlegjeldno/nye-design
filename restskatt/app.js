@@ -5,6 +5,16 @@
 (function () {
   'use strict';
   var d = document;
+  d.documentElement.classList.add('js');
+
+  // innholdsraden (runde 16): «Innhold»-brikka viser og skjuler kapitlene etter de tre første
+  Array.prototype.forEach.call(d.querySelectorAll('.toc-rad .toc-alle'), function (b) {
+    b.addEventListener('click', function () {
+      var aapen = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', aapen ? 'true' : 'false');
+      b.closest('.toc-rad').classList.toggle('apen', aapen);
+    });
+  });
 
   // meny på smal skjerm: åpne, lukke, Escape, klikk utenfor, fokus tilbake til knappen
   var knapp = d.querySelector('.meny-knapp'), meny = d.getElementById('meny');
@@ -195,7 +205,8 @@
 
   // tallene teller opp når de kommer inn i bildet (pynt, aria-hidden); sluttverdien er tallet i HTML-en
   var tall = d.querySelectorAll('.tallkort .tr-tall, .tallbokser .tr-tall, .regne .tell');
-  if (!rolig && tall.length && 'IntersectionObserver' in window) {
+  // runde 15: ingen telling ved redusert bevegelse eller i automatiserte nettlesere (skjermbilder, målinger): sluttverdien står fra start
+  if (!rolig && !navigator.webdriver && tall.length && 'IntersectionObserver' in window) {
     var tell = function (el) {
       var mal = el.textContent, m = mal.match(/\d[\d\s ]*(?:,\d+)?/);
       if (!m) return;

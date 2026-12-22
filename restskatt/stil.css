@@ -1318,20 +1318,21 @@ border-radius:24px;background:var(--dugg);border:1px solid var(--kant)}
 .tjeneste-foto .tjeneste-bilde img{height:100%;aspect-ratio:auto;object-position:50% 25%;
 -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,transparent 0,#000 30%)}
 }
-@media (max-width:1023px){main > .sek:has(.figur.dt) .figur.dt{background:#14352C!important}}
-main > .sek:has(.figur.dt) .figur.dt img{-webkit-mask-image:none;mask-image:none;aspect-ratio:4 / 5;object-fit:contain;border-radius:0;box-shadow:none}
+main > .sek:has(.figur.dt) .figur.dt{background:none!important;border:0;box-shadow:none;margin-inline:auto}
+main > .sek:has(.figur.dt) .figur.dt img{border-radius:0;box-shadow:none;aspect-ratio:4 / 5;object-fit:cover;opacity:.92;
+-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);
+-webkit-mask-composite:source-in;
+mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-composite:intersect}
 @media (min-width:1024px){
-main > .sek:has(.figur.dt){position:relative;overflow:clip;background:linear-gradient(90deg,var(--hvit) 0,var(--hvit) 45%,
-var(--mynte) 49%,var(--salvie) 52%,#7FA791 55%,#3E6B57 58%,#1E4337 61%,#14352C 64%,#14352C 100%)}
-main > .sek:has(.figur.dt) .les > :not(.figur){max-width:min(560px,50%)!important}
-main > .sek:has(.figur.dt) .figur.dt{position:absolute;top:var(--sek-luft);bottom:var(--sek-luft);right:0;width:37vw;margin:0!important;
-background:none!important;-webkit-mask-image:none;mask-image:none}
-main > .sek:has(.figur.dt) .figur.dt img{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:auto;height:100%;max-width:none}
+main > .sek:has(.figur.dt){position:relative}
+main > .sek:has(.figur.dt) .les{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);column-gap:clamp(40px,4vw,72px);align-items:center}
+main > .sek:has(.figur.dt) .les > :not(.figur){grid-column:1;max-width:72ch!important}
+main > .sek:has(.figur.dt) .figur.dt{grid-column:2;grid-row:1 / span 20;margin:0!important;width:100%}
+main > .sek:has(.figur.dt) .figur.dt img{width:100%;height:auto}
 }
 @media (max-width:1023px){
-main > .sek:has(.figur.dt) .figur.dt{margin-top:32px!important;padding:44px 16px;display:grid;place-items:center;
--webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%)}
-main > .sek:has(.figur.dt) .figur.dt img{width:min(100%,440px);height:auto}
+main > .sek:has(.figur.dt) .figur.dt{margin-top:28px!important;width:min(72%,340px)}
+main > .sek:has(.figur.dt) .figur.dt img{width:100%;height:auto}
 }
 .oppslag:not(:has(.oppslag-bilde)){display:block;max-width:none}
 @media (min-width:1024px){.oppslag:not(:has(.oppslag-bilde)) .oppslag-tekst{columns:2;column-gap:56px}
@@ -1798,9 +1799,313 @@ html body.side-person .lenkerader:has(> li:nth-child(3):last-child){grid-templat
 }
 html body .hero-person .hs-eget.hs-person{-webkit-mask-image:none!important;mask-image:none!important;border-radius:50%;overflow:visible;z-index:2;
 width:min(40%,280px)!important;max-width:280px}
-html body .hero-person .hs-eget.hs-person img{border-radius:50%;box-shadow:0 0 0 6px var(--hvit),0 0 0 10px var(--lime),var(--sk-2)}
+html body .hero-person .hs-eget.hs-person img{border-radius:50%;box-sizing:border-box;padding:6px;background:var(--hvit);border:4px solid var(--lime);box-shadow:var(--sk-2)}
 html body .hero-person .hb-ark .m5{display:none}
 @media (min-width:1024px){html body .hero-person .hs-eget.hs-person{top:calc(var(--topp-h) + (100% - var(--topp-h)) / 2)!important;transform:translateY(-50%)}}
+html body #de-vanligste-arsakene .les > .komp-tittel,html body #hva-bor-du-gjore .les > .komp-tittel{margin-top:44px!important}
+html body #de-vanligste-arsakene .les > .komp-tittel + .ikonliste,html body #hva-bor-du-gjore .les > .komp-tittel + .ikonliste{margin-top:14px!important;
+padding:clamp(18px,1rem + 1vw,28px);background:var(--panel);border:1px solid var(--kant);border-radius:var(--r);box-shadow:inset 6px 0 0 var(--lime)}
+@media (max-width:599px){html body .forf .forf-tekst,html body .forf .forf-tekst > *{text-align:center!important;margin-inline:auto!important}
+html body .forf{align-items:center}}
+@media (min-width:600px) and (max-width:959px){
+html body .tjeneste-foto .tjeneste-bilde{margin:28px 0 0!important;width:100%;max-width:none;height:380px;
+-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 45%,#000 55%,transparent 100%)}
+html body .tjeneste-foto .tjeneste-bilde img{-webkit-mask-image:none;mask-image:none}
+}
+html body .k3-liste > .k3{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+html body .k3 > .k3-hode{display:block!important}
+html body .k3 > .k3-hode > .kap-nr{margin:0 0 14px!important}
+html body .k3 > .k3-hode h2{--fs:var(--t-2);font-size:var(--t-2)!important}
+html body .k3-liste{gap:clamp(48px,2rem + 2vw,72px)!important}
+html body .les-kap > :is(p.merk,.note,.bkort,.bliste,.bpar),html body .les > :is(p.merk,.note){max-width:none!important}
+html body .sek :is(.merk,.note,.bkort){background:var(--mynte)!important}
+html body .sek:is(.rot-1,.rot-4,.baand-lime,.baand-dugg:not(.rot-0):not(.rot-2)) :is(.merk,.note,.bkort){background:var(--hvit)!important}
+html body .sek.baand-mork :is(.merk,.note,.bkort){background:var(--hvit)!important}
+html body .sek .ps-haker li{background:var(--mynte)}
+html body .sek:is(.rot-1,.rot-4,.baand-lime,.baand-dugg:not(.rot-0):not(.rot-2)) .ps-haker li{background:var(--hvit)}
+html body .ag .ark-boks:has(> .scen) .scen > li:not(.scen-god){background:var(--mynte)}
+html body .sek.verktoy-sek.ag .les > h2{font-size:var(--t-2)!important;--fs:var(--t-2)}
+html body .lan-linjer li{background:var(--mynte);border-color:var(--kant)}
+html body .ag .ark-boks:has(> .scen){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body .trinn .nr{border-radius:50%}
+html body .hs .hb-ark{top:var(--topp-h)}
+@media (min-width:1024px){html body .ag .les.les-kap :is(.ikonliste,.trinn) :is(p,.kort-inn > p){max-width:72ch}}
+html body .start-tekst > p + p{margin-top:1em}
+html body .hvorfor-sek .les-midt,html body .hvorfor-sek .les-midt > *{text-align:left!important}
+html body .hvorfor-sek .les-midt :is(.sok-seksjon,.lenkeknapp-rad){justify-content:flex-start!important}
+html body .forf-sek .forf,html body .oppslag-sek ~ * .forf{width:100%;max-width:none!important;margin-inline:0!important}
+@media (max-width:759px){html body .person-kontakt-sek .kontaktlinjer{width:100%!important;max-width:none!important}}
+main > .sek:has(.figur.dt) .figur.dt img{opacity:1;filter:none;aspect-ratio:1 / 1;object-position:50% 28%;
+-webkit-mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+@media (min-width:1024px){main > .sek:has(.figur.dt) .les{grid-template-columns:minmax(0,1fr) minmax(0,300px)}}
+html body .sek:is(#de-vanligste-arsakene,#hva-bor-du-gjore) .les > .komp-tittel + .ikonliste{background:var(--mynte)}
+html body .sek:is(.rot-1,.rot-4,.baand-lime,.baand-dugg:not(.rot-0):not(.rot-2)):is(#de-vanligste-arsakene,#hva-bor-du-gjore) .les > .komp-tittel + .ikonliste{background:var(--hvit)}
+html body .sek:is(.rot-1,.rot-4,.baand-lime,.baand-dugg:not(.rot-0):not(.rot-2)) .ark-boks:has(> .scen) .scen > li:not(.scen-god){background:var(--hvit)}
+html body .sek:is(.rot-1,.rot-4,.baand-lime,.baand-dugg:not(.rot-0):not(.rot-2)):is(#de-vanligste-arsakene,#hva-bor-du-gjore) .les > .komp-tittel + .ikonliste{border:1px solid var(--kant)}
+html body .toc.toc.toc-rad{background:none;border:0;box-shadow:none;padding:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+html body .toc.toc.toc-rad > ol{display:contents!important;list-style:none;margin:0;padding:0}
+html body .toc.toc.toc-rad li{display:block;margin:0}
+html body .toc.toc.toc-rad a,html body .toc.toc.toc-rad .toc-alle{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;margin:0;padding:14px 18px;
+border:0;border-radius:var(--r-s);background:var(--mynte);color:var(--blekk);font:inherit;font-size:var(--t-4);font-weight:700;line-height:1.35;
+text-align:left;text-decoration:none;cursor:pointer}
+html body .toc.toc.toc-rad a::before{content:none!important;display:none!important}
+html body .toc.toc.toc-rad .toc-nr{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--blekk);
+font-size:var(--t-5);font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 3px 0 rgba(12,58,45,.18)}
+html body .toc.toc.toc-rad .toc-t{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance}
+html body .toc.toc.toc-rad .toc-alle{background:var(--blekk);color:var(--hvit)}
+html body .toc.toc.toc-rad .toc-alle .toc-merke{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--blekk)}
+html body .toc.toc.toc-rad .toc-alle .toc-merke .ikon{width:20px;height:20px;stroke-width:2}
+html body .toc.toc.toc-rad .toc-alle .toc-ord{flex:1 1 auto}
+html body .toc.toc.toc-rad .toc-alle .toc-pil{flex:none;display:grid;place-items:center;width:32px;height:32px;color:var(--lime)}
+html body .toc.toc.toc-rad .toc-alle .toc-pil .ikon{width:22px;height:22px;stroke-width:2.4}
+html body .toc.toc.toc-rad.apen .toc-alle .toc-pil .ikon{transform:rotate(180deg)}
+@media (prefers-reduced-motion:no-preference){html body .toc.toc.toc-rad a,html body .toc.toc.toc-rad .toc-alle{transition:background-color .15s ease,color .15s ease}
+html body .toc.toc.toc-rad .toc-pil .ikon{transition:transform .18s ease}}
+html body .toc.toc.toc-rad a:hover{background:var(--blekk);color:var(--hvit)}
+html body .toc.toc.toc-rad .toc-alle:hover{background:var(--blekk-h)}
+html body .toc.toc.toc-rad :is(a,.toc-alle):focus-visible{outline:3px solid var(--blekk);outline-offset:3px}
+html body .baand-dugg .toc-rad a,html body .sek.rot-1 .toc-rad a{background:var(--hvit)}
+html.js body .toc.toc.toc-rad.toc-mange:not(.apen) li:nth-child(n+4){display:none}
+@media (min-width:760px){
+html body .toc.toc.toc-rad{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .toc.toc.toc-rad a,html body .toc.toc.toc-rad .toc-alle{min-height:86px}
+html body .toc.toc.toc-rad .toc-t{-webkit-line-clamp:2;min-height:2.7em;display:-webkit-box}
+}
+@media (min-width:1100px){
+html body .toc.toc.toc-rad.toc-mange{grid-template-columns:repeat(4,minmax(0,1fr))}
+html body .toc.toc.toc-rad:not(.toc-mange){grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .toc.toc.toc-rad a,html body .toc.toc.toc-rad .toc-alle{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;min-height:0;height:100%;padding:18px 20px 20px}
+html body .toc.toc.toc-rad .toc-alle{flex-direction:row;align-items:center}
+html body .toc.toc.toc-rad .toc-t{-webkit-line-clamp:3;min-height:2.7em}
+}
+html body .toc.toc.toc-rad.apen{grid-template-columns:minmax(0,1fr)!important;gap:8px}
+html body .toc.toc.toc-rad.apen a{flex-direction:row!important;align-items:center!important;min-height:60px!important;height:auto!important;padding:10px 18px!important}
+html body .toc.toc.toc-rad.apen .toc-t{-webkit-line-clamp:unset;min-height:0!important;display:block}
+html body .toc.toc.toc-rad.apen .toc-alle{min-height:60px!important;padding:10px 18px!important}
+:root{--kol:72ch}
+html body .ag .les.les-kap > .kap-hode{text-align:center}
+html body .ag .les.les-kap > .kap-hode > .kap-nr{margin-inline:auto!important}
+html body .ag .les.les-kap > .kap-hode h2{margin-inline:auto!important;max-width:28ch!important;text-wrap:balance}
+@media (min-width:760px){
+html body .sek.ag .les.les-kap > .svar.svar{text-align:center;margin-inline:auto!important;max-width:58ch!important;border-left:0!important;padding:0!important;text-wrap:balance}
+html body .ag .les.les-kap > :is(p:not(.svar),ul:not([class]),ol:not([class]),.tekst2,h3,h4,.komp-tittel,.merk,.note,.bkort,.bliste,.bpar,.ikonliste,.trinn:not(.raad-rekke)){max-width:var(--kol)!important;margin-inline:auto!important}
+html body .ag .les.les-kap > :is(h3,h4,.komp-tittel){text-align:left}
+}
+html body .ag .g > .kap-nr{display:grid;margin-inline:auto!important}
+html body .ag .g > h2{text-align:center;margin-inline:auto!important;max-width:28ch!important;text-wrap:balance}
+html body .ag:is([id^="kan-jeg-fa-betalingsutsettelse"],[id^="rente-pa-restskatt"]) .g-to > .g-tekst > .kap-nr{display:grid;margin-inline:auto!important}
+html body .ag:is([id^="kan-jeg-fa-betalingsutsettelse"],[id^="rente-pa-restskatt"]) .g-to > .g-tekst > h2{text-align:center;margin-inline:auto!important;max-width:28ch!important;text-wrap:balance}
+html body .ag:is([id^="kan-jeg-fa-betalingsutsettelse"],[id^="rente-pa-restskatt"]) .g-to > .g-tekst{max-width:none!important;margin-inline:0!important}
+@media (min-width:760px){
+html body .sek.ag .g > .svar.svar,html body .sek.ag:is([id^="kan-jeg-fa-betalingsutsettelse"],[id^="rente-pa-restskatt"]) .g-to > .g-tekst > .svar.svar{
+text-align:center;margin-inline:auto!important;max-width:58ch!important;border-left:0!important;padding:0!important;text-wrap:balance}
+html body .ag .g > :is(p:not(.svar),.tekst2),
+html body .ag:is([id^="kan-jeg-fa-betalingsutsettelse"],[id^="rente-pa-restskatt"]) .g-to > .g-tekst > :is(p:not(.svar),.tekst2,ul){max-width:var(--kol)!important;margin-inline:auto!important}
+html body .ag .g > p.utheving{text-align:center}
+}
+html body :is(.faq-sek,.kamp-sek) .les > h2{text-align:center;margin-inline:auto!important;text-wrap:balance}
+@media (min-width:760px){html body .start-tekst > p,html body .start-par > .start-tekst > p{text-align:center;margin-inline:auto!important;max-width:64ch!important;text-wrap:balance}}
+html body .liste-innl,html body .liste-innl > *{text-align:center;margin-inline:auto}
+html body .slutt-kort:not(.slutt-forf),html body .slutt-kort:not(.slutt-forf) > :is(.slutt-tekst,h2,h3,p){text-align:center;margin-inline:auto}
+html body .slutt-kort:not(.slutt-forf) .sok{justify-content:center}
+html body .sok-seksjon,html body .sok-midt{justify-content:center;text-align:center}
+@media (min-width:760px){html body :is(.tallplate,.flyt) > li,html body :is(.tallplate,.flyt) > li > *{text-align:center}}
+@media (min-width:760px){html body .hvorfor-sek .les-midt,html body .hvorfor-sek .les-midt > *{text-align:center!important;margin-inline:auto}
+html body .hvorfor-sek .les-midt :is(.sok-seksjon,.lenkeknapp-rad){justify-content:center!important}}
+@media (max-width:599px){html body .forf .forf-tekst,html body .forf .forf-tekst > *{text-align:left!important;margin-inline:0!important}
+html body .forf{align-items:flex-start}}
+html body .kontaktkort-sek{padding-block:clamp(28px,2vw + 16px,56px)}
+html body .kk-disk{background:var(--hvit);border:1px solid var(--kant);border-radius:var(--r);box-shadow:var(--sk-2);overflow:hidden}
+html body .kk-handlinger{display:grid;grid-template-columns:minmax(0,1fr)}
+html body .kk-disk .kk-kort{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;min-height:0;margin:0;
+padding:clamp(22px,1rem + 1.6vw,40px) clamp(20px,1rem + 2vw,44px);background:none;border:0;border-radius:0;box-shadow:none;color:var(--blekk);text-decoration:none}
+html body .kk-disk .kk-kort + .kk-kort{border-top:1px solid var(--kant)}
+html body .kk-disk .kk-ikon{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--lime);color:var(--blekk);box-shadow:0 4px 0 var(--gronn-d)}
+html body .kk-disk .kk-ikon .ikon{width:26px;height:26px;stroke-width:2}
+html body .kk-disk .kk-verdi{font-size:clamp(1.375rem,1rem + 1.6vw,2.25rem);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--blekk);font-variant-numeric:tabular-nums}
+html body .kk-disk .kk-pil{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2px solid var(--blekk);color:var(--blekk);background:none}
+html body .kk-disk .kk-pil .ikon{width:22px;height:22px;stroke-width:2.4}
+@media (prefers-reduced-motion:no-preference){html body .kk-disk .kk-kort,html body .kk-disk .kk-pil{transition:background-color .15s ease,color .15s ease}}
+html body .kk-disk .kk-kort:hover{background:var(--lime-lys)}
+html body .kk-disk .kk-kort:hover .kk-pil{background:var(--blekk);color:var(--lime)}
+html body .kk-disk .kk-kort:focus-visible{outline:3px solid var(--blekk);outline-offset:-6px}
+html body .kk-info{display:grid;grid-template-columns:minmax(0,1fr);background:var(--mynte)}
+html body .kk-info .kk-linje{display:flex;align-items:center;gap:14px;margin:0;padding:18px clamp(20px,1rem + 2vw,44px);font-size:var(--t-4);line-height:1.45;color:var(--blekk-2)}
+html body .kk-info .kk-linje + .kk-linje{border-top:1px solid var(--kant)}
+html body .kk-info .kk-lite{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blekk);color:var(--lime)}
+html body .kk-info .kk-lite .ikon{width:18px;height:18px;stroke-width:2}
+@media (max-width:419px){html body .kk-disk .kk-kort{grid-template-columns:auto minmax(0,1fr);gap:14px}html body .kk-disk .kk-pil{display:none}
+html body .kk-disk .kk-ikon{width:48px;height:48px}}
+@media (min-width:760px){
+html body .kk-handlinger,html body .kk-info{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .kk-disk .kk-kort + .kk-kort{border-top:0;border-left:1px solid var(--kant)}
+html body .kk-info .kk-linje + .kk-linje{border-top:0;border-left:1px solid var(--kant)}
+}
+html body .toc.toc.toc-rad :is(a,.toc-alle){font-size:var(--t-4)!important}
+html body .guide-tekst > h1{text-align:center;margin-inline:auto!important;max-width:24ch!important;text-wrap:balance}
+html body .guide-tekst > .byline{justify-content:center;text-align:center;margin-inline:auto!important}
+html body .guide-tekst > p:not(.byline){margin-inline:auto!important;max-width:var(--kol)!important}
+@media (min-width:760px){html body .guide-tekst > p:not(.byline){text-align:center;text-wrap:balance}}
+html body .g-stabel:has(> .gf:nth-child(2):last-child) > .gf:first-child{background:var(--panel);color:var(--blekk);box-shadow:inset 5px 0 0 var(--lime),var(--sk-1)}
+html body .g-stabel:has(> .gf:nth-child(2):last-child) > .gf:first-child p{color:var(--blekk-2)}
+html body .g-stabel:has(> .gf:nth-child(2):last-child) > .gf:first-child :is(p strong,a){color:var(--blekk)}
+html body .g-stabel:has(> .gf:nth-child(2):last-child) > .gf:first-child a{text-decoration-color:var(--gronn)}
+html body .g-stabel:has(> .gf:nth-child(2):last-child) > .gf{box-shadow:inset 5px 0 0 var(--lime),var(--sk-1)}
+html body .ag[id^="rente-pa-restskatt"] .g-vis{align-items:stretch}
+html body .tallkort{align-content:center!important;justify-items:center;text-align:center}
+html body .tallkort p{align-items:center}
+html body .frister > li.fr-varsel{background:var(--panel)}
+html body.side-person main .sek-inn > .les > h2{text-align:center;margin-inline:auto!important;text-wrap:balance}
+html body.side-person main .sek-inn > .les > :is(p,.tekst2,.ps-sitat,.utheving,.ps-haker){max-width:var(--kol)!important;margin-inline:auto!important}
+html body.side-person main .sek-inn > .les > :is(.ps-sitat,.utheving){text-align:center}
+html body.side-person main .ps-sitat :is(figcaption,.ps-sign,footer){justify-content:center;margin-inline:auto}
+@media (min-width:760px){html body .oppslag-tekst,html body .oppslag-tekst > *{text-align:center!important;margin-inline:auto!important}}
+@media (max-width:599px){html body .slutt-kort:not(.slutt-forf) > .slutt-tekst{text-align:left}}
+html body .kontakt-sek .kp-om,html body .kontakt-sek .kp-om > *,html body .kontakt-sek .kp-lenker > h2{text-align:center!important;margin-inline:auto!important}
+html body .kontakt-sek .veier .vei{display:flex!important;flex-direction:row!important;align-items:center!important;gap:16px;min-height:0!important;padding:20px 22px!important}
+html body .kontakt-sek .veier .vei-ikon{flex:none;margin:0!important}
+html body .kontakt-sek .veier .vei-tittel{flex:1 1 auto;margin:0!important}
+html body .kontakt-sek .veier .vei-pil{flex:none;margin:0!important;position:static!important}
+html body .kontakt-sek .veier .vei-tittel{min-width:0}
+html body .kontakt-sek .veier .vei-ikon{width:48px!important;height:48px!important}
+html body .kontakt-sek .veier .vei{gap:14px;padding:18px 18px!important}
+html body .kontakt-sek .veier .vei{gap:12px;padding:18px 16px!important}
+html body .kontakt-sek .veier .vei-pil{width:40px!important;height:40px!important}
+html body .kontakt-sek .veier .vei-tittel{white-space:nowrap}
+html body .kontaktkort-sek{background:var(--baand-dugg)}
+html body .kontakt-sek.baand-dugg{background:var(--hvit);--flate:var(--hvit);--panel:var(--mynte)}
+html body .kontakt-sek .veier .vei{background:var(--mynte)!important;box-shadow:none!important;border:0!important}
+html body .kontakt-sek .veier .vei:hover{background:var(--blekk)!important;color:var(--hvit)}
+html body .kontakt-sek .veier .vei:hover .vei-tittel{color:var(--hvit)}
+html body .kk-disk{padding:clamp(8px,1vw,14px);border-color:var(--kant)}
+html body .kk-disk .kk-kort{padding:18px clamp(14px,1.6vw,30px);border-radius:var(--r-s)}
+html body .kk-disk .kk-kort + .kk-kort{border:0!important}
+html body .kk-info{margin:6px 0 18px;border-radius:var(--r-s);overflow:hidden}
+html body .kontakt-sek .veier .vei-tittel{font-size:var(--t-4)!important}
+html body .start-tekst > .tekst2,html body .start-tekst > p{max-width:var(--kol)!important;margin-inline:auto!important}
+@media (min-width:760px){html body .ag .tallplate li{align-items:center!important;text-align:center!important}
+html body .ag .tallplate li > *{text-align:center!important;margin-inline:auto}
+html body .flyt > li > .flis,html body .flyt-rad > .flis{margin-inline:auto!important;justify-self:center!important;align-self:start}}
+@media (min-width:760px){html body .toc.toc.toc-rad:not(.toc-mange):has(> ol > li:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body .toc.toc.toc-rad a{padding-block:20px!important}
+@media (min-width:760px) and (max-width:1023px){html body .kk-handlinger{grid-template-columns:minmax(0,1fr)!important}}
+html body :is(input,select,textarea){color:var(--blekk)}
+html body .toc.toc.toc-rad .toc-t{-webkit-line-clamp:unset!important;display:block!important;overflow:visible}
+html body main .sek .les:has(> .dok-punkt) > h2{text-align:center;margin-inline:auto!important;max-width:28ch!important;text-wrap:balance}
+html body main .sek .les:has(> .dok-punkt) > p{text-align:center;margin-inline:auto!important;max-width:64ch!important;text-wrap:balance}
+@media (max-width:1023px){html body .dok-punkt > :is(h3,h4){margin-bottom:12px!important}}
+@media (min-width:760px){html body .liste-innl :is(.les,.start-tekst,.oppslag-tekst),html body .liste-innl :is(.les,.start-tekst,.oppslag-tekst) > *{text-align:center!important;margin-inline:auto!important}}
+html body.side-404 main{min-height:calc(100svh - 220px);display:flex;flex-direction:column}
+html body.side-404 main > :last-child{flex:1 1 auto}
+:root{--kol:734px}
+@media (max-width:959px){html body .ag :is(.g-to,.illu-par) > .g-tekst > .kap-nr{display:grid;margin-inline:auto!important}
+html body .ag :is(.g-to,.illu-par) > .g-tekst > h2{text-align:center;margin-inline:auto!important;text-wrap:balance}}
+html body .toc.toc.toc-rad .toc-t{min-height:0!important}
+html body .tallkort{grid-template-columns:repeat(2,auto)!important;justify-content:space-evenly!important;align-items:start!important}
+@media (min-width:760px){html body.side-liste :is(.oppslag-sek .oppslag-tekst,.liste-innl .les) > p,html body.side-enkel :is(.oppslag-sek .oppslag-tekst,.liste-innl .les) > p{text-align:center!important;text-wrap:balance}}
+@media (min-width:760px){
+html body .start-tekst > p,html body .start-par > .start-tekst > p,html body .guide-tekst > p:not(.byline){text-align:left!important;text-wrap:pretty!important}
+html body main .sek .les:has(> .dok-punkt) > p{text-align:left!important;text-wrap:pretty!important;max-width:var(--kol)!important}
+}
+html body main :is(.les,.g,.g-tekst,.tekst2) > p:not(.svar):not(.ingress){text-wrap:pretty}
+@media (max-width:759px){html body .hvorfor-sek .les > p{text-wrap:pretty!important}}
+html body .guide-tekst > .byline{display:flex;flex-wrap:wrap;justify-content:center;width:100%;max-width:none!important}
+html body .sek.ag :is(.les.les-kap,.g) > .svar.svar,html body .sek.ag :is([id^="kan-jeg-fa-betalingsutsettelse"],[id^="rente-pa-restskatt"]) .g-to > .g-tekst > .svar.svar{
+text-align:center!important;margin-inline:auto!important;max-width:58ch!important;border-left:0!important;padding:0!important;text-wrap:balance}
+html body .k3 > .k3-hode{text-align:center}
+html body .k3 > .k3-hode > .kap-nr{display:grid;margin:0 auto 14px!important}
+html body .k3 > .k3-hode h2{margin-inline:auto!important;text-wrap:balance}
+html body .k3 > .k3-hode .svar{margin-inline:auto!important;text-align:center!important;border-left:0!important;padding-left:0!important}
+html body .k3 > .k3-tekst{max-width:var(--kol)!important;margin-inline:auto!important}
+html body .faq-sek .les > :is(.kap-nr,.kap-hode){display:grid;margin-inline:auto!important;text-align:center}
+html body .faq-sek .les > .kap-hode > *{margin-inline:auto!important}
+html body .faq-sek .les > h2,html body .faq-sek .les > .kap-hode h2{text-align:center!important;margin-inline:auto!important;padding-left:0!important}
+html body .slutt-kort:not(.slutt-forf) > .slutt-tekst{font-size:var(--t-4)!important;line-height:1.6;max-width:52ch;text-align:center!important;margin-inline:auto!important}
+html body .side-kampanje .slutt-kort,html body .side-dokument .slutt-kort{background:var(--lime-lys)!important;border:1px solid #D3EBA4!important;box-shadow:none!important}
+html body .ag .les.les-kap > .komp-tittel:has(+ .komp-intro),html body .ag .les.les-kap > .komp-tittel + .komp-intro{text-align:center!important}
+html body .ag .les.les-kap > :is(h3,h4):not(.komp-tittel){font-size:var(--t-3)}
+html body .kontakt-sek .veier .vei-pil{background:none!important;color:var(--blekk)!important}
+html body.side-404 main{min-height:calc(100svh - 420px)}
+html body.side-404 main :is(.vei,.lenkerader a,.lr-lenke){background:var(--mynte)!important;box-shadow:none!important;border:0!important}
+main > .sek:has(.figur.dt) .figur.dt img{aspect-ratio:5 / 4!important;object-position:50% 12%!important;
+-webkit-mask-image:linear-gradient(180deg,#000 0,#000 80%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 80%,transparent 100%)!important}
+@media (max-width:1023px){main > .sek:has(.figur.dt) .figur.dt{width:100%!important;max-width:none}}
+html body .les > p.mellomtittel{font-size:var(--t-3);line-height:1.35}
+html body .dok-punkt > :is(h3,h4){padding-left:16px;box-shadow:inset 5px 0 0 var(--lime)}
+html body .kamp-linje{max-width:calc(var(--kol) + 40px)!important;margin-inline:auto!important}
+html body .kamp-steg > h2{font-size:var(--t-3)!important}
+html body .kamp-steg > h2 > svg{display:none}
+html body .vinner-sek .vinner{padding-block:clamp(20px,1rem + 1vw,32px)!important}
+html body.side-person .ps-sitat,html body.side-person .ps-sitat blockquote{border-left:0!important;padding-left:0!important;box-shadow:none!important}
+html body.side-person .ps-sitat blockquote p{margin-inline:auto}
+html body .blad h2{font-size:var(--t-3)!important;--fs:var(--t-3)}
+html body .slutt-kort .video :is(video,.video-ramme){border:0!important;box-shadow:none!important}
+html body .faq-sek .les > h2{max-width:none!important}
+html body .sek.ag .k3 .k3-hode .svar.svar{border-left:0!important;padding-left:0!important;box-shadow:none!important;text-align:center!important}
+main > .sek:has(.figur.dt) .figur.dt img{aspect-ratio:4 / 3!important;object-position:50% 0!important}
+html body main .sek .les.kamp-linje{max-width:calc(var(--kol) + 40px)!important;margin-inline:auto!important}
+html body .kk-info .kk-linje{padding-inline:clamp(14px,1.6vw,30px)!important}
+html body .tallkort{align-content:start!important}
+html body main section.sek.faq-sek .sek-inn .les > h2{max-width:none!important;margin-inline:0!important;text-align:center!important}
+html body main .guide-tekst > p.byline{display:block!important;text-align:center!important;max-width:none!important;width:100%}
+html body.side-kampanje .slutt .slutt-kort.slutt-kort,html body.side-dokument .slutt .slutt-kort.slutt-kort{background:var(--lime-lys)!important;border:1px solid #D3EBA4!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body.side-404 main .lenkeknapp{background:var(--mynte)!important;box-shadow:none!important;border-color:transparent!important}
+html body :is(.side-person main .sek-inn > .les,.ag .g) > .utheving{box-shadow:none!important;border-left:0!important;padding-left:0!important;text-align:center!important;margin-inline:auto!important}
+html body.side-person main .sek-inn > .les > .lenkerader{max-width:var(--kol)!important;margin-inline:auto!important}
+html body.side-person .person-kontakt-sek .kontaktlinjer > li{justify-content:center;text-align:center}
+html body :is(.oppslag-sek .oppslag-tekst,.liste-innl .les) > p{text-align:center!important}
+html body .ag :is(.g,.les-kap) > p:not(.svar):has(+ :is(.gruppe,.komp,.fristvelger-her,.ikonliste,.tabell,.trinn)){text-align:center}
+html body .ag :is(.komp-tittel:has(+ .komp-intro),.komp-tittel + .komp-intro){text-align:center!important;margin-inline:auto!important}
+html body .verktoy-sek .les > :is(.kap-nr){display:grid;margin-inline:auto!important}
+html body .verktoy-sek .les > :is(h2,.svar,.leder){text-align:center!important;margin-inline:auto!important;border-left:0!important;padding-left:0!important}
+@media (max-width:959px){html body .vindu-tekst > .kap-nr{display:grid;margin-inline:auto!important}
+html body .vindu-tekst > :is(h2,.svar){text-align:center!important;margin-inline:auto!important;border-left:0!important;padding-left:0!important}}
+html body .video{padding:0!important;background:none!important;box-shadow:none!important}
+html body .blad{display:block!important;box-shadow:inset 6px 0 0 var(--lime),var(--sk-1)!important}
+html body .blad > *{max-width:none!important}
+html body .blad h2 + *{margin-top:12px!important}
+html body .kontakt-sek .veier .vei-ikon{background:var(--lime)!important;color:var(--blekk)!important}
+html body .vinner-sek .vinner{max-width:820px!important;margin-inline:auto!important}
+@media (min-width:1024px){html body.side-dokument .hero-dokument .hs-tekst,html body.side-dokument .hero-dokument .hs-tekst > *{text-align:left!important;margin-inline:0!important;justify-content:flex-start}}
+html body .dokument-toc a{text-wrap:pretty}
+@media (max-width:759px){html body main .sek .les:has(> .dok-punkt) > p{text-align:left!important}}
+@media (max-width:599px){html body .post .post-pil,html body .post :is(.pil,.lk-ring,.kort-pil){display:none!important}}
+html body .slutt-kort.lang,html body .slutt-kort.lang > *,html body .slutt-kort.lang > .slutt-tekst{text-align:left!important;margin-inline:0!important}
+html body .slutt-kort.lang > .slutt-tekst{max-width:none!important}
+html body .slutt-kort.lang .sok{justify-content:flex-start!important}
+html body .sek .slutt-kv > .slutt-kort.slutt-kort{background:var(--lime-lys)!important;border:1px solid #D3EBA4!important}
+html body .sek.baand-lime .slutt-kv > .slutt-kort.slutt-kort,html body .sek.rot-4 .slutt-kv > .slutt-kort.slutt-kort{background:var(--hvit)!important;border-color:var(--kant)!important}
+@media (min-width:760px) and (max-width:1099px){html body .toc.toc.toc-rad a{align-items:flex-start!important}html body .toc.toc.toc-rad .toc-t{padding-top:8px}}
+@media (max-width:759px){
+html body .sek.ag :is(.les.les-kap,.g) > .svar.svar,html body .sek.ag .k3 .k3-hode .svar.svar,html body .sek.ag.verktoy-sek .les > .svar.svar,
+html body .sek.ag :is([id^="kan-jeg-fa-betalingsutsettelse"],[id^="rente-pa-restskatt"]) .g-to > .g-tekst > .svar.svar{
+text-align:left!important;border-left:4px solid var(--lime)!important;padding:0 0 0 16px!important;text-wrap:pretty}}
+@media (min-width:760px){html body .sek.ag.verktoy-sek .les > .svar.svar{border-left:0!important;padding:0!important;text-align:center!important;margin-inline:auto!important}}
+html body:is(.side-artikkel,.side-liste) .slutt{background:var(--hvit)!important}
+@media (min-width:960px){html body .form-vindu .vindu-tekst{align-self:start!important}}
+@media (max-width:759px){html body .ag :is(.g,.les-kap) > p:not(.svar):has(+ :is(.gruppe,.komp,.fristvelger-her,.ikonliste,.tabell,.trinn)){text-align:left}}
+html body .start-tekst > :is(h3,h4):has(+ .komp-intro),html body .start-tekst > :is(h3,h4) + .komp-intro{text-align:center!important;max-width:var(--kol)!important;margin-inline:auto!important}
+@media (min-width:760px){html body .baand-mork :is(.flyt > li,.flyt-rad){background:var(--gronn-d)!important}}
+html body .kontaktkort-sek{background:var(--baand-lime)!important}
+@media (min-width:1024px){html body.side-dokument .hero-dokument :is(.lenkeknapp-rad,.sok){justify-content:flex-start!important}}
+html body .dok-punkt .tekst2 > p + p,html body .blad p + p{margin-top:1em!important}
+@media (min-width:760px){html body main .sek .les:has(> .dok-punkt) > p{text-align:center!important;text-wrap:balance!important;max-width:64ch!important}}
+html body .vinner-sek .vinner{max-width:none!important}
+html body .hero a:not(.knapp):not(.lenkeknapp)[href*="vilkar"]{font-size:var(--t-4)!important}
+html body .ps-haker li{font-size:var(--t-4)!important}
+@media (max-width:599px){html body .sek:is(#de-vanligste-arsakene,#hva-bor-du-gjore) .les > .komp-tittel + .ikonliste{padding:14px 12px!important}}
+html body:is(.side-artikkel,.side-liste) .slutt .slutt-kort.slutt-kort{background:var(--lime-lys)!important;border:1px solid #D3EBA4!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .hs:is(.hero-enkel,.hero-kampanje) .hb-ark svg.m{display:none}
+@media (min-width:1180px){
+html body .hs:is(.hero-enkel,.hero-kampanje) .hb-ark :is(svg.m1,svg.m2,svg.m4,svg.m5){display:block}
+html body .hs:is(.hero-enkel,.hero-kampanje) .hb-ark .m1{width:88px;left:calc(50% - 470px - 88px);top:20%;bottom:auto;right:auto}
+html body .hs:is(.hero-enkel,.hero-kampanje) .hb-ark .m2{width:48px;left:calc(50% - 520px - 48px);top:62%;bottom:auto;right:auto}
+html body .hs:is(.hero-enkel,.hero-kampanje) .hb-ark .m4{width:56px;right:calc(50% - 510px - 56px);left:auto;top:14%;bottom:auto}
+html body .hs:is(.hero-enkel,.hero-kampanje) .hb-ark .m5{width:104px;right:calc(50% - 470px - 104px);left:auto;top:50%;bottom:auto}
+}
+@media (min-width:600px) and (max-width:959px){html body .hero-salg .hb-ark :is(svg.m1,svg.m2,svg.m4,svg.m5){display:none}}
+html body .hero-person .hb-ark .m2{display:none}
+@media (max-width:599px){html body .sek.rot-3::before{display:none!important}}
 
 /* lengste ord i overskriftene (bygg.py) */
 .o13{--ord:13}.o14{--ord:14}.o15{--ord:15}.o16{--ord:16}.o17{--ord:17}.o18{--ord:18}.o19{--ord:19}.o20{--ord:20}.o21{--ord:21}
