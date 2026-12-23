@@ -1,0 +1,19 @@
+User-agent: *
+Disallow:
+
+# Søk og KI-assistenter: eksplisitt sluppet inn, med samme regel som over
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+Disallow:
+
+Sitemap: https://personligkonkurs.com/sitemap_index.xml
